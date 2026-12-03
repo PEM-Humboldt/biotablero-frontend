@@ -1,3 +1,4 @@
+import { environment } from "@config/environment";
 import axios, { type AxiosError } from "axios";
 
 type FeatureObject = {
@@ -13,9 +14,7 @@ export class ExternalRequests {
    * @returns Array of objects with feature flags
    */
   static requestFeaturesFlags(): Promise<FeatureObject[]> {
-    const objectId = `https://biotablero.s3.amazonaws.com/featureFlags_${
-      window._env_?.VITE_ENVIRONMENT || import.meta.env.VITE_ENVIRONMENT
-    }.json`;
+    const objectId = `https://biotableros-community-dev-humboldt.s3.us-east-1.amazonaws.com/flags/${environment}.json`;
     return ExternalRequests.makeGetRequest<FeatureObject[]>(objectId);
   }
 
