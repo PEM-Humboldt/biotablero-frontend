@@ -50,7 +50,7 @@ export function Search() {
         icon: <FileExclamationPoint className="size-8 text-accent" />,
         className:
           "relative p-6 gap-6! border-2! border-accent! -translate-y-17",
-        duration: Infinity,
+        duration: 4000,
         action: (
           <Button
             size="icon"
