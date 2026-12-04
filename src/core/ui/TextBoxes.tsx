@@ -18,6 +18,7 @@ import CollectionsBookmarkIcon from "@mui/icons-material/CollectionsBookmark";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import { type OverridableComponent } from "@mui/material/OverridableComponent";
 import { type SvgIconTypeMap } from "@mui/material";
+import { Spinner } from "@ui/shadCN/component/spinner";
 
 type boxValues = keyof TextsObject | null;
 interface DownloadProps<T = Record<string, unknown>> {
@@ -42,6 +43,7 @@ const keyTitleDictionary: Record<
 export function TextBoxes<T>({
   addToReportWrapperId,
   texts,
+  isLoading = false,
   textsToDisplay = ["meto", "cons", "quote"],
   toggleInfo,
   isInfoOpen,
@@ -49,6 +51,7 @@ export function TextBoxes<T>({
 }: {
   addToReportWrapperId?: string;
   texts: Partial<TextsObject>;
+  isLoading?: boolean;
   textsToDisplay?: (keyof TextsObject)[];
   toggleInfo: () => void;
   isInfoOpen: boolean;
@@ -73,7 +76,9 @@ export function TextBoxes<T>({
     (t) => texts?.[t] !== undefined && texts[t] !== "" && keyTitleDictionary[t],
   );
 
-  return (
+  return isLoading ? (
+    <Spinner className="my-1 mx-2 h-8 text-grey" />
+  ) : (
     <>
       <div className="flex items-center py-1 px-2 text-grey *:hover:text-accent">
         {addToReportWrapperId && (

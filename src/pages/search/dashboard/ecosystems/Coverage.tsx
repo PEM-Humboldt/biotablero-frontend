@@ -20,6 +20,7 @@ interface Props {
     meto: string;
     quote: string;
   };
+  isLoading: boolean;
   messages: MessageWrapperType;
   areaIdStr: string;
   onClickGraph: (id: string) => void;
@@ -31,6 +32,7 @@ export function Coverage({
   infoOpen,
   toggleInfo,
   texts,
+  isLoading,
   messages,
   areaIdStr,
   onClickGraph,
@@ -95,6 +97,7 @@ export function Coverage({
       <TextBoxes
         addToReportWrapperId="Coverage"
         texts={texts}
+        isLoading={isLoading}
         download={{
           data: coverage,
           filename: `eco_coverages_${areaIdStr}.csv`,

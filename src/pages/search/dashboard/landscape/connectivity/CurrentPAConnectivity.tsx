@@ -378,6 +378,7 @@ export function CurrentPAConnectivity() {
         <TextBoxes
           addToReportWrapperId="PAConnectivity"
           texts={texts.protConn}
+          isLoading={messages.currentPAConn != null}
           download={{
             data: currentPAConnData,
             filename: `conn_pa_current_${areaTypeId}_${areaIdId}.csv`,
@@ -487,6 +488,7 @@ export function CurrentPAConnectivity() {
         <TextBoxes
           addToReportWrapperId="dpcPAConnectivity"
           texts={texts.paConnDPC}
+          isLoading={messages.dpc != null}
           download={{
             data: dpcData,
             filename: `conn_dpc_${areaTypeId}_${areaIdId}.csv`,
