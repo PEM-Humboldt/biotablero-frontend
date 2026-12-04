@@ -35,12 +35,12 @@ export function Header({
     >
       <div className="flex gap-2 items-baseline p-2 md:px-8 min-w-0 flex-1">
         <Link to="/">
-          <h1 className="text-secondary font-semibold! m-0! text-xl! sm:text-2xl! md:text-5xl!">
+          <h1 className="text-secondary font-semibold! m-0! text-xl/0! sm:text-2xl/0! md:text-5xl/0!">
             BioTablero
             <span className="sr-only">{activeModuleInfo.name}</span>
           </h1>
           {environmentLabel && (
-            <span className="inline-flex rounded px-2 py-1 text-sm/0 m-0 font-bold leading-none text-secondary uppercase">
+            <span className="inline-flex rounded p-0 text-sm/0 mt-2 mx-0.5 sm:mt-4 font-normal leading-none text-secondary uppercase">
               {environmentLabel}
             </span>
           )}
