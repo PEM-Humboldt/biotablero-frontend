@@ -20,7 +20,7 @@ export const MAP_TILES: {
     label: "Político",
     attribution:
       '&copy; <a href="https://osm.org/copyright">OpenStreetMap</a> contributors',
-    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     uiThumbs: { button: politicalSelection, selection: satelitalSelection },
   },
   {
