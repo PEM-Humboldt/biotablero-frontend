@@ -22,7 +22,7 @@ export function ResourceCard({
   return (
     <div
       className={cn(
-        "isolate flex flex-col gap-4 justify-between relative overflow-hidden shadow-xl transition-all border border-transparent rounded-xl p-4 pb-3 lg:p-6 lg:pb-4",
+        "isolate flex flex-col gap-4 lg:gap-6 justify-between relative overflow-hidden shadow-xl transition-all border border-transparent rounded-xl p-4 pb-3 lg:p-6 lg:pb-4",
         "hover:scale-107 hover:shadow-sm hover:border-primary",
         resourceId && Number(resourceId) === resource.id
           ? "bg-primary/10 hover:scale-100 hover:border-transparent hover:shadow-xl"
@@ -36,7 +36,7 @@ export function ResourceCard({
             {uiText.resourseMadeUnderInitiativePrefixSr}
           </span>
           <span className="text-sm italic">
-            {resource.initiative?.name ?? ""}
+            {resource.initiative?.name ?? resource.authorUserName ?? ""}
           </span>
         </header>
 
@@ -51,13 +51,14 @@ export function ResourceCard({
         <div className="space-y-2">
           <span className="sr-only">{uiText.tagsTitle.all}</span>
           <TagsGroupsRender
+            colorIndexOffset={3}
             tags={resource.tags.map((t) => t.tag)}
             groupId={resource.name.replaceAll(" ", "")}
           />
         </div>
       </div>
 
-      <div className="flex gap-4 justify-between">
+      <div className="flex gap-4 justify-between border-t border-primary/30 pt-2">
         <section className="relative flex gap-4">
           <h5 className="sr-only">{uiText.smallCard.attachments.title}</h5>
           <ResourceAttachmentsCounter
