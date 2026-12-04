@@ -117,7 +117,19 @@ export function TopicsCTX({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!currentTopicId) {
-      setCurrentTopic(null);
+      if (topics.length === 0) {
+        setCurrentTopic(null);
+        return;
+      }
+
+      const randomIndex = Math.floor(Math.random() * topics.length);
+      const randomTopicVersions = topics[randomIndex].versions;
+      const randomTopicVersionRecentId =
+        randomTopicVersions[randomTopicVersions.length - 1].id;
+
+      void navigate(
+        `/Monitoreo/Iniciativas/${initiativeId}/Indicadores/${randomTopicVersionRecentId}`,
+      );
       return;
     }
 
@@ -157,7 +169,7 @@ export function TopicsCTX({ children }: { children: ReactNode }) {
     };
 
     void fetchTopicData();
-  }, [currentTopicId, navigate, initiativeId]);
+  }, [topics, currentTopicId, navigate, initiativeId]);
 
   return (
     <TopicsContext.Provider

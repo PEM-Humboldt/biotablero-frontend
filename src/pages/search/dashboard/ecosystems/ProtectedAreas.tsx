@@ -42,6 +42,7 @@ interface Props {
     meto: string;
     quote: string;
   };
+  isLoading: boolean;
   messages: MessageWrapperType;
   areaIdStr: string;
 }
@@ -54,6 +55,7 @@ export function ProtectedAreas({
   infoOpen,
   toggleInfo,
   texts,
+  isLoading,
   messages,
   areaIdStr,
 }: Props) {
@@ -103,6 +105,7 @@ export function ProtectedAreas({
       <TextBoxes
         addToReportWrapperId="ProtectedAreas"
         texts={texts}
+        isLoading={isLoading}
         download={{
           data: PAAreas,
           filename: `eco_protected_areas_${areaIdStr}.csv`,
