@@ -66,7 +66,7 @@ export function MapLegend({
   const { departmentId, initiativeId } = useParams();
   const [expanded, setExpanded] = useState(() => {
     if (typeof window !== "undefined") {
-      return window.innerWidth >= ScreenBreakpoint.XL;
+      return window.innerWidth >= Number(ScreenBreakpoint.XL);
     }
     return true;
   });

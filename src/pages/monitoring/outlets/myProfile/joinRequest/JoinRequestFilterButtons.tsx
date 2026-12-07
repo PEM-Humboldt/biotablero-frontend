@@ -29,7 +29,7 @@ export function JoinRequestFilterButtons({
   menuSettings: FilterJoinRequestSettings[];
   filteringCallback: FilterJoinRequestsCallback;
 }) {
-  const isPhone = window.innerWidth < ScreenBreakpoint.SM;
+  const isPhone = window.innerWidth < Number(ScreenBreakpoint.SM);
 
   return (
     <ButtonGroup

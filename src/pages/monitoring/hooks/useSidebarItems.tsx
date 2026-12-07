@@ -160,7 +160,7 @@ export function useSidebarItems() {
 
       return all;
     }, {});
-  }, [itemsList, groupsInfo]);
+  }, [itemsList]);
 
   return { items, initiativeSubPathsExclusion };
 }

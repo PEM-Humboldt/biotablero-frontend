@@ -2,7 +2,7 @@ import type {
   LocationCompleteInfo,
   TagInTopic,
 } from "pages/monitoring/types/odataResponse";
-import type { TagData } from "./initiative";
+import type { TagData } from "pages/monitoring/types/initiative";
 import type { LucideIcon } from "lucide-react";
 
 export enum TopicMetric {

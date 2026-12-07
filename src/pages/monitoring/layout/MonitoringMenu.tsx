@@ -77,7 +77,7 @@ function MonitoringMenuBtn({
   activePath: string[];
 }) {
   const { initiativeSubPathsExclusion } = useSidebarItems();
-  const isSidebar = window.innerWidth >= ScreenBreakpoint.XL;
+  const isSidebar = window.innerWidth >= Number(ScreenBreakpoint.XL);
 
   const isAction = "action" in item;
   const isActionActive = isAction && item.isActive;

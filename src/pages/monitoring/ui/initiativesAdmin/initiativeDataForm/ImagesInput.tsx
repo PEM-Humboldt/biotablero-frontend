@@ -257,7 +257,11 @@ function ImageLoadField({
           {imgUrl ? (
             <img
               src={imgUrl}
-              alt={uiText.initiative.module.images[fieldName].alt}
+              alt={
+                fieldName === "imageUrl" || fieldName === "bannerUrl"
+                  ? uiText.initiative.module.images[fieldName].alt
+                  : ""
+              }
               className="w-full h-full object-contain"
             />
           ) : (

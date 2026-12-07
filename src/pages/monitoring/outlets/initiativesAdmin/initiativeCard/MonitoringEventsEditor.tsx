@@ -174,7 +174,12 @@ export function MonitoringEventsEditor({
                     <div>
                       <MonitoringEventUpdater
                         event={event}
-                        updater={handleUpdateMonitoringEvent(event.id)}
+                        updater={(newAmount: number, date: Date) =>
+                          void handleUpdateMonitoringEvent(event.id)(
+                            newAmount,
+                            date,
+                          )
+                        }
                       />
                       <Button
                         onClick={() =>

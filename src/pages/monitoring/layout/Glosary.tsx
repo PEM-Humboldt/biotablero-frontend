@@ -114,7 +114,11 @@ export function Glosary() {
               size="icon"
               variant="ghost"
               onClick={() => {
-                isMobile ? setOpenMobile(false) : setOpen(false);
+                if (isMobile) {
+                  setOpenMobile(false);
+                } else {
+                  setOpen(false);
+                }
               }}
               title={uiText.search.closeBtn.title}
               aria-label={uiText.search.closeBtn.sr}

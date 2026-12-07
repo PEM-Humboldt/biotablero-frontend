@@ -18,14 +18,15 @@ export function TSAside() {
   return (
     <aside className="py-4 px-4 xl:px-8 xl:py-8">
       <div className="sticky top-8 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
-        <TSRecommendations />
+        {/* NOTE: habilitar cuando esté lista la funcionalidad de ver 3 historias random */}
+        {/* <TSRecommendations /> */}
         <OtherMonitoringResources />
       </div>
     </aside>
   );
 }
 
-function TSRecommendations() {
+export function TSRecommendations() {
   const { initiativeId } = useParams();
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -65,8 +66,7 @@ function TSRecommendations() {
       setIsLoading(false);
     };
 
-    // TODO: activar cuando esté disponible el llamado a historias random
-    // void fetchStories();
+    void fetchStories();
   }, [initiativeId]);
 
   if (isLoading) {
