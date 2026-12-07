@@ -1,7 +1,7 @@
 import InfoIcon from "@mui/icons-material/Info";
 import { IconTooltip } from "@ui/Tooltips";
 import { ShortInfo } from "@composites/ShortInfo";
-import SmallStackedBar from "@composites/charts/SmallStackedBar";
+import { SmallStackedBar } from "@composites/charts/SmallStackedBar";
 import { TextBoxes } from "@ui/TextBoxes";
 import { matchColor } from "pages/search/utils/matchColor";
 import type { MessageWrapperType } from "@composites/charts/withMessageWrapper";

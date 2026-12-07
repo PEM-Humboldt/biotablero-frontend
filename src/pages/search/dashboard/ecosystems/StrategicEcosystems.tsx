@@ -7,7 +7,7 @@ import { ShortInfo } from "@composites/ShortInfo";
 import { TextBoxes } from "@ui/TextBoxes";
 
 import { StrategicEcosystemsController } from "pages/search/dashboard/ecosystems/StrategicEcosystemsController";
-import SmallStackedBar from "@composites/charts/SmallStackedBar";
+import { SmallStackedBar } from "@composites/charts/SmallStackedBar";
 
 import { type SEData, SELabels } from "pages/search/types/ecosystems";
 import { formatNumber } from "@utils/format";

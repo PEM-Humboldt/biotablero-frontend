@@ -13,10 +13,10 @@ type colorsFunction = (param: string) => string;
 /**
  * Get the key for a value inside an object
  *
- * @param {Object} originalObject Object with key
- * @param {any} value value to find the key for
+ * @param originalObject - Object with key
+ * @param value - value to find the key for
  *
- * @returns {String} desired key
+ * @returns desired key
  */
 const findKey = (originalObject: Record<string, number>, value: number) =>
   Object.keys(originalObject).find((key) => originalObject[key] === value);
@@ -30,7 +30,7 @@ const findKey = (originalObject: Record<string, number>, value: number) =>
  *
  * @returns Tooltip elemtent
  */
-const tooltip = (value: number, color: string, label?: string) => {
+const Tooltip = (value: number, color: string, label?: string) => {
   const { showTooltipFromEvent } = useTooltip();
   return (event: React.MouseEvent<Element, MouseEvent>) => {
     showTooltipFromEvent(
@@ -78,7 +78,7 @@ const LineMeasureWrap = (
    *
    * @returns React component
    */
-  const LineMeasure: React.FC<BulletRectsItemProps> = (props) => {
+  function LineMeasure(props: BulletRectsItemProps) {
     const {
       animatedProps: { x, width },
       data,
@@ -99,7 +99,7 @@ const LineMeasureWrap = (
         y2={20}
         stroke={colors(measureKey)}
         strokeWidth={3}
-        onMouseEnter={tooltip(
+        onMouseEnter={Tooltip(
           data.v1,
           colors(measureKey),
           labels?.[measureKey],
@@ -112,7 +112,7 @@ const LineMeasureWrap = (
         }
       />
     );
-  };
+  }
 
   return LineMeasure;
 };
@@ -137,14 +137,14 @@ const CircleMarkerWrap = (
    *
    * @returns React component
    */
-  const CircleMarker: React.FC<BulletMarkersItemProps> = (props) => {
+  function CircleMarker(props: BulletMarkersItemProps) {
     const { x, y, data, onMouseLeave } = props;
     const markerKey = findKey(origMarkers, data.value) || "";
 
     return (
       <g
         transform={`translate(${x},0)`}
-        onMouseEnter={tooltip(
+        onMouseEnter={Tooltip(
           data.value,
           colors(markerKey),
           labels?.[markerKey],
@@ -159,7 +159,7 @@ const CircleMarkerWrap = (
         <circle cx={0} cy={y} r={6} fill={colors(markerKey)} />
       </g>
     );
-  };
+  }
 
   return CircleMarker;
 };
@@ -183,7 +183,7 @@ const NoTooltipRangeWrap = (
    *
    * @returns React component
    */
-  const NoTooltipRange: React.FC<BulletRectsItemProps> = (props) => {
+  function NoTooltipRange(props: BulletRectsItemProps) {
     const {
       animatedProps: { x, y, width, height },
       data,
@@ -202,7 +202,7 @@ const NoTooltipRangeWrap = (
         onClick={(event) => onClick(data, event)}
       />
     );
-  };
+  }
 
   return NoTooltipRange;
 };
@@ -232,7 +232,7 @@ interface BulletData {
 /**
  * Important: measures and markers are inverted with respect to nivo documentation
  */
-const Bullet: React.FC<BulletProps> = (props) => {
+function BulletBase(props: BulletProps) {
   const {
     height = 62,
     data,
@@ -291,6 +291,8 @@ const Bullet: React.FC<BulletProps> = (props) => {
       )}
     </div>
   );
-};
+}
 
-export default withMessageWrapper<BulletProps>(Bullet);
+const Bullet = withMessageWrapper<BulletProps>(BulletBase);
+
+export { Bullet };

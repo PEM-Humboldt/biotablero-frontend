@@ -1,7 +1,8 @@
 import InfoIcon from "@mui/icons-material/Info";
 import { IconTooltip } from "@ui/Tooltips";
 import { ShortInfo } from "@composites/ShortInfo";
-import SmallStackedBar, {
+import {
+  SmallStackedBar,
   type SmallStackedBarData,
 } from "@composites/charts/SmallStackedBar";
 import { TextBoxes } from "@ui/TextBoxes";
