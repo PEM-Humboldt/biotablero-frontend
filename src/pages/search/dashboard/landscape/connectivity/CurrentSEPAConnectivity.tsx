@@ -1,7 +1,7 @@
 import React from "react";
 import InfoIcon from "@mui/icons-material/Info";
 
-import DownloadCSV from "@ui/DownloadCSV";
+import { DownloadCSV } from "@ui/DownloadCSV";
 import { ShortInfo } from "@composites/ShortInfo";
 import { IconTooltip } from "@ui/Tooltips";
 import {

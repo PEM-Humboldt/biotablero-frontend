@@ -1,4 +1,3 @@
-import type { StyledComponent } from "styled-components";
 import styled from "styled-components";
 
 interface PropsLeg {
@@ -6,7 +5,34 @@ interface PropsLeg {
   disabled?: boolean;
 }
 
-const Legend: StyledComponent<any, any, {}> = styled.p<PropsLeg>`
+interface PropsPointLeg {
+  marginRight?: string;
+  marginLeft?: string;
+}
+
+interface PropsFilledLeg {
+  color: string;
+}
+
+interface PropsSquareBorderLeg {
+  color: string;
+}
+
+interface PropsLineLeg {
+  color: string;
+}
+
+interface PropsThickLineLeg {
+  color: string;
+}
+
+interface PropsTextLeg {
+  color: string;
+  image?: string;
+  hoverImage?: string;
+}
+
+const Legend = styled.p<PropsLeg>`
   display: ${(props) => {
     if (props.orientation === "column") {
       return "block";
@@ -20,14 +46,7 @@ const Legend: StyledComponent<any, any, {}> = styled.p<PropsLeg>`
   margin-right: 10px;
 `;
 
-interface PropsPointLeg {
-  marginRight?: string;
-  marginLeft?: string;
-}
-
-const PointLegend: StyledComponent<any, any, {}> = styled(
-  Legend,
-)<PropsPointLeg>`
+const PointLegend = styled(Legend)<PropsPointLeg>`
   &:before {
     display: inline-block;
     content: "";
@@ -40,34 +59,20 @@ const PointLegend: StyledComponent<any, any, {}> = styled(
   }
 `;
 
-interface PropsFilledLeg {
-  color: string;
-}
-
-const PointFilledLegend: StyledComponent<any, any, {}> = styled(
-  PointLegend,
-)<PropsFilledLeg>`
+const PointFilledLegend = styled(PointLegend)<PropsFilledLeg>`
   &:before {
     background-color: ${(props) => props.color};
   }
 `;
 
-const SquareFilledLegend: StyledComponent<any, any, {}> = styled(
-  PointLegend,
-)<PropsFilledLeg>`
+const SquareFilledLegend = styled(PointLegend)<PropsFilledLeg>`
   &:before {
     background-color: ${(props) => props.color};
     border-radius: 0;
   }
 `;
 
-interface PropsSquareBorderLeg {
-  color: string;
-}
-
-const SquareBorderLegend: StyledComponent<any, any, {}> = styled(
-  PointLegend,
-)<PropsSquareBorderLeg>`
+const SquareBorderLegend = styled(PointLegend)<PropsSquareBorderLeg>`
   &:before {
     color: #ffffff;
     border: 2px solid ${(props) => props.color};
@@ -77,11 +82,7 @@ const SquareBorderLegend: StyledComponent<any, any, {}> = styled(
   }
 `;
 
-interface PropsLineLeg {
-  color: string;
-}
-
-const LineLegend: StyledComponent<any, any, {}> = styled(Legend)<PropsLineLeg>`
+const LineLegend = styled(Legend)<PropsLineLeg>`
   &:before {
     display: inline-block;
     content: "";
@@ -94,22 +95,12 @@ const LineLegend: StyledComponent<any, any, {}> = styled(Legend)<PropsLineLeg>`
   }
 `;
 
-interface PropsThickLineLeg {
-  color: string;
-}
-
 const ThickLineLegend = styled(LineLegend)<PropsThickLineLeg>`
   &:before {
     border-bottom: 8px solid ${(props) => props.color};
     height: 0px;
   }
 `;
-
-interface PropsTextLeg {
-  color: string;
-  image?: string;
-  hoverImage?: string;
-}
 
 const TextLegend = styled(Legend)<PropsTextLeg>`
   margin-right: 1px;
@@ -147,9 +138,9 @@ const TextLegend = styled(Legend)<PropsTextLeg>`
 
 export {
   PointFilledLegend,
-  SquareFilledLegend,
+  SquareFilledLegend, // TODO: borrable
   SquareBorderLegend,
-  LineLegend,
-  ThickLineLegend,
-  TextLegend,
+  LineLegend, // TODO: borrable
+  ThickLineLegend, // TODO: borrable
+  TextLegend, // TODO: borrable
 };

@@ -8,7 +8,7 @@ interface Props {
   className?: string;
 }
 
-function DownloadCSV(props: Props) {
+export function DownloadCSV(props: Props) {
   const {
     data = {},
     filename = "",
@@ -33,5 +33,3 @@ function DownloadCSV(props: Props) {
     </div>
   );
 }
-
-export default DownloadCSV;
