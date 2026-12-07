@@ -1,4 +1,4 @@
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { TextsObject } from "pages/search/types/texts";
 import type { MetricsTypes } from "pages/search/types/metrics";
 

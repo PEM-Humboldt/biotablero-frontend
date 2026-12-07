@@ -2,12 +2,12 @@ import type { SmallBarsData } from "@composites/charts/SmallBars";
 import type { currentPAConn, DPC } from "pages/search/types/connectivity";
 import { formatNumber } from "@utils/format";
 import { type SmallBarTooltip } from "@composites/charts/SmallBars";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { RasterLayer } from "pages/search/types/layers";
 import { matchColor } from "pages/search/utils/matchColor";
 import type { CancelTokenSource } from "axios";
 import type { MetricTypesMap } from "pages/search/types/metrics";
-import LayerAPI from "pages/search/api/layerAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
 import { MetricsUtils } from "pages/search/utils/metrics";
 
 type DpcGraphData = ReturnType<CurrentPAConnectivityController["getGraphData"]>;

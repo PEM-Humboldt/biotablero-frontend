@@ -1,4 +1,4 @@
-import axios, { CancelTokenSource } from "axios";
+import axios, { type AxiosRequestConfig, type AxiosResponse } from "axios";
 import type { SCIHF } from "pages/search/types/forest";
 import type { cfData } from "pages/search/types/compensationFactor";
 import type {
@@ -8,14 +8,8 @@ import type {
 } from "pages/search/types/connectivity";
 import type { HFPersistence } from "pages/search/types/humanFootprint";
 import type { concentration } from "pages/search/types/richness";
-import { gaps } from "pages/search/types/richness";
-import {
-  portfoliosByTarget,
-  targetOrPortfolio,
-} from "pages/search/types/portfolios";
-import { geofenceDetails } from "pages/search/types/dashboard";
 
-class BackendAPI {
+export class BackendAPI {
   /** ****** */
   /** FOREST */
   /** ****** */
@@ -139,9 +133,9 @@ class BackendAPI {
 
   /**
    * Request the layer of the biomes by EA
-   * @param {Number | String} areaId id ea to request
+   * @param areaId - id ea to request
    *
-   * @return {ShapeAPIObject} layer object to be loaded in the map
+   * @return layer object to be loaded in the map
    */
   static requestBiomesbyEALayer(areaId: number | string) {
     const source = axios.CancelToken.source();
@@ -198,11 +192,11 @@ class BackendAPI {
    * Get the layer of a strategic ecosystem in a given area.
    * Data obtained from connectivity service
    *
-   * @param {String} areaType area type id, f.e. "ea", "states"
-   * @param {Number | String} areaId area id to request, f.e. "CRQ", 24
-   * @param {String} seType strategic ecosystem type to request geometry
+   * @param areaType - area type id, f.e. "ea", "states"
+   * @param areaId - area id to request, f.e. "CRQ", 24
+   * @param seType - strategic ecosystem type to request geometry
    *
-   * @return {ShapeAPIObject} layer object to be loaded in the map
+   * @return layer object to be loaded in the map
    */
   static requestPAConnSELayer(
     areaType: string,
@@ -223,10 +217,10 @@ class BackendAPI {
    * Get the geometry associated for the structural condition index with human footprint persistence
    * in the given area.
    *
-   * @param {String} areaType area type id, f.e. "ea", "states"
-   * @param {Number | String} areaId area id to request, f.e. "CRQ", 24
+   * @param areaType - area type id, f.e. "ea", "states"
+   * @param areaId - area id to request, f.e. "CRQ", 24
    *
-   * @return {ShapeAPIObject} layer object to be loaded in the map
+   * @return layer object to be loaded in the map
    */
   static requestSCIHFGLayer(areaType: string, areaId: number | string) {
     const source = axios.CancelToken.source();
@@ -243,12 +237,12 @@ class BackendAPI {
    * Get the geometry associated to protected areas in a given combination of structural condition
    * index and human footprint persistence in an specific area.
    *
-   * @param {String} areaType area type id, f.e. "ea", "states"
-   * @param {Number | String} areaId area id to request, f.e. "CRQ", 24
-   * @param {String} sciCat sci category
-   * @param {String} hfPers hf persistence category
+   * @param areaType - area type id, f.e. "ea", "states"
+   * @param areaId - area id to request, f.e. "CRQ", 24
+   * @param sciCat - sci category
+   * @param hfPers - hf persistence category
    *
-   * @return {ShapeAPIObject} layer object to be loaded in the map
+   * @return layer object to be loaded in the map
    */
   static requestSCIHFPALayer(
     areaType: string,
@@ -269,10 +263,10 @@ class BackendAPI {
   /**
    * Get the geometry associated for the human footprint persistence in the given area.
    *
-   * @param {String} areaType area type id, f.e. "ea", "states"
-   * @param {Number | String} areaId area id to request, f.e. "CRQ", 24
+   * @param areaType - area type id, f.e. "ea", "states"
+   * @param areaId - area id to request, f.e. "CRQ", 24
    *
-   * @return {ShapeAPIObject} layer object to be loaded in the map
+   * @return layer object to be loaded in the map
    */
   static requestHFPersistenceLayer(areaType: string, areaId: string | number) {
     const source = axios.CancelToken.source();
@@ -292,17 +286,33 @@ class BackendAPI {
   /**
    * Request an endpoint through a GET request
    *
-   * @param {String} endpoint endpoint to attach to url
+   * @param endpoint - endpoint to attach to url
    */
-  static makeGetRequest(endpoint: string, options = {}, completeRes = false) {
-    const config = {
+  static makeGetRequest<T = unknown>(
+    endpoint: string,
+    options?: AxiosRequestConfig,
+    completeRes?: false,
+  ): Promise<T>;
+  static makeGetRequest<T = unknown>(
+    endpoint: string,
+    options: AxiosRequestConfig,
+    completeRes: true,
+  ): Promise<AxiosResponse<T>>;
+  static async makeGetRequest<T = unknown>(
+    endpoint: string,
+    options: AxiosRequestConfig = {},
+    completeRes = false,
+  ): Promise<AxiosResponse<T> | T | string> {
+    const config: AxiosRequestConfig = {
       ...options,
       headers: {
+        ...options.headers,
         Authorization: `apiKey ${window._env_?.VITE_BACKEND_KEY || import.meta.env.VITE_BACKEND_KEY}`,
       },
     };
+
     return axios
-      .get(
+      .get<T>(
         `${window._env_?.VITE_BACKEND_URL || import.meta.env.VITE_BACKEND_URL}/${endpoint}`,
         config,
       )
@@ -312,20 +322,23 @@ class BackendAPI {
         }
         return res.data;
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         if (axios.isCancel(error)) {
-          return Promise.resolve("request canceled");
+          return "request canceled";
         }
-        let message = "Bad GET response. Try later";
-        if (error.response) {
-          message = error.response.status;
+        let message: string | number = "Bad GET response. Try later";
+        if (axios.isAxiosError(error)) {
+          if (error.response) {
+            message = error.response.status;
+          }
+          if (
+            error.request instanceof XMLHttpRequest &&
+            error.request.statusText === ""
+          ) {
+            message = "no-data-available";
+          }
         }
-        if (error.request && error.request.statusText === "") {
-          message = "no-data-available";
-        }
-        return Promise.reject(message);
+        return Promise.reject(new Error(String(message)));
       });
   }
 }
-
-export default BackendAPI;

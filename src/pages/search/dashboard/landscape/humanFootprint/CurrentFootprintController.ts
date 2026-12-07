@@ -3,9 +3,9 @@ import type { CancelTokenSource } from "axios";
 
 import type { LargeStackedBarData } from "@composites/charts/LargeStackedBar";
 import type { MetricTypesMap } from "pages/search/types/metrics";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import { MetricsUtils } from "pages/search/utils/metrics";
-import LayerAPI from "pages/search/api/layerAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
 
 type HFCategory = keyof Omit<MetricTypesMap["currentHF"], "id">;
 

@@ -4,7 +4,7 @@ import L from "leaflet";
 import type * as geojson from "geojson";
 
 import { LegacyCTX, SearchCTX } from "pages/search/hooks/SearchContext";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { AreaIdBasic } from "pages/search/types/dashboard";
 import { MapViewer } from "pages/search/MapViewer";
 import { GeoServerAPI } from "@api/geoServer";

@@ -8,7 +8,7 @@ import {
   ErrorMessage,
   LoadingMessage,
 } from "pages/search/selector/selectorMessages";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { AreaType } from "pages/search/types/dashboard";
 import {
   type SrchType,
@@ -80,7 +80,7 @@ export function Selector({ showDrawControls }: SelectorProps) {
     void testBackend();
   }, [showDrawControls]);
 
-  let ComponentToRender: React.FC<any>;
+  let ComponentToRender;
 
   if (isLoadingAreaTypes) {
     ComponentToRender = () => <LoadingMessage />;
@@ -124,7 +124,7 @@ export function Selector({ showDrawControls }: SelectorProps) {
     },
   ];
 
-  const onChange = (lvl: string, expTab: string) => {
+  const onChange = (_lvl: string, expTab: string) => {
     let searchFor: SrchType | null = null;
     if (expTab === "panel1-Geocerca") {
       searchFor = "definedArea";

@@ -1,4 +1,4 @@
-import BackendAPI from "pages/search/api/backendAPI";
+import { BackendAPI } from "pages/search/api/backendAPI";
 import type {
   ShapeLayer,
   CompensationFactorPropierties,

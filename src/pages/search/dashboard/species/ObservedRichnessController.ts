@@ -1,6 +1,6 @@
 import type { CancelTokenSource } from "axios";
-import LayerAPI from "pages/search/api/layerAPI";
-import SearchAPI from "pages/search/api/searchAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import { MetricsUtils } from "pages/search/utils/metrics";
 
 export type ObservedRichnessDataType = {

@@ -6,7 +6,7 @@ import {
   useSearchStateCTX,
 } from "pages/search/hooks/SearchContext";
 import type { AreaIdBasic, AreaType } from "pages/search/types/dashboard";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import { SearchUpdated } from "pages/search/hooks/SearchReducer";
 
 interface SearchAreasProps {

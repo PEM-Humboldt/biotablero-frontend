@@ -12,7 +12,7 @@ export interface RasterAPIObject {
 }
 
 export interface BlobAPIObject {
-  request: Promise<Blob>;
+  request: Promise<Blob | string>;
   source: CancelTokenSource;
 }
 

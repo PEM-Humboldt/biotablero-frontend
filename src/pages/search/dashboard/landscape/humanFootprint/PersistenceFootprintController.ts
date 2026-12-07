@@ -1,5 +1,5 @@
 import { formatNumber } from "@utils/format";
-import BackendAPI from "pages/search/api/backendAPI";
+import { BackendAPI } from "pages/search/api/backendAPI";
 import type { ShapeLayer } from "pages/search/types/layers";
 import { matchColor } from "pages/search/utils/matchColor";
 import type { ShapeAPIObject } from "pages/search/types/api";

@@ -1,4 +1,4 @@
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { SEData } from "pages/search/types/ecosystems";
 import { SETypes } from "pages/search/types/ecosystems";
 import type { CancelTokenSource } from "axios";

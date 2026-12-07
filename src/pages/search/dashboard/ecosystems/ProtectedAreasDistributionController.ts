@@ -1,4 +1,4 @@
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { CancelTokenSource } from "axios";
 import type { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
 import type { SEKey } from "pages/search/types/ecosystems";

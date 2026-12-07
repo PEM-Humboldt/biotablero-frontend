@@ -1,9 +1,9 @@
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { RasterLayer } from "pages/search/types/layers";
 import { type CancelTokenSource } from "axios";
 import type { TimelineHF } from "pages/search/types/humanFootprint";
 import { MetricsUtils } from "pages/search/utils/metrics";
-import LayerAPI from "pages/search/api/layerAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
 import type { MetricsTypes, MetricTypesMap } from "pages/search/types/metrics";
 import { matchColor } from "pages/search/utils/matchColor";
 

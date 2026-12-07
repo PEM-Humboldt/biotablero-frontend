@@ -1,5 +1,5 @@
-import SearchAPI from "pages/search/api/searchAPI";
-import LayerAPI from "pages/search/api/layerAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
 import type { RasterLayer } from "pages/search/types/layers";
 import type { CancelTokenSource } from "axios";
 import { MetricsUtils } from "pages/search/utils/metrics";

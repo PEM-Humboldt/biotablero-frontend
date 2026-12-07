@@ -2,8 +2,8 @@ import type {
   SmallBarsData,
   SmallBarsDataDetails,
 } from "@composites/charts/SmallBars";
-import SearchAPI from "pages/search/api/searchAPI";
-import LayerAPI from "pages/search/api/layerAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
 import type { ForestLPExt } from "pages/search/types/forest";
 import { formatNumber } from "@utils/format";
 import { type SmallBarTooltip } from "@composites/charts/SmallBars";
