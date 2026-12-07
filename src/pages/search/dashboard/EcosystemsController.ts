@@ -1,10 +1,10 @@
 import SearchAPI from "pages/search/api/searchAPI";
 import LayerAPI from "pages/search/api/layerAPI";
-import { RasterLayer } from "pages/search/types/layers";
-import { CancelTokenSource } from "axios";
+import type { RasterLayer } from "pages/search/types/layers";
+import type { CancelTokenSource } from "axios";
 import { MetricsUtils } from "pages/search/utils/metrics";
 import { transformCoverageValues } from "pages/search/dashboard/ecosystems/transformData";
-import { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
+import type { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
 
 /**
  * Controller for Ecosystems Component

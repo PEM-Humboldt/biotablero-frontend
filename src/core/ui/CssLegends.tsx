@@ -1,4 +1,5 @@
-import styled, { StyledComponent } from "styled-components";
+import type { StyledComponent } from "styled-components";
+import styled from "styled-components";
 
 interface PropsLeg {
   orientation?: string;
@@ -7,7 +8,9 @@ interface PropsLeg {
 
 const Legend: StyledComponent<any, any, {}> = styled.p<PropsLeg>`
   display: ${(props) => {
-    if (props.orientation === "column") return "block";
+    if (props.orientation === "column") {
+      return "block";
+    }
     return "inline-block";
   }};
   font-size: 12px;

@@ -1,12 +1,12 @@
-import { SmallBarsData } from "@composites/charts/SmallBars";
-import { currentPAConn, DPC } from "pages/search/types/connectivity";
+import type { SmallBarsData } from "@composites/charts/SmallBars";
+import type { currentPAConn, DPC } from "pages/search/types/connectivity";
 import { formatNumber } from "@utils/format";
 import { type SmallBarTooltip } from "@composites/charts/SmallBars";
 import SearchAPI from "pages/search/api/searchAPI";
-import { RasterLayer } from "pages/search/types/layers";
+import type { RasterLayer } from "pages/search/types/layers";
 import { matchColor } from "pages/search/utils/matchColor";
-import { CancelTokenSource } from "axios";
-import { MetricTypesMap } from "pages/search/types/metrics";
+import type { CancelTokenSource } from "axios";
+import type { MetricTypesMap } from "pages/search/types/metrics";
 import LayerAPI from "pages/search/api/layerAPI";
 import { MetricsUtils } from "pages/search/utils/metrics";
 

@@ -1,5 +1,6 @@
 import { Button } from "@ui/shadCN/component/button";
-import { FormEvent, useMemo, useState } from "react";
+import type { FormEvent } from "react";
+import { useMemo, useState } from "react";
 import { LabeledInput } from "@ui/LabeledInput";
 import {
   Select,

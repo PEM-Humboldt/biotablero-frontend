@@ -1,11 +1,14 @@
-import { SELabels, SEData, SEPAData } from "pages/search/types/ecosystems";
-import { MetricTypesMap } from "pages/search/types/metrics";
+import type { SEData, SEPAData } from "pages/search/types/ecosystems";
+import { SELabels } from "pages/search/types/ecosystems";
+import type { MetricTypesMap } from "pages/search/types/metrics";
 
 export const transformPAValues = (
   rawData: Array<SEPAData>,
   totalArea: number,
 ) => {
-  if (!rawData || rawData.length === 0) return [];
+  if (!rawData || rawData.length === 0) {
+    return [];
+  }
   const totalAreaValue = Number.isFinite(Number(totalArea))
     ? Number(totalArea)
     : 0;
@@ -37,8 +40,12 @@ export const transformPAValues = (
   );
 
   data.sort((first, second) => {
-    if (first.area > second.area) return -1;
-    if (first.area < second.area) return 1;
+    if (first.area > second.area) {
+      return -1;
+    }
+    if (first.area < second.area) {
+      return 1;
+    }
     return 0;
   });
   const noProtectedArea = totalAreaValue > 0 ? totalAreaValue - PATotalArea : 0;
@@ -54,7 +61,9 @@ export const transformPAValues = (
 export const transformCoverageValues = (
   rawData: MetricTypesMap["coverage"],
 ) => {
-  if (!rawData) return [];
+  if (!rawData) {
+    return [];
+  }
 
   const { id, ...classes } = rawData;
   const items = [];
@@ -73,7 +82,9 @@ export const transformCoverageValues = (
 };
 
 export const transformSEValues = (seRawData: SEData, SETotalArea: number) => {
-  if (!seRawData) return [];
+  if (!seRawData) {
+    return [];
+  }
   const seArea = Number.isFinite(Number(seRawData.area))
     ? Number(seRawData.area)
     : 0;
@@ -104,7 +115,9 @@ export const transformSEAreas = (
   rawData: Array<SEData>,
   generalArea: number,
 ) => {
-  if (!rawData) return [];
+  if (!rawData) {
+    return [];
+  }
   const generalAreaValue = Number.isFinite(Number(generalArea))
     ? Number(generalArea)
     : 0;

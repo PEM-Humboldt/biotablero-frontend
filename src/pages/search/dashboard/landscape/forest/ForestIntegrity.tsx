@@ -14,12 +14,13 @@ import {
   SearchLegacyCTX,
   type LegacyContextValues,
 } from "pages/search/hooks/SearchContext";
-import { SCICats, HFCats, SCIHF } from "pages/search/types/forest";
+import type { SCIHF } from "pages/search/types/forest";
+import { SCICats, HFCats } from "pages/search/types/forest";
 import type { TextsObject } from "pages/search/types/texts";
 import Pie from "@composites/charts/Pie";
 import SmallStackedBar from "@composites/charts/SmallStackedBar";
 import { type MessageWrapperType } from "@composites/charts/withMessageWrapper";
-import { ShapeLayer } from "pages/search/types/layers";
+import type { ShapeLayer } from "pages/search/types/layers";
 import { ForestIntegrityController } from "pages/search/dashboard/landscape/forest/ForestIntegrityController";
 
 type SCIHFCats = `${(typeof SCICats)[number]}-${(typeof HFCats)[number]}`;

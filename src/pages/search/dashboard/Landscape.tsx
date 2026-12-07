@@ -68,7 +68,7 @@ class Landscape extends React.Component<Props, State> {
 
   componentDidMount() {
     const { areaType } = this.context as LegacyContextValues;
-    let visible = areaType?.id === "ea" ? "fc" : "hf";
+    const visible = areaType?.id === "ea" ? "fc" : "hf";
     this.setState((prev) => ({
       visible: visible,
     }));

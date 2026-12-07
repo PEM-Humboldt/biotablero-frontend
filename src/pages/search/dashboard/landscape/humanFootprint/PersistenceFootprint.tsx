@@ -11,11 +11,11 @@ import { matchColor } from "pages/search/utils/matchColor";
 import BackendAPI from "pages/search/api/backendAPI";
 import { TextBoxes } from "@ui/TextBoxes";
 
-import { HFPersistence } from "pages/search/types/humanFootprint";
+import type { HFPersistence } from "pages/search/types/humanFootprint";
 import type { TextsObject } from "pages/search/types/texts";
 import { LargeStackedBar } from "@composites/charts/LargeStackedBar";
 import { type MessageWrapperType } from "@composites/charts/withMessageWrapper";
-import { ShapeLayer } from "pages/search/types/layers";
+import type { ShapeLayer } from "pages/search/types/layers";
 import { PersistenceFootprintController } from "pages/search/dashboard/landscape/humanFootprint/PersistenceFootprintController";
 
 const getLabel = {

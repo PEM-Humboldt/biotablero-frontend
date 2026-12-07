@@ -1,8 +1,8 @@
-import { RasterLayer } from "pages/search/types/layers";
-import { CancelTokenSource } from "axios";
+import type { RasterLayer } from "pages/search/types/layers";
+import type { CancelTokenSource } from "axios";
 
-import { LargeStackedBarData } from "@composites/charts/LargeStackedBar";
-import { MetricTypesMap } from "pages/search/types/metrics";
+import type { LargeStackedBarData } from "@composites/charts/LargeStackedBar";
+import type { MetricTypesMap } from "pages/search/types/metrics";
 import SearchAPI from "pages/search/api/searchAPI";
 import { MetricsUtils } from "pages/search/utils/metrics";
 import LayerAPI from "pages/search/api/layerAPI";
@@ -66,7 +66,9 @@ export class CurrentFootprintController {
   }
 
   private getHFCategory(value: number): HFCategory {
-    if (Number.isNaN(value)) return "Natural";
+    if (Number.isNaN(value)) {
+      return "Natural";
+    }
 
     for (const range of HFCategoriesRanges) {
       if (value <= range.max) {
@@ -183,7 +185,9 @@ export class CurrentFootprintController {
   transformData = (
     resData: MetricTypesMap["currentHF"],
   ): LargeStackedBarData[] => {
-    if (!resData) return [];
+    if (!resData) {
+      return [];
+    }
 
     const { id, ...categories } = resData;
 

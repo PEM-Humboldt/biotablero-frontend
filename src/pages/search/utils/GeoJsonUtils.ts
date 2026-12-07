@@ -1,5 +1,5 @@
-import { FeatureCollection } from "geojson";
-import { ShapeLayer } from "pages/search/types/layers";
+import type { FeatureCollection } from "geojson";
+import type { ShapeLayer } from "pages/search/types/layers";
 
 /**
  * Check if layers list has at least one invalid object
@@ -13,7 +13,9 @@ export const hasInvalidGeoJson = (layers: Array<ShapeLayer>): boolean => {
       l.json && typeof l.json === "object" && Object.keys(l.json).length === 0,
   );
 
-  if (listHasInvalidObject) return true;
+  if (listHasInvalidObject) {
+    return true;
+  }
 
   const listHasInvalidFeature = layers.some(
     (l) =>

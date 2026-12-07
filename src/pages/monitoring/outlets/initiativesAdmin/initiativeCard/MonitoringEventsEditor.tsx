@@ -1,4 +1,4 @@
-import { ODataParams } from "@appTypes/odata";
+import type { ODataParams } from "@appTypes/odata";
 import { ODataSearchBar } from "@composites/ODataSearchBar";
 import { TablePager } from "@composites/TablePager";
 import { LOCALE } from "@config/global";
@@ -12,11 +12,11 @@ import {
 } from "pages/monitoring/api/services/monitoringEvents";
 import { isMonitoringAPIError } from "pages/monitoring/api/types/guards";
 
-import {
+import type {
   InitiativeDisplayInfo,
   InitiativeDisplayInfoShort,
 } from "pages/monitoring/types/initiative";
-import { MonitoringEvent } from "pages/monitoring/types/monitoringEvents";
+import type { MonitoringEvent } from "pages/monitoring/types/monitoringEvents";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { monitoringEventsSearchBarComponents } from "pages/monitoring/outlets/initiativesAdmin/initiativeCard/monitoringEventsEditor/layout/monitoringEventsSearchBarComponents";
 import { ErrorsList } from "@ui/LabelingWithErrors";

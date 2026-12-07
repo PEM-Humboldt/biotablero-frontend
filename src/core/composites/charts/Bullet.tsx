@@ -1,9 +1,9 @@
 import React from "react";
-import {
+import type {
   BulletMarkersItemProps,
   BulletRectsItemProps,
-  ResponsiveBullet,
 } from "@nivo/bullet";
+import { ResponsiveBullet } from "@nivo/bullet";
 import { BasicTooltip, useTooltip } from "@nivo/tooltip";
 import { animated, to } from "@react-spring/web";
 
@@ -86,7 +86,9 @@ const LineMeasureWrap = (
     } = props;
     const measureKey = findKey(origMeasures, data.v1) || "";
     const xVal = to([x, width], (vx, vw) => {
-      if (reverse) return vx;
+      if (reverse) {
+        return vx;
+      }
       return vx + vw;
     });
     return (

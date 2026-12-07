@@ -2,8 +2,8 @@ import type {
   LocationCompleteInfo,
   TagInTopic,
 } from "pages/monitoring/types/odataResponse";
-import { TagData } from "./initiative";
-import { LucideIcon } from "lucide-react";
+import type { TagData } from "./initiative";
+import type { LucideIcon } from "lucide-react";
 
 export enum TopicMetric {
   OCCUPATION_SPECIES = 1,

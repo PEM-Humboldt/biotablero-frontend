@@ -1,13 +1,18 @@
-import axios, { AxiosRequestConfig } from "axios";
+import type { AxiosRequestConfig } from "axios";
+import axios from "axios";
 import { getKeycloak } from "@api/auth";
-import { RequestAPIObject, RasterAPIObject } from "pages/search/types/api";
-import { AreaIdBasic, AreaType, AreaId } from "pages/search/types/dashboard";
-import {
+import type { RequestAPIObject, RasterAPIObject } from "pages/search/types/api";
+import type {
+  AreaIdBasic,
+  AreaType,
+  AreaId,
+} from "pages/search/types/dashboard";
+import type {
   MetricInfoResponse,
   MetricTypesMap,
   MetricsTypes,
 } from "pages/search/types/metrics";
-import * as geojson from "geojson";
+import type * as geojson from "geojson";
 
 class SearchAPI {
   static readonly backEndUrl =
@@ -17,7 +22,7 @@ class SearchAPI {
   /**
    * Check if search backend is up
    */
-  static requestTestBackend(): Promise<Array<String>> {
+  static requestTestBackend(): Promise<Array<string>> {
     return SearchAPI.makeGetRequest(`health`);
   }
 
@@ -243,9 +248,12 @@ class SearchAPI {
           return Promise.resolve("request canceled");
         }
         let message = "Bad GET response. Try later";
-        if (error.response) message = error.response.status;
-        if (error.request && error.request.statusText === "")
+        if (error.response) {
+          message = error.response.status;
+        }
+        if (error.request && error.request.statusText === "") {
           message = "no-data-available";
+        }
         return Promise.reject(message);
       });
   }
@@ -269,8 +277,12 @@ class SearchAPI {
       .then((res) => res.data)
       .catch((error) => {
         let message = "Bad POST response. Try later";
-        if (error.response) message = error.response.status;
-        if (error.request.statusText === "") message = "no-data-available";
+        if (error.response) {
+          message = error.response.status;
+        }
+        if (error.request.statusText === "") {
+          message = "no-data-available";
+        }
         return Promise.reject(message);
       });
   }
@@ -304,9 +316,12 @@ class SearchAPI {
                 .then((res) => res.data)
                 .catch((error) => {
                   let message = "Bad POST response. Try later";
-                  if (error.response) message = error.response.status;
-                  if (error.request.statusText === "")
+                  if (error.response) {
+                    message = error.response.status;
+                  }
+                  if (error.request.statusText === "") {
                     message = "no-data-available";
+                  }
                   return Promise.reject(message);
                 });
             })

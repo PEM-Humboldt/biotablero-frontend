@@ -1,5 +1,5 @@
 import axios from "axios";
-import { BlobAPIObject } from "pages/search/types/api";
+import type { BlobAPIObject } from "pages/search/types/api";
 
 class LayerAPI {
   /**
@@ -21,9 +21,12 @@ class LayerAPI {
             return Promise.resolve("request canceled");
           }
           let message = "Bad GET response. Try later";
-          if (error.response) message = error.response.status;
-          if (error.request && error.request.statusText === "")
+          if (error.response) {
+            message = error.response.status;
+          }
+          if (error.request && error.request.statusText === "") {
             message = "no-data-available";
+          }
           return Promise.reject(message);
         }),
       source: source,

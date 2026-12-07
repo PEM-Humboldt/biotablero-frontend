@@ -137,12 +137,14 @@ function MonitoringMenuBtn({
   );
 }
 
-const ItemContent = ({ item }: { item: SidebarItem }) => (
-  <div>
-    <item.icon
-      strokeWidth={1.5}
-      className="mx-auto size-4 md:size-6 shrink-0"
-    />
-    <span className="text-center shrink-0 truncate">{item.label}</span>
-  </div>
-);
+function ItemContent({ item }: { item: SidebarItem }) {
+  return (
+    <div>
+      <item.icon
+        strokeWidth={1.5}
+        className="mx-auto size-4 md:size-6 shrink-0"
+      />
+      <span className="text-center shrink-0 truncate">{item.label}</span>
+    </div>
+  );
+}

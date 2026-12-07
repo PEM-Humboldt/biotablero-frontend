@@ -1,6 +1,7 @@
 import SearchAPI from "pages/search/api/searchAPI";
-import { SEData, SETypes } from "pages/search/types/ecosystems";
-import { CancelTokenSource } from "axios";
+import type { SEData } from "pages/search/types/ecosystems";
+import { SETypes } from "pages/search/types/ecosystems";
+import type { CancelTokenSource } from "axios";
 
 /**
  * Controller for Strategic Ecosystems Component

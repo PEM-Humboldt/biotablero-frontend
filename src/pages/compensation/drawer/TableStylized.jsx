@@ -1,47 +1,49 @@
 import PropTypes from "prop-types";
 import React from "react";
 
-const TableStylized = ({
+function TableStylized({
   headers,
   rows,
   footers,
   classTable,
   remarkedElement,
   hide,
-}) => (
-  <div>
-    <table
-      className={`graphcard ${classTable}`}
-      style={{ display: hide ? "none" : "inline-table" }}
-    >
-      <thead>
-        <tr className="row1table">
-          {headers.map((element, i) => (
-            <th key={`header-${i}`}>{element}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr className="row2table" key={row.key}>
-            {row.values.map((element, i) => (
-              <td key={`row-${row.key}-${i}`}>
-                {remarkedElement === element ? <b>{element}</b> : element}
-              </td>
+}) {
+  return (
+    <div>
+      <table
+        className={`graphcard ${classTable}`}
+        style={{ display: hide ? "none" : "inline-table" }}
+      >
+        <thead>
+          <tr className="row1table">
+            {headers.map((element, i) => (
+              <th key={`header-${i}`}>{element}</th>
             ))}
           </tr>
-        ))}
-      </tbody>
-      <tfoot>
-        <tr className="row3table">
-          {footers.map((element, i) => (
-            <td key={`footer-${i}`}>{element}</td>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr className="row2table" key={row.key}>
+              {row.values.map((element, i) => (
+                <td key={`row-${row.key}-${i}`}>
+                  {remarkedElement === element ? <b>{element}</b> : element}
+                </td>
+              ))}
+            </tr>
           ))}
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-);
+        </tbody>
+        <tfoot>
+          <tr className="row3table">
+            {footers.map((element, i) => (
+              <td key={`footer-${i}`}>{element}</td>
+            ))}
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
+}
 
 // headers, footers and rows.values must have the same length
 TableStylized.propTypes = {

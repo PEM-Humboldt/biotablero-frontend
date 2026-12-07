@@ -6,11 +6,12 @@ class GeoServerAPI {
    */
   static requestProjectLayersByCompany(companyName, projectName) {
     if (companyName === "GEB") {
-      if (projectName)
+      if (projectName) {
         return GeoServerAPI.requestWFSBiotablero(
           "User_GEB_projects",
           `CQL_FILTER=NOM_GEN='${projectName}'`,
         );
+      }
       const response = GeoServerAPI.requestWFSBiotablero("User_GEB_projects");
       return response;
     }
@@ -21,11 +22,12 @@ class GeoServerAPI {
    * Request the GEB layers, all projects or by project ID
    */
   static requestEnvironmentalEntities(envEntity) {
-    if (envEntity)
+    if (envEntity) {
       return GeoServerAPI.requestWFSBiotablero(
         "BIOMAS_BY_CAR_MP",
         `CQL_FILTER=GroupByCar%20like%20"%'${envEntity}'"`,
       );
+    }
     const response = GeoServerAPI.requestWFSBiotablero("BIOMAS_BY_CAR_MP");
     return response;
   }

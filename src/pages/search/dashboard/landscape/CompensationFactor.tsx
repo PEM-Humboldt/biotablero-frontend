@@ -11,12 +11,12 @@ import {
   SearchLegacyCTX,
   type LegacyContextValues,
 } from "pages/search/hooks/SearchContext";
-import { cfData } from "pages/search/types/compensationFactor";
+import type { cfData } from "pages/search/types/compensationFactor";
 import type { TextsObject } from "pages/search/types/texts";
 import { LargeStackedBar } from "@composites/charts/LargeStackedBar";
 import { type MessageWrapperType } from "@composites/charts/withMessageWrapper";
 import { CompensationFactorController } from "pages/search/dashboard/landscape/CompensationFactorController";
-import { ShapeLayer } from "pages/search/types/layers";
+import type { ShapeLayer } from "pages/search/types/layers";
 
 interface cfDataExt extends cfData {
   label: string;
@@ -87,7 +87,9 @@ class CompensationFactor extends React.Component<
     const areaTypeId = areaType!.id;
     const areaIdId = areaId!.id.toString();
 
-    if (areaTypeId !== "ea") return;
+    if (areaTypeId !== "ea") {
+      return;
+    }
 
     this.CFController.setArea(areaTypeId, areaIdId);
 

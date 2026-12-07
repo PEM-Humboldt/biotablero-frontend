@@ -1,13 +1,14 @@
 import axios, { CancelTokenSource } from "axios";
-import { SCIHF } from "pages/search/types/forest";
-import { cfData } from "pages/search/types/compensationFactor";
-import {
+import type { SCIHF } from "pages/search/types/forest";
+import type { cfData } from "pages/search/types/compensationFactor";
+import type {
   currentPAConn,
   currentSEPAConn,
   timelinePAConn,
 } from "pages/search/types/connectivity";
-import { HFPersistence } from "pages/search/types/humanFootprint";
-import { concentration, gaps } from "pages/search/types/richness";
+import type { HFPersistence } from "pages/search/types/humanFootprint";
+import type { concentration } from "pages/search/types/richness";
+import { gaps } from "pages/search/types/richness";
 import {
   portfoliosByTarget,
   targetOrPortfolio,
@@ -316,9 +317,12 @@ class BackendAPI {
           return Promise.resolve("request canceled");
         }
         let message = "Bad GET response. Try later";
-        if (error.response) message = error.response.status;
-        if (error.request && error.request.statusText === "")
+        if (error.response) {
+          message = error.response.status;
+        }
+        if (error.request && error.request.statusText === "") {
           message = "no-data-available";
+        }
         return Promise.reject(message);
       });
   }

@@ -6,8 +6,9 @@ import {
   PopoverTrigger,
 } from "@ui/shadCN/component/popover";
 
-import { MonitoringEvent } from "pages/monitoring/types/monitoringEvents";
-import { FormEvent, useRef, useState } from "react";
+import type { MonitoringEvent } from "pages/monitoring/types/monitoringEvents";
+import type { FormEvent } from "react";
+import { useRef, useState } from "react";
 import { LabeledInput } from "@ui/LabeledInput";
 import { isAmountValid } from "pages/monitoring/outlets/initiativesAdmin/initiativeCard/monitoringEventsEditor/utils/formMonitoringEventsValidations";
 import { ButtonGroup } from "@ui/shadCN/component/button-group";

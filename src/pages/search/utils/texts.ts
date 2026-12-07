@@ -1,6 +1,6 @@
 import SearchAPI from "pages/search/api/searchAPI";
 import type { TextsObject } from "pages/search/types/texts";
-import { MetricsTypes } from "pages/search/types/metrics";
+import type { MetricsTypes } from "pages/search/types/metrics";
 
 /**
  * Gets the texts for a given metric.

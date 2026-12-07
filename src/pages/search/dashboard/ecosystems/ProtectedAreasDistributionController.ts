@@ -1,7 +1,7 @@
 import SearchAPI from "pages/search/api/searchAPI";
-import { CancelTokenSource } from "axios";
-import { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
-import { SEKey } from "pages/search/types/ecosystems";
+import type { CancelTokenSource } from "axios";
+import type { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
+import type { SEKey } from "pages/search/types/ecosystems";
 
 /**
  * Controller for Protected Areas Distribution Component

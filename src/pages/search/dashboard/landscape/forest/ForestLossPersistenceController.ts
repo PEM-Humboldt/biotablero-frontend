@@ -1,17 +1,17 @@
-import {
+import type {
   SmallBarsData,
   SmallBarsDataDetails,
 } from "@composites/charts/SmallBars";
 import SearchAPI from "pages/search/api/searchAPI";
 import LayerAPI from "pages/search/api/layerAPI";
-import { ForestLPExt } from "pages/search/types/forest";
+import type { ForestLPExt } from "pages/search/types/forest";
 import { formatNumber } from "@utils/format";
 import { type SmallBarTooltip } from "@composites/charts/SmallBars";
-import { polygonFeature } from "pages/search/types/dashboard";
-import { RasterLayer } from "pages/search/types/layers";
-import { CancelTokenSource } from "axios";
+import type { polygonFeature } from "pages/search/types/dashboard";
+import type { RasterLayer } from "pages/search/types/layers";
+import type { CancelTokenSource } from "axios";
 import { MetricsUtils } from "pages/search/utils/metrics";
-import { MetricTypesMap } from "pages/search/types/metrics";
+import type { MetricTypesMap } from "pages/search/types/metrics";
 
 interface ForestLPData {
   forestLP: Array<ForestLPExt>;
@@ -247,7 +247,7 @@ export class ForestLossPersistenceController {
 
       const layersBase64 = await Promise.all(layersBase64Promises);
 
-      let response = [...this.allClasses.get(period)!].map(
+      const response = [...this.allClasses.get(period)!].map(
         (classId, index) => ({
           id: classId,
           data: layersBase64[index],

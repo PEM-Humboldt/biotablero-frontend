@@ -21,7 +21,9 @@ const config = {
 let firestore = null;
 
 const getDB = () => {
-  if (firestore !== null) return firestore;
+  if (firestore !== null) {
+    return firestore;
+  }
   const app = initializeApp(config);
   firestore = getFirestore(app);
   return firestore;

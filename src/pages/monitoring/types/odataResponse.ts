@@ -6,7 +6,7 @@ import type {
 } from "pages/monitoring/types/territoryStory";
 import type { SendedJoinInitiativeInvitation } from "pages/monitoring/types/userJoinRequest";
 import type { TopicMetadata } from "pages/monitoring/types/topics";
-import { MonitoringEvent } from "./monitoringEvents";
+import type { MonitoringEvent } from "./monitoringEvents";
 
 // NOTE: Logs
 export interface ODataLogEntryShort extends HasId {

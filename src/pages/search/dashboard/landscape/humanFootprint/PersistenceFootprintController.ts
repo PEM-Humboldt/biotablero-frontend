@@ -1,9 +1,9 @@
 import { formatNumber } from "@utils/format";
 import BackendAPI from "pages/search/api/backendAPI";
-import { ShapeLayer } from "pages/search/types/layers";
+import type { ShapeLayer } from "pages/search/types/layers";
 import { matchColor } from "pages/search/utils/matchColor";
-import { ShapeAPIObject } from "pages/search/types/api";
-import { CancelTokenSource } from "axios";
+import type { ShapeAPIObject } from "pages/search/types/api";
+import type { CancelTokenSource } from "axios";
 
 export class PersistenceFootprintController {
   areaType: string = "";

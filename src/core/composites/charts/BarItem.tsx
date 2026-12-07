@@ -1,5 +1,6 @@
-import { BarItem as OrigBar } from "@nivo/bar";
-import { createElement, useCallback, useMemo, MouseEvent } from "react";
+import type { BarItem as OrigBar } from "@nivo/bar";
+import type { MouseEvent } from "react";
+import { createElement, useCallback, useMemo } from "react";
 
 import { useTooltip } from "@nivo/tooltip";
 import { animated, to } from "@react-spring/web";

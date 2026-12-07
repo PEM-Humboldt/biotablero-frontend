@@ -151,7 +151,7 @@ export function useSidebarItems() {
 
       if (!all[groupKey]) {
         all[groupKey] = {
-          ...groupsInfo[groupKey as keyof typeof groupsInfo],
+          ...groupsInfo[groupKey],
           items: [],
         };
       }

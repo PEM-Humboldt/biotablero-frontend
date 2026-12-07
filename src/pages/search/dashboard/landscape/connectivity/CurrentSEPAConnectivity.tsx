@@ -13,7 +13,7 @@ import { matchColor } from "pages/search/utils/matchColor";
 import BackendAPI from "pages/search/api/backendAPI";
 import { TextBoxes } from "@ui/TextBoxes";
 
-import {
+import type {
   currentSEPAConn,
   SEPAEcosystems,
 } from "pages/search/types/connectivity";
@@ -21,7 +21,7 @@ import { CurrentSEPAConnectivityController } from "pages/search/dashboard/landsc
 import type { TextsObject } from "pages/search/types/texts";
 import { LargeStackedBar } from "@composites/charts/LargeStackedBar";
 import { type MessageWrapperType } from "@composites/charts/withMessageWrapper";
-import { ShapeLayer } from "pages/search/types/layers";
+import type { ShapeLayer } from "pages/search/types/layers";
 
 const getLabel = {
   unprot: "No protegida",

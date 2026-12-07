@@ -225,13 +225,19 @@ export const matchColor = (
   switch (type) {
     case "fc":
       return (value?: ColorValue): ColorResult => {
-        if (value === undefined) return undefined;
+        if (value === undefined) {
+          return undefined;
+        }
 
         const numValue = Number(value);
-        if (Number.isNaN(numValue)) return undefined;
+        if (Number.isNaN(numValue)) {
+          return undefined;
+        }
 
         let idx = sort.indexOf(numValue);
-        if (idx === -1) idx = sort.indexOf(numValue + 0.25);
+        if (idx === -1) {
+          idx = sort.indexOf(numValue + 0.25);
+        }
 
         return idx === -1 ? undefined : palette[idx];
       };
@@ -239,12 +245,16 @@ export const matchColor = (
     case "biomas":
     case "bioticReg":
       return (value?: ColorValue): ColorResult => {
-        if (value === undefined) return undefined;
+        if (value === undefined) {
+          return undefined;
+        }
 
         const key = String(value);
         const bucket = cache[type];
 
-        if (bucket[key]) return bucket[key] as string;
+        if (bucket[key]) {
+          return bucket[key] as string;
+        }
 
         const color = palette[bucket.counter];
         bucket[key] = color;
@@ -255,13 +265,19 @@ export const matchColor = (
       };
 
     case "pa":
-      if (resetCache) cache.pa_counter = 1;
+      if (resetCache) {
+        cache.pa_counter = 1;
+      }
 
       return (value?: ColorValue): ColorResult => {
-        if (value === undefined) return undefined;
+        if (value === undefined) {
+          return undefined;
+        }
 
         const idx = sort.indexOf(value);
-        if (idx !== -1) return palette[idx];
+        if (idx !== -1) {
+          return palette[idx];
+        }
 
         const color = palette[cache.pa_counter];
         cache.pa_counter =
@@ -284,7 +300,9 @@ export const matchColor = (
     case "caTargets":
     case "se":
       return (value?: ColorValue): ColorResult => {
-        if (value === undefined) return undefined;
+        if (value === undefined) {
+          return undefined;
+        }
 
         const idx = sort.indexOf(value);
         return idx === -1 ? palette[palette.length - 1] : palette[idx];
@@ -303,7 +321,9 @@ export const matchColor = (
     case "functionalDFFeatureSSD":
     case "functionalDFFeatureSM":
       return (value?: ColorValue): ColorResult => {
-        if (value === undefined) return undefined;
+        if (value === undefined) {
+          return undefined;
+        }
 
         const idx = sort.indexOf(value);
         return idx === -1 ? undefined : palette[idx];

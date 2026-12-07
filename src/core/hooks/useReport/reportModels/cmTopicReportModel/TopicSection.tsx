@@ -6,7 +6,8 @@ import { Footer } from "@hooks/useReport/reportModels/cmTopicReportModel/layout/
 import type { TopicSection, TopicTag, ReportMetadata } from "@appTypes/report";
 import { LOCALE } from "@config/global";
 import { REPORT_PAGE_SIZE } from "@config/report";
-import { Fragment, ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Fragment } from "react";
 import { documentInfo } from "@hooks/useReport/reportModels/cmTopicReportModel/layout/documentInfo";
 import { parseSimpleMarkdown } from "@utils/textParser";
 

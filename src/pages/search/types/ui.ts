@@ -1,6 +1,6 @@
-import { SvgIconTypeMap } from "@mui/material";
-import { OverridableComponent } from "@mui/material/OverridableComponent";
-import React from "react";
+import type { SvgIconTypeMap } from "@mui/material";
+import type { OverridableComponent } from "@mui/material/OverridableComponent";
+import type React from "react";
 
 export interface ComponentProps {
   handleAccordionChange?: (
