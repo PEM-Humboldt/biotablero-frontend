@@ -29,7 +29,7 @@ import {
   type CurrentPAConnGraphData,
 } from "pages/search/dashboard/landscape/connectivity/CurrentPAConnectivityController";
 import { formatNumber } from "@utils/format";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 import { type RasterLayer } from "pages/search/types/layers";
 import { GetSearchIndicatorInfo } from "@hooks/useReport/GetSearchIndicatorInfo";
 

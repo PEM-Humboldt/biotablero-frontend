@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
-import L, {
-  type LatLngBoundsExpression,
-  type LatLngBoundsLiteral,
-} from "leaflet";
+import L, { type LatLngBoundsExpression } from "leaflet";
 import { useMap } from "react-leaflet";
 
 type CssMaskRasterOverlayProps = {

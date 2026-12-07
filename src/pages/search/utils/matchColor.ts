@@ -1,4 +1,4 @@
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 
 type MatchColorType = keyof typeof match;
 interface MatchInfo {
