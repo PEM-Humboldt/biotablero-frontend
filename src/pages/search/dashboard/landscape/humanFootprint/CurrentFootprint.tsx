@@ -337,7 +337,7 @@ export function CurrentFootprint() {
       <TextBoxes
         addToReportWrapperId="CurrentFootprint"
         texts={texts.hfCurrent}
-		isLoading={message !== null}
+        isLoading={message !== null}
         download={{
           data: hfCurrent,
           filename: `hf_current_${areaTypeId}_${areaIdId}.csv`,

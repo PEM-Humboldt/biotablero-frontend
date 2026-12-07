@@ -367,7 +367,7 @@ export function TimelineFootprint() {
         <TextBoxes
           addToReportWrapperId="TimelineFootprint"
           texts={texts.hfTimeline}
-		  isLoading={message !== null}
+          isLoading={message !== null}
           download={{
             data: processLineSeriesDataToCsv(timelineData),
             filename: `timeline_hf_${areaType.id}_${areaId.id}.csv`,

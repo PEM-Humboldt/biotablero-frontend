@@ -512,7 +512,7 @@ export function Gap() {
           <TextBoxes
             addToReportWrapperId="Gaps"
             texts={gap.texts}
-			isLoading={gap.isLoading}
+            isLoading={gap.isLoading}
             download={{
               data: controllerRef.current.getDownloadData(renderData),
               filename: `índiceVacíos_${areaType?.label}_${areaId?.name}.csv`,

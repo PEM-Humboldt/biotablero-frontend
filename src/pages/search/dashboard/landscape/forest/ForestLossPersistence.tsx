@@ -243,7 +243,7 @@ export function ForestLossPersistence() {
       <TextBoxes
         addToReportWrapperId="ForestLossPersistence"
         texts={texts.forestLP}
-		isLoading={message !== null}
+        isLoading={message !== null}
         download={{
           data: controllerRef.current.getDownloadData(forestLP),
           filename: `forest_loss_persistence_${areaTypeId}_${areaIdStr}.csv`,
