@@ -188,7 +188,7 @@ export class ObservedRichnessController {
 
     res.forEach((layerObj) => {
       const { request, source } = LayerAPI.getLayerData(layerObj);
-      layersRequests.push(request);
+      layersRequests.push(request as Promise<Blob>);
       this.activeRequests.set(layerObj.layer, source);
     });
 

@@ -25,7 +25,7 @@ export interface AccordionComponent {
     detailId?: string;
     description?: string;
   };
-  component?: ComponentType;
-  componentProps?: unknown;
+  component?: ComponentType<never>;
+  componentProps?: Record<string, unknown>;
   defaultTab?: string;
 }

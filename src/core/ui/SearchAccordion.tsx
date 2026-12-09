@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { ComponentType, useCallback, useEffect, useRef, useState } from "react";
 
 import AccordionUI from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -73,31 +73,37 @@ export function SearchAccordion({
         </div>
       )}
 
-      {componentsArray.map((item) => (
-        <AccordionUI
-          className={
-            expanded !== item.label.id ? classNameDefault : classNameSelected
-          }
-          expanded={expanded === item.label.id}
-          id={item.label.id}
-          key={item.label.id}
-          onChange={() => handleAccordionChange(item)}
-          TransitionProps={{ unmountOnExit: true }}
-          disabled={item.label.disabled}
-        >
-          <AccordionSummary
-            expandIcon={
-              item.label.icon ? <item.label.icon /> : <ExpandMoreIcon />
-            }
-          >
-            {item.label.name}
-          </AccordionSummary>
+      {componentsArray.map((item) => {
+        const Component = item.component as
+          | ComponentType<Record<string, unknown>>
+          | undefined;
 
-          <AccordionDetails>
-            {item.component && <item.component {...item.componentProps} />}
-          </AccordionDetails>
-        </AccordionUI>
-      ))}
+        return (
+          <AccordionUI
+            className={
+              expanded !== item.label.id ? classNameDefault : classNameSelected
+            }
+            expanded={expanded === item.label.id}
+            id={item.label.id}
+            key={item.label.id}
+            onChange={() => handleAccordionChange(item)}
+            TransitionProps={{ unmountOnExit: true }}
+            disabled={item.label.disabled}
+          >
+            <AccordionSummary
+              expandIcon={
+                item.label.icon ? <item.label.icon /> : <ExpandMoreIcon />
+              }
+            >
+              {item.label.name}
+            </AccordionSummary>
+
+            <AccordionDetails>
+              {Component && <Component {...item.componentProps} />}
+            </AccordionDetails>
+          </AccordionUI>
+        );
+      })}
     </>
   );
 }

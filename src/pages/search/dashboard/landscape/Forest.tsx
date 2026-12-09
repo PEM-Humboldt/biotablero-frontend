@@ -1,5 +1,5 @@
 import { SearchAccordion } from "@ui/SearchAccordion";
-import ForestIntegrity from "pages/search/dashboard/landscape/forest/ForestIntegrity";
+// import ForestIntegrity from "pages/search/dashboard/landscape/forest/ForestIntegrity";
 import { useSearchStateCTX } from "pages/search/hooks/SearchContext";
 import { ForestLossPersistence } from "pages/search/dashboard/landscape/forest/ForestLossPersistence";
 import type { AccordionComponent, ComponentProps } from "pages/search/types/ui";

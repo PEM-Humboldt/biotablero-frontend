@@ -170,7 +170,7 @@ export class TimelineFootprintController {
       return [];
     }
 
-    const base64 = await MetricsUtils.blobToBase64(blobResult.value);
+    const base64 = await MetricsUtils.blobToBase64(blobResult.value as Blob);
 
     return [
       {

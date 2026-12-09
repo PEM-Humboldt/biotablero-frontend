@@ -61,7 +61,7 @@ export class ForestLossPersistenceController {
    *
    * @returns Object with forest LP data and persistence value
    */
-  getForestLPData = (): Promise<ForestLPData> => {
+  getForestLPData = async (): Promise<ForestLPData> => {
     const requestKey = "forest-loss-persistence-values";
     const { request, source } =
       SearchAPI.requestMetricsValues<"lossPersistence">(
@@ -125,9 +125,9 @@ export class ForestLossPersistenceController {
   /**
    * Transform data structure to be passed to component as a prop
    *
-   * @param {Array<ForestLPExt>} rawData raw data from RestAPI
+   * @param rawData raw data from RestAPI
    *
-   * @returns {Array<SmallBarsData>} transformed data ready to be used by graph component
+   * @returns transformed data ready to be used by graph component
    */
   getGraphData(rawData: Array<ForestLPExt>) {
     const tooltips: Array<SmallBarTooltip> = [];
@@ -169,9 +169,9 @@ export class ForestLossPersistenceController {
   /**
    * Returns data transformed to be downloaded in the csv file
    *
-   * @param {ForestLPExt[]} data data array for SmallStackedBars graph in forest loss persistence tab
+   * @param data - data array for SmallStackedBars graph in forest loss persistence tab
    *
-   * @returns {Object[]} persistenceData graph data transformed to be downloaded in a csv file
+   * @returns persistenceData graph data transformed to be downloaded in a csv file
    */
   getDownloadData(data: Array<ForestLPExt>) {
     const result: Array<{
@@ -225,7 +225,7 @@ export class ForestLossPersistenceController {
       const layersRequests: Array<Promise<Blob>> = [];
       res.forEach((layerObj) => {
         const { request, source } = LayerAPI.getLayerData(layerObj);
-        layersRequests.push(request);
+        layersRequests.push(request as Promise<Blob>);
         this.activeRequests.set(layerObj.layer, source);
       });
 

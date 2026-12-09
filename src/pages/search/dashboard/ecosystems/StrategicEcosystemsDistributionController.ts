@@ -31,9 +31,9 @@ export class StrategicEcosystemsDistributionController {
   /**
    * Get the coverage values for strategic ecosystems of the current area
    *
-   * @returns { Promise<SmallStackedBarData[]>}
+   * @returns a promise that resolves in SmallStackedBarData[]
    */
-  getStrategicEcosystemsDistributionValues(SEType: SEKey) {
+  async getStrategicEcosystemsDistributionValues(SEType: SEKey) {
     const metricId = `coverage_${SEType}` as const;
     const requestKey = `strategic-ecosystems-distribution-values-${SEType}`;
     const { request, source } = SearchAPI.requestMetricsValues(
@@ -93,7 +93,7 @@ export class StrategicEcosystemsDistributionController {
       const layersRequests: Array<Promise<Blob>> = [];
       res.forEach((layerObj) => {
         const { request, source } = LayerAPI.getLayerData(layerObj);
-        layersRequests.push(request);
+        layersRequests.push(request as Promise<Blob>);
         this.activeRequests.set(layerObj.layer, source);
       });
 

@@ -18,6 +18,7 @@ import {
 import { DrawPolygon } from "pages/search/selector/DrawPolygon";
 import { SearchAreas } from "pages/search/selector/SearchAreas";
 import { SearchUpdated } from "pages/search/hooks/SearchReducer";
+import { AccordionComponent } from "./types/ui";
 
 interface SelectorProps {
   showDrawControls: (show: boolean) => void;
@@ -92,7 +93,7 @@ export function Selector({ showDrawControls }: SelectorProps) {
     ComponentToRender = SearchAreas;
   }
 
-  const sections = [
+  const sections: AccordionComponent[] = [
     {
       label: {
         id: "panel1-Geocerca",

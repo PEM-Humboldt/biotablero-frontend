@@ -101,7 +101,7 @@ export function InitiativeInfoUpdater({
       return;
     }
 
-    setCurrentEdit(res.enabled ? "none" : null);
+    setCurrentEdit(!initiativeInfo.enabled ? "none" : null);
 
     void getInitiativeInfo();
     setIsLoading(false);

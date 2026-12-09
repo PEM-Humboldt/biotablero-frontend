@@ -477,7 +477,10 @@ export function CurrentPAConnectivity() {
 
             <div className="dpcLegend">
               {DPCCats.map((cat) => (
-                <PointFilledLegend color={matchColor("dpc")(cat)} key={cat}>
+                <PointFilledLegend
+                  color={matchColor("dpc")(cat) ?? ""}
+                  key={cat}
+                >
                   {legendDPCCategories[cat]}
                 </PointFilledLegend>
               ))}

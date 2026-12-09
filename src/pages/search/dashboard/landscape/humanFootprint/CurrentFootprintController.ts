@@ -38,10 +38,8 @@ export class CurrentFootprintController {
 
   /**
    * Get the average of the current human footprint for the current area
-   *
-   * @returns { Promise<{ id: string; average: number, category: string }> }
    */
-  getCurrentHFAverage() {
+  async getCurrentHFAverage() {
     const requestKey = "current-hf-average-values";
     const { request, source } =
       SearchAPI.requestMetricsValues<"currentHF_average">(
@@ -81,10 +79,8 @@ export class CurrentFootprintController {
 
   /**
    * Get the current human footprint values for the current area
-   *
-   * @returns { Promise<SmallStackedBarData[]>}
    */
-  getCurrentHFValues() {
+  async getCurrentHFValues() {
     const requestKey = "current-hf-values";
     const { request, source } = SearchAPI.requestMetricsValues<"currentHF">(
       "currentHF",
@@ -140,7 +136,7 @@ export class CurrentFootprintController {
       const layersRequests: Array<Promise<Blob>> = [];
       res.forEach((layerObj) => {
         const { request, source } = LayerAPI.getLayerData(layerObj);
-        layersRequests.push(request);
+        layersRequests.push(request as Promise<Blob>);
         this.activeRequests.set(layerObj.layer, source);
       });
 
@@ -189,7 +185,7 @@ export class CurrentFootprintController {
       return [];
     }
 
-    const { id, ...categories } = resData;
+    const { id: _id, ...categories } = resData;
 
     const totalArea: number = Object.values(categories).reduce(
       (total: number, value) => total + Number(value),
