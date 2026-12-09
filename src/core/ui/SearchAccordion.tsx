@@ -1,4 +1,10 @@
-import { ComponentType, useCallback, useEffect, useRef, useState } from "react";
+import {
+  type ComponentType,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import AccordionUI from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";

@@ -28,6 +28,7 @@
       "@appTypes/*": ["core/types/*"]
     }
   },
+
   "exclude": [
   	"static",
   	"build",
@@ -36,5 +37,6 @@
   	"**/*_UPDATE.*",
 	"**/compensation/**",
   ],
+
   "include": ["src", "vite.config.ts"]
 }

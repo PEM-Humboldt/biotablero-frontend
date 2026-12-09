@@ -18,7 +18,7 @@ import {
 import { DrawPolygon } from "pages/search/selector/DrawPolygon";
 import { SearchAreas } from "pages/search/selector/SearchAreas";
 import { SearchUpdated } from "pages/search/hooks/SearchReducer";
-import { AccordionComponent } from "./types/ui";
+import type { AccordionComponent } from "pages/search/types/ui";
 
 interface SelectorProps {
   showDrawControls: (show: boolean) => void;

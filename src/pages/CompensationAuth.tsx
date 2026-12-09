@@ -6,7 +6,7 @@ import { Compensation } from "pages/Compensation";
 import type { Names } from "@appTypes/layout";
 import { useUserCTX } from "@hooks/UserCTX";
 import { TriangleAlert } from "lucide-react";
-import { uiText } from "./compensation/uiText";
+import { uiText } from "pages/compensation/uiText";
 
 // HACK: Este componente de redireccionamiento es temporal, existe mientras
 // se actualiza el módulo de compensaciones a un componente de función

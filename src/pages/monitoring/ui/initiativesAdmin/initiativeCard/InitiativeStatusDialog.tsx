@@ -23,7 +23,6 @@ export function InitiativeStatusDialog({
   name: string;
   handler: () => void;
 }) {
-  console.log("activa", name, active);
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
