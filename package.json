@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:careless": "vite build",
     "preview": "vite preview --port 3000",
     "start": "vite preview --port 3000",
     "format": "prettier --write 'src/**/*.{js,jsx,ts,tsx}'",
