@@ -13,7 +13,7 @@ interface SearchAreasProps {
   areasList: Array<AreaType>;
 }
 
-function SearchAreas({ areasList }: SearchAreasProps) {
+export function SearchAreas({ areasList }: SearchAreasProps) {
   const { areaNamesList, areaType } = useSearchStateCTX();
   const dispatchSearchMap = useSearchDispatchCTX();
 
@@ -121,5 +121,3 @@ function AreaAutocomplete({ optionsList }: AreaAutocompleteProps) {
     />
   );
 }
-
-export default SearchAreas;

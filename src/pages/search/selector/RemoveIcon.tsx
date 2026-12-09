@@ -1,6 +1,6 @@
 import { SvgIcon } from "@mui/material";
 
-function RemoveIcon({
+export function RemoveIcon({
   color = "",
   fontSize = 24,
 }: {
@@ -14,5 +14,3 @@ function RemoveIcon({
     </SvgIcon>
   );
 }
-
-export default RemoveIcon;

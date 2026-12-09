@@ -27,7 +27,7 @@ export class ProtectedAreasDistributionController {
    *
    * @returns { Promise<SmallStackedBarData[]>}
    */
-  getProtectedAreasDistributionValues(
+  async getProtectedAreasDistributionValues(
     SEType: SEKey,
     totalArea: number,
   ): Promise<SmallStackedBarData[]> {
@@ -41,7 +41,7 @@ export class ProtectedAreasDistributionController {
 
     return request
       .then((response) => {
-        const { id, ...rawValues } = response;
+        const { id: _id, ...rawValues } = response;
         const isNoProtected = (value: string) =>
           value
             .toLowerCase()

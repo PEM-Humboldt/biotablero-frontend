@@ -9,9 +9,9 @@ import L, {
 import type { DrawEvents } from "leaflet";
 import type * as geojson from "geojson";
 
-import EditPolygonIcon from "pages/search/selector/EditIcon";
-import PolygonIcon from "pages/search/selector/PolygonIcon";
-import RemoveIcon from "pages/search/selector/RemoveIcon";
+import { EditPolygonIcon } from "pages/search/selector/EditPolygonIcon";
+import { PolygonIcon } from "pages/search/selector/PolygonIcon";
+import { RemoveIcon } from "pages/search/selector/RemoveIcon";
 import {
   useSearchDispatchCTX,
   useSearchDrawControlsCTX,

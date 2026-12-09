@@ -110,9 +110,11 @@ function ecosystemsReducer(
 
     case "TOGGLE_SECTION_INFO": {
       const newSet = new Set(state.infoShown);
-      newSet.has(action.payload)
-        ? newSet.delete(action.payload)
-        : newSet.add(action.payload);
+      if (newSet.has(action.payload)) {
+        newSet.delete(action.payload);
+      } else {
+        newSet.add(action.payload);
+      }
 
       return { ...state, infoShown: newSet };
     }
@@ -277,11 +279,7 @@ export function Ecosystems() {
         });
       })
       .catch((e) => {
-        if (!isCurrent) {
-          return;
-        }
-        const errorMessage = e?.toString?.() ?? String(e);
-        if (errorMessage.includes("request canceled")) {
+        if (!isCurrent || String(e) == "Error: request canceled") {
           return;
         }
         dispatch({ type: "COVERAGE_VALUES_FAILED" });
@@ -401,7 +399,10 @@ export function Ecosystems() {
       </h2>
 
       {showInfoMain && (
-        <ShortInfo description={texts.coverage.helper} className="graphinfo2" />
+        <ShortInfo
+          description={texts.coverage?.helper ?? ""}
+          className="graphinfo2"
+        />
       )}
 
       <div className="graphcontainer pt5">

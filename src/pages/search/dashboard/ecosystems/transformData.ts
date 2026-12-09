@@ -65,7 +65,7 @@ export const transformCoverageValues = (
     return [];
   }
 
-  const { id, ...classes } = rawData;
+  const { id: _id, ...classes } = rawData;
   const items = [];
   let totalArea = 0;
   for (const [key, value] of Object.entries(classes)) {

@@ -1,6 +1,6 @@
 import { SvgIcon } from "@mui/material";
 
-function PolygonIcon({
+export function PolygonIcon({
   color = "",
   fontSize = 24,
 }: {
@@ -13,5 +13,3 @@ function PolygonIcon({
     </SvgIcon>
   );
 }
-
-export default PolygonIcon;

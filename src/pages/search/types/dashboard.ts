@@ -29,7 +29,7 @@ export interface polygonFeature {
     coordinates: number[][][];
     bbox?: number[];
   };
-  properties: { [key: string]: any };
+  properties: Record<string, unknown> | null;
 }
 
 export interface Polygon {

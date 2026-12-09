@@ -7,7 +7,7 @@ import {
   useSearchDispatchCTX,
   useSearchStateCTX,
 } from "pages/search/hooks/SearchContext";
-import Landscape from "pages/search/dashboard/Landscape";
+import { Landscape } from "pages/search/dashboard/Landscape";
 import { TabContainer } from "@ui/TabContainer";
 import { Ecosystems } from "pages/search/dashboard/Ecosystems";
 import { LayoutUpdated } from "core/layout/mainLayout/hooks/layoutReducer";

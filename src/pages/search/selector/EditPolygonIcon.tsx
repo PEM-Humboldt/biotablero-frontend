@@ -1,6 +1,6 @@
 import { SvgIcon } from "@mui/material";
 
-function EditIcon({
+export function EditPolygonIcon({
   color = "",
   fontSize = 24,
 }: {
@@ -15,5 +15,3 @@ function EditIcon({
     </SvgIcon>
   );
 }
-
-export default EditIcon;

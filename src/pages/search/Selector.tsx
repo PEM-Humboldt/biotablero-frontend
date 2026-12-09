@@ -16,7 +16,7 @@ import {
   useSearchStateCTX,
 } from "pages/search/hooks/SearchContext";
 import { DrawPolygon } from "pages/search/selector/DrawPolygon";
-import SearchAreas from "pages/search/selector/SearchAreas";
+import { SearchAreas } from "pages/search/selector/SearchAreas";
 import { SearchUpdated } from "pages/search/hooks/SearchReducer";
 
 interface SelectorProps {
