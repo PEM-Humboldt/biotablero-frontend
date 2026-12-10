@@ -107,7 +107,7 @@ export const uiText = {
         title: "Selecciona un índice",
         label: "Índices:",
       },
-      leftAxisLegend: "Spp. estimados",
+      leftAxisLegend: "especies estimadas",
     },
 
     relativeSpeciesUseByGroup: {
