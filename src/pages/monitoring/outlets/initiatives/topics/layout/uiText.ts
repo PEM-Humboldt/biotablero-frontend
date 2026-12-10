@@ -135,7 +135,7 @@ export const uiText = {
         label: "Ver datos por:",
       },
       amountKey: "total",
-      amountLabel: (amount: number) => `${amount} Personas`,
+      amountLabel: (amount: number) => `${amount} participaciones`,
     },
   },
 };
