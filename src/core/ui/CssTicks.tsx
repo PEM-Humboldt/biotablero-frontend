@@ -1,11 +1,11 @@
-import styled, { StyledComponent } from "styled-components";
+import styled from "styled-components";
 
 interface PropsTick {
   side?: string;
   selected?: boolean;
 }
 
-const Tick: StyledComponent<any, any, {}> = styled.div<PropsTick>`
+export const Tick = styled.div<PropsTick>`
   font-family: sans-serif;
   white-space: initial;
   overflow: hidden;
@@ -20,5 +20,3 @@ const Tick: StyledComponent<any, any, {}> = styled.div<PropsTick>`
   padding-bottom: ${(props) => (props.side === "left" ? "5px" : "0px")};
   font-weight: ${(props) => (props.selected ? "600" : "400")};
 `;
-
-export { Tick };

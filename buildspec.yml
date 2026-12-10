@@ -24,7 +24,7 @@ phases:
     commands:
       - echo Build started on `date`
       - echo Building the Docker image...
-      - docker build -t $REPOSITORY_URI:latest --build-arg BUILD_CMD=build:careless .
+      - docker build -t $REPOSITORY_URI:latest --build-arg BUILD_CMD=build .
       - docker tag $REPOSITORY_URI:latest $REPOSITORY_URI:$IMAGE_TAG
       - echo Build completed on `date`
       - echo Pushing the Docker images...
@@ -43,4 +43,4 @@ phases:
       - echo "Deploying to ECS..."
       - aws ecs update-service --cluster arn:aws:ecs:us-east-1:005235113454:cluster/humbolt-cluster-dev  --service biotablero-frontend  --force-new-deployment
 artifacts:
-    files: imagedefinitions.json
+  files: imagedefinitions.json

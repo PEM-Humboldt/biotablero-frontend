@@ -1,4 +1,5 @@
-import React, { ReactElement } from "react";
+import type { ReactElement } from "react";
+import React from "react";
 import AppBar from "@mui/material/AppBar";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -22,7 +23,7 @@ interface State {
   selectedIndex: number;
 }
 
-class TabContainer extends React.Component<Props, State> {
+export class TabContainer extends React.Component<Props, State> {
   constructor(props: Props) {
     const { initialSelectedIndex } = props;
     super(props);
@@ -34,7 +35,7 @@ class TabContainer extends React.Component<Props, State> {
   /**
    * Function to change visible content on tabs click
    */
-  changeTab = (event: React.SyntheticEvent, selectedIndex: number) => {
+  changeTab = (_event: React.SyntheticEvent, selectedIndex: number) => {
     this.setState({ selectedIndex });
   };
 
@@ -77,5 +78,3 @@ class TabContainer extends React.Component<Props, State> {
     );
   }
 }
-
-export default TabContainer;

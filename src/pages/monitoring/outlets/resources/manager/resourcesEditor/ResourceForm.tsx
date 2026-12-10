@@ -372,7 +372,9 @@ export function ResourceForm({
           texts={uiText.name}
           validator={validateName}
           state={resource.name}
-          stateSetter={updateValue("name")}
+          stateSetter={(name: string | number) =>
+            updateValue("name")(String(name))
+          }
           validationErrors={errors.name ?? []}
         />
 

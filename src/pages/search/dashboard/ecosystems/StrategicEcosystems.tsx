@@ -7,7 +7,7 @@ import { ShortInfo } from "@composites/ShortInfo";
 import { TextBoxes } from "@ui/TextBoxes";
 
 import { StrategicEcosystemsController } from "pages/search/dashboard/ecosystems/StrategicEcosystemsController";
-import SmallStackedBar from "@composites/charts/SmallStackedBar";
+import { SmallStackedBar } from "@composites/charts/SmallStackedBar";
 
 import { type SEData, SELabels } from "pages/search/types/ecosystems";
 import { formatNumber } from "@utils/format";
@@ -18,7 +18,7 @@ import {
 } from "pages/search/dashboard/ecosystems/transformData";
 
 import { matchColor } from "pages/search/utils/matchColor";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 
 import { StrategicEcosystemsDistribution } from "pages/search/dashboard/ecosystems/StrategicEcosystemsDistribution";
 import { ProtectedAreasDistribution } from "pages/search/dashboard/ecosystems/ProtectedAreasDistribution";

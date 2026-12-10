@@ -9,14 +9,14 @@ import {
   useSearchStateCTX,
 } from "pages/search/hooks/SearchContext";
 
-import { MessageWrapperType } from "@composites/charts/withMessageWrapper";
+import type { MessageWrapperType } from "@composites/charts/withMessageWrapper";
 import { EcosystemsController } from "pages/search/dashboard/EcosystemsController";
-import { RasterLayer } from "pages/search/types/layers";
+import type { RasterLayer } from "pages/search/types/layers";
 
 import { Coverage } from "pages/search/dashboard/ecosystems/Coverage";
 import { ProtectedAreas } from "pages/search/dashboard/ecosystems/ProtectedAreas";
 import { StrategicEcosystems } from "pages/search/dashboard/ecosystems/StrategicEcosystems";
-import { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
+import type { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
 
 import type { TextsObject } from "pages/search/types/texts";
 import { getMetricTexts } from "pages/search/utils/texts";
@@ -110,9 +110,11 @@ function ecosystemsReducer(
 
     case "TOGGLE_SECTION_INFO": {
       const newSet = new Set(state.infoShown);
-      newSet.has(action.payload)
-        ? newSet.delete(action.payload)
-        : newSet.add(action.payload);
+      if (newSet.has(action.payload)) {
+        newSet.delete(action.payload);
+      } else {
+        newSet.add(action.payload);
+      }
 
       return { ...state, infoShown: newSet };
     }
@@ -239,11 +241,15 @@ export function Ecosystems() {
     controller
       .getCoverageValues()
       .then((coverageDataRes) => {
-        if (!isCurrent) return;
+        if (!isCurrent) {
+          return;
+        }
         controller
           .getCoveragesLayers()
           .then((layersRes) => {
-            if (!isCurrent) return;
+            if (!isCurrent) {
+              return;
+            }
             dispatch({ type: "COVERAGE_LAYERS_SUCCEEDED", payload: layersRes });
 
             dispatchSearchMap({
@@ -255,7 +261,9 @@ export function Ecosystems() {
             });
           })
           .catch((e) => {
-            if (!isCurrent) return;
+            if (!isCurrent) {
+              return;
+            }
             const errorMessage = String(e);
             if (errorMessage.includes("request canceled")) {
               return;
@@ -271,9 +279,7 @@ export function Ecosystems() {
         });
       })
       .catch((e) => {
-        if (!isCurrent) return;
-        const errorMessage = e?.toString?.() ?? String(e);
-        if (errorMessage.includes("request canceled")) {
+        if (!isCurrent || String(e) == "Error: request canceled") {
           return;
         }
         dispatch({ type: "COVERAGE_VALUES_FAILED" });
@@ -286,14 +292,18 @@ export function Ecosystems() {
     controller
       .getProtectedAreasValues(areaHa ?? 0)
       .then((PAAreas) => {
-        if (!isCurrent) return;
+        if (!isCurrent) {
+          return;
+        }
         dispatch({
           type: "PROTECTED_AREAS_VALUES_SUCCEEDED",
           payload: PAAreas,
         });
       })
       .catch(() => {
-        if (!isCurrent) return;
+        if (!isCurrent) {
+          return;
+        }
         dispatch({ type: "PROTECTED_AREAS_VALUES_FAILED" });
       });
 
@@ -389,7 +399,10 @@ export function Ecosystems() {
       </h2>
 
       {showInfoMain && (
-        <ShortInfo description={texts.coverage.helper} className="graphinfo2" />
+        <ShortInfo
+          description={texts.coverage?.helper ?? ""}
+          className="graphinfo2"
+        />
       )}
 
       <div className="graphcontainer pt5">

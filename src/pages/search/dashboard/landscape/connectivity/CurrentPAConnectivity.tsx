@@ -29,7 +29,7 @@ import {
   type CurrentPAConnGraphData,
 } from "pages/search/dashboard/landscape/connectivity/CurrentPAConnectivityController";
 import { formatNumber } from "@utils/format";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 import { type RasterLayer } from "pages/search/types/layers";
 import { GetSearchIndicatorInfo } from "@hooks/useReport/GetSearchIndicatorInfo";
 
@@ -477,7 +477,10 @@ export function CurrentPAConnectivity() {
 
             <div className="dpcLegend">
               {DPCCats.map((cat) => (
-                <PointFilledLegend color={matchColor("dpc")(cat)} key={cat}>
+                <PointFilledLegend
+                  color={matchColor("dpc")(cat) ?? ""}
+                  key={cat}
+                >
                   {legendDPCCategories[cat]}
                 </PointFilledLegend>
               ))}

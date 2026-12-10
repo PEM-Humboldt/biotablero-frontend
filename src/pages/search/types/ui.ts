@@ -1,6 +1,7 @@
-import { SvgIconTypeMap } from "@mui/material";
-import { OverridableComponent } from "@mui/material/OverridableComponent";
-import React from "react";
+import type { SvgIconTypeMap } from "@mui/material";
+import type { OverridableComponent } from "@mui/material/OverridableComponent";
+import type React from "react";
+import type { ComponentType } from "react";
 
 export interface ComponentProps {
   handleAccordionChange?: (
@@ -20,11 +21,11 @@ export interface AccordionComponent {
       | (OverridableComponent<SvgIconTypeMap> & { muiName: string });
     disabled?: boolean;
     collapsed?: boolean;
-    expandIcon?: {};
+    expandIcon?: unknown;
     detailId?: string;
     description?: string;
   };
-  component?: React.ComponentType<any>; // TODO: Arreglar este any, debe ser un tipo
-  componentProps?: any; // TODO: Arreglar este any, debe ser un tipo
+  component?: ComponentType<never>;
+  componentProps?: Record<string, unknown>;
   defaultTab?: string;
 }

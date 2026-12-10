@@ -1,10 +1,10 @@
-import SearchAPI from "pages/search/api/searchAPI";
-import LayerAPI from "pages/search/api/layerAPI";
-import { RasterLayer } from "pages/search/types/layers";
-import { CancelTokenSource } from "axios";
+import { SearchAPI } from "pages/search/api/searchAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
+import type { RasterLayer } from "pages/search/types/layers";
+import type { CancelTokenSource } from "axios";
 import { MetricsUtils } from "pages/search/utils/metrics";
 import { transformCoverageValues } from "pages/search/dashboard/ecosystems/transformData";
-import { SEKey } from "pages/search/types/ecosystems";
+import type { SEKey } from "pages/search/types/ecosystems";
 
 /**
  * Controller for Strategic Ecosystems Distribution Component
@@ -31,9 +31,9 @@ export class StrategicEcosystemsDistributionController {
   /**
    * Get the coverage values for strategic ecosystems of the current area
    *
-   * @returns { Promise<SmallStackedBarData[]>}
+   * @returns a promise that resolves in SmallStackedBarData[]
    */
-  getStrategicEcosystemsDistributionValues(SEType: SEKey) {
+  async getStrategicEcosystemsDistributionValues(SEType: SEKey) {
     const metricId = `coverage_${SEType}` as const;
     const requestKey = `strategic-ecosystems-distribution-values-${SEType}`;
     const { request, source } = SearchAPI.requestMetricsValues(
@@ -93,7 +93,7 @@ export class StrategicEcosystemsDistributionController {
       const layersRequests: Array<Promise<Blob>> = [];
       res.forEach((layerObj) => {
         const { request, source } = LayerAPI.getLayerData(layerObj);
-        layersRequests.push(request);
+        layersRequests.push(request as Promise<Blob>);
         this.activeRequests.set(layerObj.layer, source);
       });
 

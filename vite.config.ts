@@ -4,6 +4,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import svgr from "vite-plugin-svgr";
 import tailwind from "@tailwindcss/vite";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
+import path from "path";
 
 export default defineConfig({
   plugins: [
@@ -16,6 +17,25 @@ export default defineConfig({
       include: ["buffer"],
     }),
   ],
+
+  // NOTE: Fue necesario volver a hacer explícitos los paths declarados en
+  // tsconfig pues al excluir compensations de este mismo archivo, se pierde el
+  // alias de los paths dentro de esos archivos y arroja error al hacer build.
+  resolve: {
+    alias: {
+      "@api": path.resolve(__dirname, "src/core/api"),
+      "@ui": path.resolve(__dirname, "src/core/ui"),
+      "@composites": path.resolve(__dirname, "src/core/composites"),
+      "@assets": path.resolve(__dirname, "src/core/assets"),
+      "@utils": path.resolve(__dirname, "src/core/utils"),
+      "@hooks": path.resolve(__dirname, "src/core/hooks"),
+      "@config": path.resolve(__dirname, "src/core/config"),
+      "@appTypes": path.resolve(__dirname, "src/core/types"),
+      pages: path.resolve(__dirname, "src/pages"),
+      core: path.resolve(__dirname, "src/core"),
+    },
+  },
+
   server: {
     port: 3000,
   },

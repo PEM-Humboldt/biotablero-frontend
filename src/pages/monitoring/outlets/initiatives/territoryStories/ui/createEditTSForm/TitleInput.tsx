@@ -12,7 +12,7 @@ import { StrValidator } from "@utils/strValidator";
 import { TERRITORY_STORY_TITLE_MAX_LENGTH } from "@config/monitoring";
 
 import { validationExemption } from "pages/monitoring/ui/initiativesAdmin/utils/fieldClientValidations";
-import { storyTitleNotExist } from "pages/monitoring/outlets/initiatives/territoryStories/utils/validations.ts";
+import { storyTitleNotExist } from "pages/monitoring/outlets/initiatives/territoryStories/utils/validations";
 
 export function TitleInput({
   title,

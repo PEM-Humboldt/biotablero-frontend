@@ -203,9 +203,12 @@ class RestAPI {
           return Promise.resolve("request canceled");
         }
         let message = "Bad GET response. Try later";
-        if (error.response) message = error.response.status;
-        if (error.request && error.request.statusText === "")
+        if (error.response) {
+          message = error.response.status;
+        }
+        if (error.request && error.request.statusText === "") {
           message = "no-data-available";
+        }
         return Promise.reject(message);
       });
   }
@@ -227,8 +230,12 @@ class RestAPI {
       .then((res) => res.data)
       .catch((error) => {
         let message = "Bad POST response. Try later";
-        if (error.response) message = error.response.status;
-        if (error.request.statusText === "") message = "no-data-available";
+        if (error.response) {
+          message = error.response.status;
+        }
+        if (error.request.statusText === "") {
+          message = "no-data-available";
+        }
         return Promise.reject(message);
       });
   }

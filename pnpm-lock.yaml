@@ -136,8 +136,8 @@ dependencies:
     specifier: 4.5.1
     version: 4.5.1(react@18.3.1)
   '@react-spring/web':
-    specifier: 9.3.1
-    version: 9.3.1(react-dom@18.3.1)(react@18.3.1)
+    specifier: 10.1.2
+    version: 10.1.2(react-dom@18.3.1)(react@18.3.1)
   '@tailwindcss/vite':
     specifier: 4.1.17
     version: 4.1.17(vite@7.1.5)
@@ -4348,16 +4348,6 @@ packages:
       react: 18.3.1
     dev: false
 
-  /@react-spring/animated@9.3.2(react@18.3.1):
-    resolution: {integrity: sha512-pBvKydRHbTzuyaeHtxGIOvnskZxGo/S5/YK1rtYm88b9NQZuZa95Rgd3O0muFL+99nvBMBL8cvQGD0UJmsqQsg==}
-    peerDependencies:
-      react: ^16.8.0  || ^17.0.0
-    dependencies:
-      '@react-spring/shared': 9.3.2(react@18.3.1)
-      '@react-spring/types': 9.3.2
-      react: 18.3.1
-    dev: false
-
   /@react-spring/core@10.1.2(react@18.3.1):
     resolution: {integrity: sha512-lPGOAg0V+PV3ucopOajD+YCxoe8twALqAeG4c/+sqVjBsyUNNdx8qfz/DcNSPKA8PV3+AyQELlCxlDfap9cmBQ==}
     peerDependencies:
@@ -4369,23 +4359,8 @@ packages:
       react: 18.3.1
     dev: false
 
-  /@react-spring/core@9.3.2(react@18.3.1):
-    resolution: {integrity: sha512-kMRjkgdQ6LJ0lmb/wQlONpghaMT83UxglXHJC6m9kZS/GKVmN//TYMEK85xN1rC5Gg+BmjG61DtLCSkkLDTfNw==}
-    peerDependencies:
-      react: ^16.8.0  || ^17.0.0
-    dependencies:
-      '@react-spring/animated': 9.3.2(react@18.3.1)
-      '@react-spring/shared': 9.3.2(react@18.3.1)
-      '@react-spring/types': 9.3.2
-      react: 18.3.1
-    dev: false
-
   /@react-spring/rafz@10.1.2:
     resolution: {integrity: sha512-KC6vSFZyPnRJ2rXqipV9QqR4SaYbYXjvKfdYKWipNK2mWuV79gr20WmpVUOsTiEHGRY3WSOdWCHN+P9Pdaqb7Q==}
-    dev: false
-
-  /@react-spring/rafz@9.3.2:
-    resolution: {integrity: sha512-YtqNnAYp5bl6NdnDOD5TcYS40VJmB+Civ4LPtcWuRPKDAOa/XAf3nep48r0wPTmkK936mpX8aIm7h+luW59u5A==}
     dev: false
 
   /@react-spring/shared@10.1.2(react@18.3.1):
@@ -4398,22 +4373,8 @@ packages:
       react: 18.3.1
     dev: false
 
-  /@react-spring/shared@9.3.2(react@18.3.1):
-    resolution: {integrity: sha512-ypGQQ8w7mWnrELLon4h6mBCBxdd8j1pgLzmHXLpTC/f4ya2wdP+0WIKBWXJymIf+5NiTsXgSJra5SnHP5FBY+A==}
-    peerDependencies:
-      react: ^16.8.0  || ^17.0.0
-    dependencies:
-      '@react-spring/rafz': 9.3.2
-      '@react-spring/types': 9.3.2
-      react: 18.3.1
-    dev: false
-
   /@react-spring/types@10.1.2:
     resolution: {integrity: sha512-G4CWowmVPz+rDG1y9QRVq/prZNxiNwQaHC0kgT/MgY6jAGgdRgTV4VThpvJDwWvUitk3xZB4soP4d36fjeQ09g==}
-    dev: false
-
-  /@react-spring/types@9.3.2:
-    resolution: {integrity: sha512-u+IK9z9Re4hjNkBYKebZr7xVDYTai2RNBsI4UPL/k0B6lCNSwuqWIXfKZUDVlMOeZHtDqayJn4xz6HcSkTj3FQ==}
     dev: false
 
   /@react-spring/web@10.1.2(react-dom@18.3.1)(react@18.3.1):
@@ -4427,20 +4388,6 @@ packages:
       '@react-spring/shared': 10.1.2(react@18.3.1)
       '@react-spring/types': 10.1.2
       csstype: 3.2.3
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-    dev: false
-
-  /@react-spring/web@9.3.1(react-dom@18.3.1)(react@18.3.1):
-    resolution: {integrity: sha512-sisZIgFGva/Z+xKWPSfXpukF0AP3kR9ALTxlHL87fVotMUCJX5vtH/YlVcywToEFwTHKt3MpI5Wy2M+vgVEeaw==}
-    peerDependencies:
-      react: ^16.8.0  || ^17.0.0
-      react-dom: ^16.8.0  || ^17.0.0
-    dependencies:
-      '@react-spring/animated': 9.3.2(react@18.3.1)
-      '@react-spring/core': 9.3.2(react@18.3.1)
-      '@react-spring/shared': 9.3.2(react@18.3.1)
-      '@react-spring/types': 9.3.2
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
     dev: false
@@ -7756,10 +7703,6 @@ packages:
     resolution: {integrity: sha512-qR0HB5uP6wCuRMrWPTrkMaev7MJZwJuuw4fnwAzRgP4J4/F8RwtodOKpGp4XpqsLBFzzgqIO42efFAyz2Et6KQ==}
     dev: false
 
-  /jquery@3.7.1:
-    resolution: {integrity: sha512-m4avr8yL8kmFN8psrbFFFmB/If14iN5o9nw/NgnnM+kybDJpRsAynV2BsfpTYrTRysYUdADVD7CkUUizgkpLfg==}
-    dev: false
-
   /js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
@@ -7792,12 +7735,6 @@ packages:
 
   /json-to-csv-export@2.1.0:
     resolution: {integrity: sha512-xAkBf6f0uLqG7gtCuulqp6BtbIswYMiSTCJ2ctuh2w1W5XvQKywX4Ppkr5Tgm3JUHLgeOspli8zA9Hy494X5WA==}
-    dev: false
-
-  /json2mq@0.2.0:
-    resolution: {integrity: sha512-SzoRg7ux5DWTII9J2qkrZrqV1gt+rTaoufMxEzXbS26Uid0NwaJd123HcoB80TgubEppxxIGdNxCx50fEoEWQA==}
-    dependencies:
-      string-convert: 0.2.1
     dev: false
 
   /json5@1.0.2:

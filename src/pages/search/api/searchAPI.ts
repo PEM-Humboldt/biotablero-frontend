@@ -1,15 +1,20 @@
-import axios, { AxiosRequestConfig } from "axios";
+import type { AxiosRequestConfig, AxiosResponse } from "axios";
+import axios from "axios";
 import { getKeycloak } from "@api/auth";
-import { RequestAPIObject, RasterAPIObject } from "pages/search/types/api";
-import { AreaIdBasic, AreaType, AreaId } from "pages/search/types/dashboard";
-import {
+import type { RequestAPIObject, RasterAPIObject } from "pages/search/types/api";
+import type {
+  AreaIdBasic,
+  AreaType,
+  AreaId,
+} from "pages/search/types/dashboard";
+import type {
   MetricInfoResponse,
   MetricTypesMap,
   MetricsTypes,
 } from "pages/search/types/metrics";
-import * as geojson from "geojson";
+import type * as geojson from "geojson";
 
-class SearchAPI {
+export class SearchAPI {
   static readonly backEndUrl =
     window._env_?.VITE_SEARCH_BACKEND_URL ||
     import.meta.env.VITE_SEARCH_BACKEND_URL;
@@ -17,8 +22,8 @@ class SearchAPI {
   /**
    * Check if search backend is up
    */
-  static requestTestBackend(): Promise<Array<String>> {
-    return SearchAPI.makeGetRequest(`health`);
+  static requestTestBackend(): Promise<Array<string>> {
+    return SearchAPI.makeGetRequest<Array<string>>("health");
   }
 
   /** ****** */
@@ -135,14 +140,17 @@ class SearchAPI {
     const source = axios.CancelToken.source();
 
     return {
-      request: SearchAPI.makeGetRequest(`metrics/${metricId}/layer`, {
-        params: {
-          item_id: itemId,
-          polygon_id: polygonId,
-          class_id: classId,
-          ...(group && { group }),
+      request: SearchAPI.makeGetRequest<{ layer: string }>(
+        `metrics/${metricId}/layer`,
+        {
+          params: {
+            item_id: itemId,
+            polygon_id: polygonId,
+            class_id: classId,
+            ...(group && { group }),
+          },
         },
-      }) as Promise<{ layer: string }>,
+      ),
       source,
     };
   }
@@ -187,11 +195,14 @@ class SearchAPI {
     const source = axios.CancelToken.source();
 
     return {
-      request: SearchAPI.makeGetRequest(`collections/${collectionId}/layer`, {
+      request: SearchAPI.makeGetRequest<{
+        layer: string;
+        bbox: [number, number, number, number];
+      }>(`collections/${collectionId}/layer`, {
         params: {
-          value: value,
+          value,
         },
-      }) as Promise<{ layer: string; bbox: [number, number, number, number] }>,
+      }),
       source,
     };
   }
@@ -226,28 +237,45 @@ class SearchAPI {
    * @param {Array} options config params to the request
    * @param {Boolean} completeRes define if get all the response or only data part
    */
-  static makeGetRequest(endpoint: string, options = {}, completeRes = false) {
-    const config = {
-      ...options,
-    };
-    return axios
-      .get(`${this.backEndUrl}/${endpoint}`, config)
-      .then((res) => {
-        if (completeRes) {
-          return res;
+  static makeGetRequest<T = unknown>(
+    endpoint: string,
+    options?: AxiosRequestConfig,
+    completeRes?: false,
+  ): Promise<T>;
+  static makeGetRequest<T = unknown>(
+    endpoint: string,
+    options: AxiosRequestConfig,
+    completeRes: true,
+  ): Promise<AxiosResponse<T>>;
+  static async makeGetRequest<T = unknown>(
+    endpoint: string,
+    options: AxiosRequestConfig = {},
+    completeRes = false,
+  ): Promise<AxiosResponse<T> | T | string> {
+    try {
+      const res = await axios.get<T>(`${this.backEndUrl}/${endpoint}`, options);
+      if (completeRes) {
+        return res;
+      }
+      return res.data;
+    } catch (error: unknown) {
+      if (axios.isCancel(error)) {
+        return "request canceled";
+      }
+      let message: string | number = "Bad GET response. Try later";
+      if (axios.isAxiosError(error)) {
+        if (error.response) {
+          message = error.response.status;
         }
-        return res.data;
-      })
-      .catch((error) => {
-        if (axios.isCancel(error)) {
-          return Promise.resolve("request canceled");
-        }
-        let message = "Bad GET response. Try later";
-        if (error.response) message = error.response.status;
-        if (error.request && error.request.statusText === "")
+        if (
+          error.request instanceof XMLHttpRequest &&
+          error.request.statusText === ""
+        ) {
           message = "no-data-available";
-        return Promise.reject(message);
-      });
+        }
+      }
+      throw new Error(String(message));
+    }
   }
 
   /**
@@ -257,22 +285,41 @@ class SearchAPI {
    * @param requestBody JSON object with the request body
    * @param options config params to the request
    */
-  static makePostRequest(endpoint: string, requestBody: {}, options = {}) {
+  static async makePostRequest<T = unknown>(
+    endpoint: string,
+    requestBody: unknown,
+    options: AxiosRequestConfig = {},
+  ): Promise<T> {
     const config: AxiosRequestConfig = {
+      ...options,
       headers: {
         "Content-Type": "application/json",
+        ...options.headers,
       },
-      ...options,
     };
-    return axios
-      .post(`${this.backEndUrl}/${endpoint}`, requestBody, config)
-      .then((res) => res.data)
-      .catch((error) => {
-        let message = "Bad POST response. Try later";
-        if (error.response) message = error.response.status;
-        if (error.request.statusText === "") message = "no-data-available";
-        return Promise.reject(message);
-      });
+
+    try {
+      const res = await axios.post<T>(
+        `${this.backEndUrl}/${endpoint}`,
+        requestBody,
+        config,
+      );
+      return res.data;
+    } catch (error: unknown) {
+      let message: string | number = "Bad POST response. Try later";
+      if (axios.isAxiosError(error)) {
+        if (error.response) {
+          message = error.response.status;
+        }
+        if (
+          error.request instanceof XMLHttpRequest &&
+          error.request.statusText === ""
+        ) {
+          message = "no-data-available";
+        }
+      }
+      throw new Error(String(message));
+    }
   }
 
   /**
@@ -282,47 +329,32 @@ class SearchAPI {
    * @param requestBody JSON object with the request body
    * @param options config params to the request
    */
-  static makeAuthPostRequest(endpoint: string, requestBody: {}, options = {}) {
-    const headers = {
-      "Content-Type": "application/json",
-      Authorization: "",
-    };
-    return getKeycloak()
-      .then((keycloak) => {
-        if (keycloak.authenticated) {
-          return keycloak
-            .updateToken(30)
-            .then(() => {
-              headers["Authorization"] = `Bearer ${keycloak.token}`;
+  static async makeAuthPostRequest<T = unknown>(
+    endpoint: string,
+    requestBody: unknown,
+    options: AxiosRequestConfig = {},
+  ): Promise<T> {
+    const keycloak = await getKeycloak().catch(() => {
+      throw new Error("Failed to get keycloak instance");
+    });
 
-              const config: AxiosRequestConfig = {
-                headers: headers,
-                ...options,
-              };
-              return axios
-                .post(`${this.backEndUrl}/${endpoint}`, requestBody, config)
-                .then((res) => res.data)
-                .catch((error) => {
-                  let message = "Bad POST response. Try later";
-                  if (error.response) message = error.response.status;
-                  if (error.request.statusText === "")
-                    message = "no-data-available";
-                  return Promise.reject(message);
-                });
-            })
-            .catch((error) => {
-              console.error(
-                "Failed to refresh Keycloak token during request",
-                error,
-              );
-            });
-        }
-        return Promise.reject("Not authenticated");
-      })
-      .catch((err) => {
-        return Promise.reject("Failed to get keycloack instance");
-      });
+    if (!keycloak.authenticated) {
+      throw new Error("Not authenticated");
+    }
+
+    await keycloak.updateToken(30).catch((error: unknown) => {
+      console.error("Failed to refresh Keycloak token during request", error);
+      throw new Error("Failed to refresh Keycloak token");
+    });
+
+    const config: AxiosRequestConfig = {
+      ...options,
+      headers: {
+        ...options.headers,
+        Authorization: `Bearer ${keycloak.token ?? ""}`,
+      },
+    };
+
+    return SearchAPI.makePostRequest<T>(endpoint, requestBody, config);
   }
 }
-
-export default SearchAPI;

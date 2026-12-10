@@ -45,7 +45,6 @@ interface SmallBarsProps {
   height?: number;
   selectedIndexValue?: string;
   groupMode?: "grouped" | "stacked";
-  maxValue?: number | "auto";
   margin?: Margin;
   enableLabel?: boolean;
   axisY?: Axis;
@@ -76,7 +75,6 @@ export function SmallBarsElement({
   colors,
   onClickHandler,
   groupMode = "stacked",
-  maxValue = "auto",
   enableLabel = false,
   alternateAxisY = { values: {} },
   gridXValues = undefined,
@@ -115,7 +113,6 @@ export function SmallBarsElement({
         indexBy="group"
         layout="horizontal"
         groupMode={groupMode}
-        maxValue={maxValue}
         margin={margin}
         padding={0.35}
         borderColor={{ from: "color", modifiers: [["darker", 1.6]] }}

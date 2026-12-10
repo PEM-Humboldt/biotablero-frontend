@@ -1,5 +1,6 @@
-import { BarItem as OrigBar } from "@nivo/bar";
-import { createElement, useCallback, useMemo, MouseEvent } from "react";
+import type { BarItem as OrigBar } from "@nivo/bar";
+import type { MouseEvent } from "react";
+import { createElement, useCallback, useMemo } from "react";
 
 import { useTooltip } from "@nivo/tooltip";
 import { animated, to } from "@react-spring/web";
@@ -8,7 +9,7 @@ import { animated, to } from "@react-spring/web";
  * Default Bar item from https://github.com/plouc/nivo/blob/v0.79.1/packages/bar/src/BarItem.tsx
  * We created this Item so we could be able to send anchor to showTooltipFromEvent (line 59).
  */
-const BarItem: typeof OrigBar = ({
+export function BarItem({
   bar: { data, ...bar },
 
   style: {
@@ -40,7 +41,7 @@ const BarItem: typeof OrigBar = ({
   ariaLabel,
   ariaLabelledBy,
   ariaDescribedBy,
-}) => {
+}: Parameters<typeof OrigBar>[0]) {
   const { showTooltipFromEvent, showTooltipAt, hideTooltip } = useTooltip();
 
   const renderTooltip = useMemo(
@@ -121,6 +122,4 @@ const BarItem: typeof OrigBar = ({
       )}
     </animated.g>
   );
-};
-
-export default BarItem;
+}

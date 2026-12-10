@@ -1,8 +1,8 @@
-import { InitiativeMonitoringEvent } from "pages/monitoring/types/stats";
+import type { InitiativeMonitoringEvent } from "pages/monitoring/types/stats";
 import { monitoringAPI } from "pages/monitoring/api/core";
-import { ODataMonitoringEvents } from "pages/monitoring/types/odataResponse";
-import { ODataParams } from "@appTypes/odata";
-import { MonitoringEvent } from "pages/monitoring/types/monitoringEvents";
+import type { ODataMonitoringEvents } from "pages/monitoring/types/odataResponse";
+import type { ODataParams } from "@appTypes/odata";
+import type { MonitoringEvent } from "pages/monitoring/types/monitoringEvents";
 
 /**
  * Retrieves the tracking events of a specific initiative, with an option to filter by year.

@@ -1,7 +1,7 @@
-import SearchAPI from "pages/search/api/searchAPI";
-import { CancelTokenSource } from "axios";
-import { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
-import { SEKey } from "pages/search/types/ecosystems";
+import { SearchAPI } from "pages/search/api/searchAPI";
+import type { CancelTokenSource } from "axios";
+import type { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
+import type { SEKey } from "pages/search/types/ecosystems";
 
 /**
  * Controller for Protected Areas Distribution Component
@@ -27,7 +27,7 @@ export class ProtectedAreasDistributionController {
    *
    * @returns { Promise<SmallStackedBarData[]>}
    */
-  getProtectedAreasDistributionValues(
+  async getProtectedAreasDistributionValues(
     SEType: SEKey,
     totalArea: number,
   ): Promise<SmallStackedBarData[]> {
@@ -41,7 +41,7 @@ export class ProtectedAreasDistributionController {
 
     return request
       .then((response) => {
-        const { id, ...rawValues } = response;
+        const { id: _id, ...rawValues } = response;
         const isNoProtected = (value: string) =>
           value
             .toLowerCase()

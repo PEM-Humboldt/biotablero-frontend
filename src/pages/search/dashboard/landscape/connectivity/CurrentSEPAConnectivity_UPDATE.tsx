@@ -1,7 +1,7 @@
 import React from "react";
 import InfoIcon from "@mui/icons-material/Info";
 
-import DownloadCSV from "@ui/DownloadCSV";
+import { DownloadCSV } from "@ui/DownloadCSV";
 import { ShortInfo } from "@composites/ShortInfo";
 import { IconTooltip } from "@ui/Tooltips";
 import {
@@ -10,10 +10,10 @@ import {
 } from "pages/search/hooks/SearchContext";
 import { formatNumber } from "@utils/format";
 import { matchColor } from "pages/search/utils/matchColor";
-import BackendAPI from "pages/search/api/backendAPI";
+import { BackendAPI } from "pages/search/api/backendAPI";
 import { TextBoxes } from "@ui/TextBoxes";
 
-import {
+import type {
   currentSEPAConn,
   SEPAEcosystems,
 } from "pages/search/types/connectivity";
@@ -21,7 +21,7 @@ import { CurrentSEPAConnectivityController } from "pages/search/dashboard/landsc
 import type { TextsObject } from "pages/search/types/texts";
 import { LargeStackedBar } from "@composites/charts/LargeStackedBar";
 import { type MessageWrapperType } from "@composites/charts/withMessageWrapper";
-import { ShapeLayer } from "pages/search/types/layers";
+import type { ShapeLayer } from "pages/search/types/layers";
 
 const getLabel = {
   unprot: "No protegida",

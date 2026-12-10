@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
-import SmallStackedBar, {
+import {
+  SmallStackedBar,
   type SmallStackedBarData,
 } from "@composites/charts/SmallStackedBar";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 
 import { ProtectedAreasDistributionController } from "pages/search/dashboard/ecosystems/ProtectedAreasDistributionController";
 import { matchColor } from "pages/search/utils/matchColor";

@@ -1,10 +1,10 @@
-import SearchAPI from "pages/search/api/searchAPI";
-import LayerAPI from "pages/search/api/layerAPI";
-import { RasterLayer } from "pages/search/types/layers";
-import { CancelTokenSource } from "axios";
+import { SearchAPI } from "pages/search/api/searchAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
+import type { RasterLayer } from "pages/search/types/layers";
+import type { CancelTokenSource } from "axios";
 import { MetricsUtils } from "pages/search/utils/metrics";
 import { transformCoverageValues } from "pages/search/dashboard/ecosystems/transformData";
-import { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
+import type { SmallStackedBarData } from "@composites/charts/SmallStackedBar";
 
 /**
  * Controller for Ecosystems Component
@@ -20,8 +20,8 @@ export class EcosystemsController {
 
   /**
    * Set area values for the controller
-   *  @param {string} areaType Value for the type of area selected
-   *  @param {number} areaId Value for the id of area selected
+   *  @param areaType - Value for the type of area selected
+   *  @param areaId - Value for the id of area selected
    */
   setArea(areaType: string, areaId: number) {
     this.areaType = areaType;
@@ -31,9 +31,9 @@ export class EcosystemsController {
   /**
    * Get the coverage values for the current area
    *
-   * @returns { Promise<SmallStackedBarData[]>}
+   * @returns a promise that resolves in a SmallStackedBarData[] object
    */
-  getCoverageValues() {
+  async getCoverageValues() {
     const requestKey = "coverage-values";
     const { request, source } = SearchAPI.requestMetricsValues<"coverage">(
       "coverage",
@@ -60,9 +60,11 @@ export class EcosystemsController {
   /**
    * Get the protected areas values for the current area
    *
-   * @returns { Promise<SmallStackedBarData[]>}
+   * @returns a promise that resolves in a SmallStackedBarData[] object
    */
-  getProtectedAreasValues(totalArea: number): Promise<SmallStackedBarData[]> {
+  async getProtectedAreasValues(
+    totalArea: number,
+  ): Promise<SmallStackedBarData[]> {
     const requestKey = "protected-areas-values";
     const { request, source } =
       SearchAPI.requestMetricsValues<"protectedAreas">(
@@ -73,9 +75,9 @@ export class EcosystemsController {
 
     return request
       .then((response) => {
-        const { id, ...rawValues } = response;
+        const { _id, ...rawValues } = response;
         const items = Object.entries(rawValues)
-          .filter(([, value]) => value > 0)
+          .filter(([, value]) => Number(value) > 0)
           .map(([key, area]) => ({
             key,
             label: key,
@@ -91,7 +93,8 @@ export class EcosystemsController {
 
         const hasNoProtected = items.some((item) => isNoProtected(item.key));
         const PATotalArea = items.reduce(
-          (acc, item) => (isNoProtected(item.key) ? acc : acc + item.area),
+          (acc, item) =>
+            isNoProtected(item.key) ? acc : acc + Number(item.area),
           0,
         );
 
@@ -104,12 +107,13 @@ export class EcosystemsController {
           });
         }
 
-        const PAAreas: SmallStackedBarData[] = items.map((item) => ({
+        const PAAreas = items.map((item) => ({
           ...item,
-          percentage: totalArea > 0 ? item.area / totalArea : 0,
+          area: Number(item.area),
+          percentage: totalArea > 0 ? Number(item.area) / totalArea : 0,
         }));
 
-        return PAAreas;
+        return PAAreas satisfies SmallStackedBarData[];
       })
       .finally(() => {
         this.activeRequests.delete(requestKey);
@@ -149,7 +153,7 @@ export class EcosystemsController {
       const layersRequests: Array<Promise<Blob>> = [];
       res.forEach((layerObj) => {
         const { request, source } = LayerAPI.getLayerData(layerObj);
-        layersRequests.push(request);
+        layersRequests.push(request as Promise<Blob>);
         this.activeRequests.set(layerObj.layer, source);
       });
 

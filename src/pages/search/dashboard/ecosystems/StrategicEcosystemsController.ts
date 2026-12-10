@@ -1,6 +1,7 @@
-import SearchAPI from "pages/search/api/searchAPI";
-import { SEData, SETypes } from "pages/search/types/ecosystems";
-import { CancelTokenSource } from "axios";
+import { SearchAPI } from "pages/search/api/searchAPI";
+import type { SEData } from "pages/search/types/ecosystems";
+import { SETypes } from "pages/search/types/ecosystems";
+import type { CancelTokenSource } from "axios";
 
 /**
  * Controller for Strategic Ecosystems Component
@@ -23,18 +24,20 @@ export class StrategicEcosystemsController {
   }
 
   /**
-   * Get the metric values ​​of strategic ecosystems in coverages for the current area.
+   * Get the metric values of strategic ecosystems in coverages for the current area.
    *
    * @returns { Promise<SmallStackedBarData[]>}
    */
   async getStrategicEcosystemsValues(areaHa: number): Promise<SEData[]> {
-    const requests = SETypes.map((key) => {
+    const requests = SETypes.map(async (key) => {
       const requestKey = `strategic-ecosystem-values-${key}`;
+
       const { request, source } = SearchAPI.requestMetricsValues(
         key,
         this.areaId,
       );
       this.activeRequests.set(requestKey, source);
+
       return request.finally(() => {
         this.activeRequests.delete(requestKey);
       });
@@ -43,7 +46,7 @@ export class StrategicEcosystemsController {
     const responses = await Promise.all(requests);
 
     return responses.map((res, index) => {
-      const { id, ...values } = res;
+      const { id: _id, ...values } = res;
 
       const SEArea = Object.values(values).reduce(
         (acc, value) => acc + value,

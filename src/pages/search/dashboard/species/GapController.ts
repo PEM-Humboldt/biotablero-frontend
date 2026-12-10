@@ -1,7 +1,7 @@
 import type { CancelTokenSource } from "axios";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { GapSerieData } from "pages/search/types/species";
-import LayerAPI from "pages/search/api/layerAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
 import { MetricsUtils } from "pages/search/utils/metrics";
 import type { RasterLayer } from "pages/search/types/layers";
 
@@ -190,7 +190,7 @@ export class GapController {
 
     res.forEach((layerObj) => {
       const { request, source } = LayerAPI.getLayerData(layerObj);
-      layersRequests.push(request);
+      layersRequests.push(request as Promise<Blob>);
       this.activeRequests.set(layerObj.layer, source);
     });
 

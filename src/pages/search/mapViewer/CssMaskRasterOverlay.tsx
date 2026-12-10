@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
-import L, {
-  type LatLngBoundsExpression,
-  type LatLngBoundsLiteral,
-} from "leaflet";
+import L, { type LatLngBoundsExpression } from "leaflet";
 import { useMap } from "react-leaflet";
 
 type CssMaskRasterOverlayProps = {
@@ -37,9 +34,7 @@ export function CssMaskRasterOverlay({
   useEffect(() => {
     const updatePosition = () => {
       const layerBounds =
-        bounds instanceof L.LatLngBounds
-          ? bounds
-          : L.latLngBounds(bounds as LatLngBoundsLiteral);
+        bounds instanceof L.LatLngBounds ? bounds : L.latLngBounds(bounds);
       const northWest = map.latLngToLayerPoint(layerBounds.getNorthWest());
       const southEast = map.latLngToLayerPoint(layerBounds.getSouthEast());
 

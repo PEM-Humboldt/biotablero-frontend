@@ -1,10 +1,7 @@
 import { createSymlogScale } from "@nivo/scales";
 
-import {
-  ResponsiveScatterPlot,
-  ScatterPlotNode,
-  ScatterPlotNodeProps,
-} from "@nivo/scatterplot";
+import type { ScatterPlotNode, ScatterPlotNodeProps } from "@nivo/scatterplot";
+import { ResponsiveScatterPlot } from "@nivo/scatterplot";
 
 interface DataJsonTypes {
   affected_natural: string;

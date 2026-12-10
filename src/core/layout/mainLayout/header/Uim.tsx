@@ -27,7 +27,7 @@ export function Uim() {
                 window.innerWidth < BREAKPOINT_PROFILE_BTN_ON_MENU &&
                 !user.roles.includes(RoleInMonitoring.ADMIN)
               ) {
-                navigate("/Monitoreo/MiPerfil");
+                void navigate("/Monitoreo/MiPerfil");
               } else {
                 void updateUser();
               }
