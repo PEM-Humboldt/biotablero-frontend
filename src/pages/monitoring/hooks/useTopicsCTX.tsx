@@ -7,6 +7,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useCallback,
 } from "react";
 import { useNavigate, useParams } from "react-router";
 
@@ -40,6 +41,7 @@ type TopicsContextValues = {
   currentPage: number;
   setCurrentPage: (page: number) => void;
   topicsAmount: number;
+  pickTopic: () => void;
 };
 
 const TopicsContext = createContext<TopicsContextValues | null>(null);
@@ -72,7 +74,7 @@ export function TopicsCTX({ children }: { children: ReactNode }) {
   const topicsAmount = useRef(0);
   const prevSearchParamsRef = useRef(searchParams);
 
-  const currentTopicId = detailItem;
+  const currentTopicVersionId = detailItem;
   const isNewFilter = searchParams !== prevSearchParamsRef.current;
   const resolvedPage = isNewFilter ? 1 : currentPage;
 
@@ -115,17 +117,12 @@ export function TopicsCTX({ children }: { children: ReactNode }) {
     void fetchTopics();
   }, [searchParams, resolvedPage, initiativeId]);
 
-  useEffect(() => {
-    if (!currentTopicId) {
-      setCurrentTopic(null);
-      return;
-    }
-
-    const fetchTopicData = async () => {
+  const fetchTopicData = useCallback(
+    async (topicVersionId: string | number) => {
       setIsLoading(true);
       setErrors([]);
 
-      const data = await getTopicData(Number(currentTopicId));
+      const data = await getTopicData(Number(topicVersionId));
       if (isMonitoringAPIError(data)) {
         setIsLoading(false);
         setCurrentTopic(null);
@@ -143,7 +140,7 @@ export function TopicsCTX({ children }: { children: ReactNode }) {
 
       if (initiativeId && Number(initiativeId) !== metadata.initiativeId) {
         void navigate(
-          `/Monitoreo/Iniciativas/${metadata.initiativeId}/Indicadores/${currentTopicId}`,
+          `/Monitoreo/Iniciativas/${metadata.initiativeId}/Indicadores/${topicVersionId}`,
         );
         return;
       }
@@ -154,15 +151,35 @@ export function TopicsCTX({ children }: { children: ReactNode }) {
         ...data,
         cleanData: dataTransformFunction[metadata.topicType.id](data),
       });
-    };
+    },
+    [navigate, initiativeId],
+  );
 
-    void fetchTopicData();
-  }, [currentTopicId, navigate, initiativeId]);
+  useEffect(() => {
+    if (!currentTopicVersionId) {
+      setCurrentTopic(null);
+      return;
+    }
+
+    void fetchTopicData(currentTopicVersionId);
+  }, [currentTopicVersionId, fetchTopicData]);
+
+  const pickTopic = useCallback(() => {
+    if (currentTopicVersionId || topics.length === 0) {
+      return;
+    }
+
+    const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+    const lastVersion = randomTopic.versions.length - 1;
+    const topicVersionId = randomTopic.versions[lastVersion].id;
+
+    void fetchTopicData(topicVersionId);
+  }, [currentTopicVersionId, topics, fetchTopicData]);
 
   return (
     <TopicsContext.Provider
       value={{
-        topics: topics,
+        topics,
         isLoading,
         errors,
         setSearchTopics: setSearchParams,
@@ -170,6 +187,7 @@ export function TopicsCTX({ children }: { children: ReactNode }) {
         currentPage,
         setCurrentPage,
         topicsAmount: topicsAmount.current,
+        pickTopic,
       }}
     >
       {children}
