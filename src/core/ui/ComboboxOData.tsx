@@ -8,6 +8,7 @@ import { ErrorsList } from "@ui/LabelingWithErrors";
 import { Ellipsis, Search } from "lucide-react";
 import { typedMemo } from "@utils/typedMemo";
 import { useDeepStable } from "@hooks/useDeepStable";
+import { QueryParams } from "@appTypes/htmlRequest";
 
 type ComboboxODataProps<T> = {
   id?: string;
@@ -16,6 +17,7 @@ type ComboboxODataProps<T> = {
   setValue: React.Dispatch<React.SetStateAction<string>>;
   sources: (keyof T)[];
   oDataEntity?: string;
+  endpointQueryParams?: QueryParams;
   loadOnEmpty?: boolean;
   sourceProcess: (oDataResponse: T[]) => { value: string; label: string }[];
   fixedSearchParams?: ODataParams;
@@ -69,6 +71,7 @@ export function ComboboxOData<T>({
   endpoint,
   sources,
   oDataEntity,
+  endpointQueryParams,
   loadOnEmpty = true,
   sourceProcess,
   fixedSearchParams,
@@ -158,7 +161,11 @@ export function ComboboxOData<T>({
       const res = await monitoringAPI<ODataResponse<T>>({
         type: "get",
         endpoint: endpoint,
-        options: { oData: searchParams, signal: controller.signal },
+        options: {
+          data: endpointQueryParams,
+          oData: searchParams,
+          signal: controller.signal,
+        },
       });
 
       setWriting(false);
@@ -178,7 +185,7 @@ export function ComboboxOData<T>({
     return () => {
       controller.abort();
     };
-  }, [endpoint, loadOnEmpty, searchParams, sourceProcess]);
+  }, [endpoint, loadOnEmpty, searchParams, sourceProcess, endpointQueryParams]);
 
   const displayItems = useMemo(() => {
     if (!selectedItem) {
@@ -254,6 +261,7 @@ export function StableComboboxOData<T>(props: ComboboxODataProps<T>) {
   const stableSourcProcess = useDeepStable(props.sourceProcess);
   const stableFixedSearchParams = useDeepStable(props.fixedSearchParams);
   const stableUiText = useDeepStable(props.uiText);
+  const stableEndpointQueryParams = useDeepStable(props.endpointQueryParams);
 
   return (
     <MemoizedComboboxOData<T>
@@ -263,6 +271,7 @@ export function StableComboboxOData<T>(props: ComboboxODataProps<T>) {
       sourceProcess={stableSourcProcess}
       fixedSearchParams={stableFixedSearchParams}
       uiText={stableUiText}
+      endpointQueryParams={stableEndpointQueryParams}
     />
   );
 }
