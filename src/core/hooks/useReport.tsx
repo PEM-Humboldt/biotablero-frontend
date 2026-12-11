@@ -220,7 +220,6 @@ export function ReportCTX({ children }: { children: ReactNode }) {
       if (!newMapUrl && mapElementId) {
         const buildtMap = await makeMapImg(mapElementId, {
           scale: 2,
-          workerUrl,
           timeout: 10000,
         });
 

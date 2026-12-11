@@ -18,6 +18,8 @@ export default defineConfig({
   ],
   server: {
     port: 3000,
+    host: true,
+    allowedHosts: [".lvh.me", "biotablero.local"],
   },
   build: {
     outDir: "dist",
