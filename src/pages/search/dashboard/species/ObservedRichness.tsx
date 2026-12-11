@@ -580,6 +580,7 @@ export function ObservedRichness() {
       <TextBoxes
         addToReportWrapperId="ObservedRichness"
         texts={richness.texts}
+        isLoading={richness.isLoading}
         download={{
           data: controllerRef.current.getDownloadData({
             current: richness.areaTableData,

@@ -425,6 +425,7 @@
     justify-content: center;
 
     & .loading-wrapper {
+      position: relative;
       padding: 75px 30px 0;
       width: 260px;
       height: 260px;
@@ -435,6 +436,24 @@
       & h2 {
         text-transform: uppercase;
         color: #ea485f;
+        font-weight: 400;
+        text-align: center;
+      }
+
+      & .close-btn {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: transparent;
+        border: none;
+        outline: none;
+        line-height: 25px;
+        cursor: pointer;
+        color: #ea485f;
+
+        &:hover {
+          color: #fff;
+        }
       }
 
       & .loading-bars {

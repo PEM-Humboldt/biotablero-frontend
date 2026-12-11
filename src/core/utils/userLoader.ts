@@ -9,6 +9,7 @@ type Path = `/${string}`;
 
 type CheckNLoadProps<ReturnType, CriticalReturnType> = {
   requirements: Partial<UserProfile>;
+  exclude?: Partial<UserProfile>;
   redirectPath?: Path;
   fetchCriticalData?: (user: UserProfile) => Promise<CriticalReturnType>;
   fetchData?: (user: UserProfile) => Promise<ReturnType>;
@@ -41,6 +42,7 @@ type CheckNLoadProps<ReturnType, CriticalReturnType> = {
  */
 export async function checkNLoad<T, U>({
   requirements,
+  exclude,
   redirectPath,
   fetchCriticalData,
   fetchData,
@@ -62,6 +64,15 @@ export async function checkNLoad<T, U>({
   if (
     Object.keys(requirements).length !== 0 &&
     !partialComparison(user, requirements)
+  ) {
+    redirectTo(redirectPath);
+    return null;
+  }
+
+  if (
+    exclude &&
+    Object.keys(exclude).length !== 0 &&
+    partialComparison(user, exclude)
   ) {
     redirectTo(redirectPath);
     return null;

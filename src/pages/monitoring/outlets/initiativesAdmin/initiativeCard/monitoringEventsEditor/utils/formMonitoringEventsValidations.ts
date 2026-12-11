@@ -14,8 +14,8 @@ import { uiText } from "pages/monitoring/outlets/initiativesAdmin/initiativeCard
  * @returns null if it is within range, an array with the errors othewise
  */
 export function isAmountValid(amount: number): string[] | null {
-  return amount <= MONITORING_EVENTS_MIN_PER_MONTH ||
-    amount >= MONITORING_EVENTS_MAX_PER_MONTH
+  return amount < MONITORING_EVENTS_MIN_PER_MONTH ||
+    amount > MONITORING_EVENTS_MAX_PER_MONTH
     ? [uiText.validationErrors.invalidAmount]
     : null;
 }

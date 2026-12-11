@@ -397,6 +397,7 @@ export function Ecosystems() {
           coverage={coverageData}
           infoOpen={infoShown.has("coverage")}
           toggleInfo={() => toggleInfo("coverage")}
+          isLoading={messages.cov !== null}
           texts={texts.coverage}
           messages={messages.cov}
           areaIdStr={`${areaIdId}`}
@@ -412,6 +413,7 @@ export function Ecosystems() {
           infoOpen={infoShown.has("protectedAreas")}
           toggleInfo={() => toggleInfo("protectedAreas")}
           texts={texts.protectedAreas}
+          isLoading={messages.pa !== null}
           messages={messages.pa}
           areaIdStr={`${areaIdId}`}
         />

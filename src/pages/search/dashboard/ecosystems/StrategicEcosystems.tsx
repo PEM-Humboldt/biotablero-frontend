@@ -243,6 +243,7 @@ export function StrategicEcosystems({
       <TextBoxes
         addToReportWrapperId="StrategicEcosistem"
         texts={texts}
+        isLoading={loading}
         download={{
           data: SEAreas,
           filename: `eco_strategic_ecosystems_${areaIdId}.csv`,
