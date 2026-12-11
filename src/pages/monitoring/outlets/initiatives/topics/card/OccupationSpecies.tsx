@@ -56,11 +56,31 @@ export function OccupationSpecies() {
     });
   }, [currentTopic]);
 
-  const filteredTopic = useMemo(
-    () =>
-      renderTopicInfo.filter((i) => selectedSpecies.includes(i.scientificName)),
-    [renderTopicInfo, selectedSpecies],
-  );
+  const filteredTopic = useMemo(() => {
+    const renderInfo = renderTopicInfo.filter((i) =>
+      selectedSpecies.includes(i.scientificName),
+    );
+
+    const fullXAxisData = new Map<string, number>();
+    renderInfo.forEach((serie) => {
+      serie.data.forEach((point) => {
+        if (!fullXAxisData.has(point.x)) {
+          fullXAxisData.set(point.x, point.sortKey);
+        }
+      });
+    });
+
+    const ghostSerie = {
+      ...renderInfo[0],
+      id: "x_order",
+      color: "transparent",
+      data: [...fullXAxisData.entries()]
+        .sort((a, b) => a[1] - b[1])
+        .map(([x]) => ({ x, y: null })),
+    };
+
+    return [ghostSerie, ...renderInfo];
+  }, [renderTopicInfo, selectedSpecies]);
 
   const handleSelect = (item: string) => {
     if (selectedSpecies.includes(item)) {
@@ -187,9 +207,9 @@ export function OccupationSpecies() {
           </div>
 
           <GraphLegend
-            keys={filteredTopic.map(
-              (i) => `${i.commonName}, ${i.scientificName}`,
-            )}
+            keys={filteredTopic
+              .slice(1)
+              .map((i) => `${i.commonName}, ${i.scientificName}`)}
             customColorList={GRAPHS_CONTRAST_COLOR_PALETTE}
             isBar={false}
             labelClassName={{ complement: "italic" }}
