@@ -40,7 +40,7 @@ export function GraphLegend({
           customColorMap?.[key] ??
           getSeriesColor(
             hashStringToRange(
-              key,
+              label,
               customColorList?.length ?? GRAPHS_EXTENDED_COLOR_PALETTE.length,
             ),
             customColorList ?? GRAPHS_EXTENDED_COLOR_PALETTE,

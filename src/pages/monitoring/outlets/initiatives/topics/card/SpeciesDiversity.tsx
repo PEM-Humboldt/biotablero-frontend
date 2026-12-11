@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { ResponsiveLine } from "@nivo/line";
+import { ResponsiveLine, type SliceTooltipProps } from "@nivo/line";
 import { hashStringToRange } from "@utils/format";
 import { GRAPHS_CONTRAST_COLOR_PALETTE } from "@config/color";
 import { GRAPH_ANIMATION_CONFIG } from "@config/global";
@@ -13,12 +13,20 @@ import { getSeriesColor } from "pages/monitoring/outlets/initiatives/topics/card
 import { uiText } from "pages/monitoring/outlets/initiatives/topics/layout/uiText";
 import { GraphInfoSelector } from "pages/monitoring/outlets/initiatives/topics/card/ui/GraphInfoSelector";
 import { GraphLegend } from "@ui/GraphLegend";
+import { cn } from "@ui/shadCN/lib/utils";
+
+const customColorMap: Record<string, string> = {
+  ["Diversidad de especies en el área de estudio (d0)"]:
+    GRAPHS_CONTRAST_COLOR_PALETTE[1],
+  ["Diversidad de especies en el área de estudio (d1)"]:
+    GRAPHS_CONTRAST_COLOR_PALETTE[5],
+  ["Diversidad de especies en el área de estudio (d2)"]:
+    GRAPHS_CONTRAST_COLOR_PALETTE[8],
+};
 
 export function SpeciesDiversity() {
   const { currentTopic } = useTopicsCTX();
-
   const [selectedSpecie, setSelectedSpecie] = useState("");
-  const [selectedIndex, setSelectedIndex] = useState("");
 
   const speciesList = useMemo(() => {
     if (!currentTopic) {
@@ -33,39 +41,12 @@ export function SpeciesDiversity() {
     return [...uniqueSpecies];
   }, [currentTopic]);
 
-  const indexesList = useMemo(() => {
-    if (!currentTopic?.groups) {
-      return [];
-    }
-
-    const [currentGroup] = currentTopic.groups.filter(
-      (group) => group.category.name === selectedSpecie,
-    );
-
-    if (!currentGroup) {
-      return [];
-    }
-
-    const uniqueIndex = new Set<string>(
-      currentGroup.values.map((value) => value.indicatorType.name),
-    );
-
-    return [...uniqueIndex];
-  }, [currentTopic?.groups, selectedSpecie]);
-
   useEffect(() => {
     if (speciesList.length === 0) {
       return;
     }
     setSelectedSpecie(speciesList[0]);
   }, [speciesList]);
-
-  useEffect(() => {
-    if (indexesList.length === 0) {
-      return;
-    }
-    setSelectedIndex((current) => (current === "" ? indexesList[0] : current));
-  }, [indexesList]);
 
   const { filteredData, minY, maxY } = useMemo<{
     filteredData: LineData[];
@@ -78,34 +59,34 @@ export function SpeciesDiversity() {
 
     const result = (currentTopic.cleanData as LineData[]).reduce(
       (acc, data) => {
-        if (
-          data.scientificName !== selectedSpecie ||
-          data.metricName !== selectedIndex
-        ) {
+        if (data.scientificName !== selectedSpecie) {
           return acc;
         }
 
         acc.filteredData.push(data);
-        acc.minYvalue =
-          Math.min(...data.data.map((d) => d.lowerLimit ?? d.y)) - 1;
-        acc.maxYvalue =
-          Math.max(...data.data.map((d) => d.upperLimit ?? d.y)) + 1;
+        acc.maxYval.push(
+          Math.max(...data.data.map((d) => d.upperLimit ?? d.y)) + 1,
+        );
+
+        acc.minYval.push(
+          Math.min(...data.data.map((d) => d.lowerLimit ?? d.y)) - 0,
+        );
 
         return acc;
       },
       {
         filteredData: [] as LineData[],
-        minYvalue: Infinity,
-        maxYvalue: -Infinity,
+        minYval: [] as number[],
+        maxYval: [] as number[],
       },
     );
 
     return {
       filteredData: result.filteredData,
-      minY: result.minYvalue === Infinity ? "auto" : result.minYvalue,
-      maxY: result.maxYvalue === -Infinity ? "auto" : result.maxYvalue,
+      minY: result.minYval.length > 0 ? Math.min(...result.minYval) : "auto",
+      maxY: result.maxYval.length > 0 ? Math.max(...result.maxYval) : "auto",
     };
-  }, [currentTopic?.cleanData, selectedSpecie, selectedIndex]);
+  }, [currentTopic?.cleanData, selectedSpecie]);
 
   return (
     <>
@@ -119,23 +100,11 @@ export function SpeciesDiversity() {
               setSelectedSpecie(s);
             }
           }}
-          customColorList={GRAPHS_CONTRAST_COLOR_PALETTE}
-        />
-
-        <GraphInfoSelector
-          uiText={uiText.topicCard.speciesDiversity.indexSelector}
-          options={indexesList}
-          currentSelection={selectedIndex}
-          updateCurrent={(s: unknown) => {
-            if (typeof s === "string") {
-              setSelectedIndex(s);
-            }
-          }}
         />
       </div>
 
       <GetTopicInfo
-        graphId={`${selectedSpecie}, ${selectedIndex}`}
+        graphId={`${selectedSpecie}`}
         mapElementId={null}
         mapUrl={null}
       >
@@ -156,8 +125,9 @@ export function SpeciesDiversity() {
               }}
               motionConfig={GRAPH_ANIMATION_CONFIG}
               colors={(series) =>
+                customColorMap[series.metricName] ??
                 getSeriesColor(
-                  hashStringToRange(series.scientificName),
+                  hashStringToRange(series.metricName),
                   GRAPHS_CONTRAST_COLOR_PALETTE,
                 )
               }
@@ -165,7 +135,6 @@ export function SpeciesDiversity() {
               pointColor={{ theme: "background" }}
               pointBorderWidth={2}
               pointBorderColor={{ from: "serieColor" }}
-              useMesh={true}
               layers={[
                 "grid",
                 "markers",
@@ -176,65 +145,72 @@ export function SpeciesDiversity() {
                 "lines",
                 "points",
                 "slices",
-                "mesh",
               ]}
-              tooltip={({ point }) => {
-                const [name, description] = point.seriesId
-                  .split(", ")
-                  .map((l) => l.trim());
-
-                const data = point.data.y;
-                const date = point.data.x;
-
-                return (
-                  <div
-                    className="bg-background px-4 py-2 shadow-md rounded flex flex-col items-center"
-                    style={{ pointerEvents: "none", whiteSpace: "nowrap" }}
-                  >
-                    <div className="flex flex-col text-center text-sm mb-1 *:m-0!">
-                      <span className="font-normal">
-                        <span
-                          className="inline-block w-3 h-3 mr-1 rounded-full"
-                          style={{ backgroundColor: point.seriesColor }}
-                        />
-                        {name}
-                      </span>
-                      <span className="italic">
-                        {description} - {date}
-                      </span>
-                    </div>
-                    <table className="space-x-1 [&_td]:px-2 [&_tr_td]:first:text-right">
-                      <tbody>
-                        <tr>
-                          <td>
-                            {uiText.topicCard.rangedTooltip.upperLimitTitle}
-                          </td>
-                          <td>{point.data?.upperLimit ?? data}</td>
-                        </tr>
-                        <tr>
-                          <td>{uiText.topicCard.rangedTooltip.valueTitle}</td>
-                          <td>{data}</td>
-                        </tr>
-                        <tr>
-                          <td>
-                            {uiText.topicCard.rangedTooltip.lowerLimitTitle}
-                          </td>
-                          <td>{point.data?.lowerLimit ?? data}</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                );
-              }}
+              enableSlices="x"
+              sliceTooltip={SliceTooltip}
             />
           </div>
+
           <GraphLegend
-            keys={filteredData.map((f) => f.id)}
+            keys={filteredData.map((f) => f.metricName)}
+            customColorMap={customColorMap}
             customColorList={GRAPHS_CONTRAST_COLOR_PALETTE}
             isBar={false}
           />
         </>
       </GetTopicInfo>
     </>
+  );
+}
+
+function SliceTooltip({ slice }: SliceTooltipProps<LineData>) {
+  return (
+    <div
+      className="bg-background p-2 shadow-lg rounded flex flex-col gap-2"
+      style={{ pointerEvents: "none", whiteSpace: "nowrap" }}
+    >
+      <div className="text-right border-b border-b-grey">
+        {slice.points[0]?.data.xFormatted}
+      </div>
+
+      <div className="flex flex-col gap-4">
+        {slice.points.map((point) => {
+          const { lowerLimit, upperLimit, yFormatted } = point.data;
+
+          return (
+            <div
+              key={point.id}
+              className="flex flex-col items-end justify-between text-sm"
+            >
+              <div className="flex items-center gap-1.5">
+                <span
+                  className={cn(
+                    "relative inline-block w-6 shrink-0 rounded-sm h-0.5",
+                    "before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:w-2.5 before:h-2.5 before:rounded-full before:bg-inherit",
+                    "after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-1.5 after:h-1.5 after:rounded-full after:bg-white",
+                  )}
+                  style={{ backgroundColor: point.seriesColor }}
+                />
+                <span className="italic">{point.seriesId}</span>
+              </div>
+
+              <div className="flex items-center gap-2 tabular-nums">
+                {lowerLimit !== undefined && (
+                  <span className="text-muted-foreground">
+                    límite inferior {Number(lowerLimit).toFixed(2)}
+                  </span>
+                )}
+                <span>{yFormatted}</span>
+                {upperLimit !== undefined && (
+                  <span className="text-muted-foreground">
+                    límite superior {Number(upperLimit).toFixed(2)}
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }

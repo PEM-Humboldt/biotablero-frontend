@@ -39,7 +39,7 @@ export function ReportDocumentTree({
       <AnimatePresence mode="popLayout">
         {[...documentSections.entries()].map(
           ([sectionId, value], sectionIdx, { length: sectionsLength }) => {
-            const [name, indicatorType, version] = sectionId.split("_");
+            const [_name, indicatorType, version] = sectionId.split("_");
 
             return (
               <motion.section
@@ -52,16 +52,16 @@ export function ReportDocumentTree({
                 className="bg-background border border-input hover:border-primary rounded-lg overflow-hidden group"
               >
                 <div className="flex gap-2 py-2 px-4 justify-between items-center group-hover:bg-primary">
-                  <header className="space-y-0.5 text-primary!">
-                    <h3 className="m-0 font-normal text-lg group-hover:text-primary-foreground">
-                      {name}
-                    </h3>
-                    {indicatorType && version && (
+                  {indicatorType && version && (
+                    <header className="space-y-0.5 text-primary!">
+                      <h3 className="m-0 font-normal text-lg group-hover:text-primary-foreground">
+                        {indicatorType}
+                      </h3>
                       <p className="text-sm italic m-0 group-hover:text-primary-foreground">
-                        {indicatorType} • Versión: {version}
+                        Versión: {version}
                       </p>
-                    )}
-                  </header>
+                    </header>
+                  )}
 
                   <DocEdit
                     sectionId={sectionId}
