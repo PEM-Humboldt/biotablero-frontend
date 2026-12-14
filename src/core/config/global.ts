@@ -15,8 +15,8 @@ export enum ScreenBreakpoint {
 export const BREAKPOINT_PROFILE_BTN_ON_MENU = ScreenBreakpoint.SM;
 
 export const COUNTRY_BOUNDS: LatLngBoundsLiteral = [
-  [-4.2316872, -82.1243666],
-  [16.0571269, -66.85119073],
+  [-4.2317, -79.0297],
+  [12.4594, -66.8473],
 ];
 
 export const GRAPH_ANIMATION_CONFIG = {

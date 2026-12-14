@@ -375,16 +375,18 @@ export function CurrentPAConnectivity() {
           </div>
         </GetSearchIndicatorInfo>
 
-        <TextBoxes
-          addToReportWrapperId="PAConnectivity"
-          texts={texts.protConn}
-          download={{
-            data: currentPAConnData,
-            filename: `conn_pa_current_${areaTypeId}_${areaIdId}.csv`,
-          }}
-          isInfoOpen={infoShown.has("protConn")}
-          toggleInfo={() => toggleInfo("protConn")}
-        />
+        {messages.currentPAConn === null && (
+          <TextBoxes
+            addToReportWrapperId="PAConnectivity"
+            texts={texts.protConn}
+            download={{
+              data: currentPAConnData,
+              filename: `conn_pa_current_${areaTypeId}_${areaIdId}.csv`,
+            }}
+            isInfoOpen={infoShown.has("protConn")}
+            toggleInfo={() => toggleInfo("protConn")}
+          />
+        )}
 
         {currentPAConnData.length > 0 && (
           <div className="mb2 ml-6">
@@ -484,16 +486,18 @@ export function CurrentPAConnectivity() {
           </>
         </GetSearchIndicatorInfo>
 
-        <TextBoxes
-          addToReportWrapperId="dpcPAConnectivity"
-          texts={texts.paConnDPC}
-          download={{
-            data: dpcData,
-            filename: `conn_dpc_${areaTypeId}_${areaIdId}.csv`,
-          }}
-          isInfoOpen={infoShown.has("dpc")}
-          toggleInfo={() => toggleInfo("dpc")}
-        />
+        {messages.dpc === null && (
+          <TextBoxes
+            addToReportWrapperId="dpcPAConnectivity"
+            texts={texts.paConnDPC}
+            download={{
+              data: dpcData,
+              filename: `conn_dpc_${areaTypeId}_${areaIdId}.csv`,
+            }}
+            isInfoOpen={infoShown.has("dpc")}
+            toggleInfo={() => toggleInfo("dpc")}
+          />
+        )}
       </div>
     </div>
   );

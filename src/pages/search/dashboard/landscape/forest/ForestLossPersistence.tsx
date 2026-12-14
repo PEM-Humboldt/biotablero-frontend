@@ -240,16 +240,19 @@ export function ForestLossPersistence() {
           </div>
         </>
       </GetSearchIndicatorInfo>
-      <TextBoxes
-        addToReportWrapperId="ForestLossPersistence"
-        texts={texts.forestLP}
-        download={{
-          data: controllerRef.current.getDownloadData(forestLP),
-          filename: `forest_loss_persistence_${areaTypeId}_${areaIdStr}.csv`,
-        }}
-        isInfoOpen={showInfoGraph}
-        toggleInfo={toggleInfoGraph}
-      />
+
+      {message === null && (
+        <TextBoxes
+          addToReportWrapperId="ForestLossPersistence"
+          texts={texts.forestLP}
+          download={{
+            data: controllerRef.current.getDownloadData(forestLP),
+            filename: `forest_loss_persistence_${areaTypeId}_${areaIdStr}.csv`,
+          }}
+          isInfoOpen={showInfoGraph}
+          toggleInfo={toggleInfoGraph}
+        />
+      )}
     </div>
   );
 }

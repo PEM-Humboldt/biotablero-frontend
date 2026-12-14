@@ -100,16 +100,18 @@ export function ProtectedAreas({
         </div>
       </GetSearchIndicatorInfo>
 
-      <TextBoxes
-        addToReportWrapperId="ProtectedAreas"
-        texts={texts}
-        download={{
-          data: PAAreas,
-          filename: `eco_protected_areas_${areaIdStr}.csv`,
-        }}
-        toggleInfo={toggleInfo}
-        isInfoOpen={infoOpen}
-      />
+      {messages === null && (
+        <TextBoxes
+          addToReportWrapperId="ProtectedAreas"
+          texts={texts}
+          download={{
+            data: PAAreas,
+            filename: `eco_protected_areas_${areaIdStr}.csv`,
+          }}
+          toggleInfo={toggleInfo}
+          isInfoOpen={infoOpen}
+        />
+      )}
     </>
   );
 }

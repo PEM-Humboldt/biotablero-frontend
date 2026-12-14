@@ -770,7 +770,7 @@ export function ReportCTX({ children }: { children: ReactNode }) {
 
       {children}
 
-      <AlertDialog open={blocker.state === "blocked"}>
+      <AlertDialog open={blocker.state === "blocked" && !reportDownloaded}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{uiText.leaveAlert.title}</AlertDialogTitle>

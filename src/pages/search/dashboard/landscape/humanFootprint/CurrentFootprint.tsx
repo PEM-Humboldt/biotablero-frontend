@@ -334,16 +334,18 @@ export function CurrentFootprint() {
         </>
       </GetSearchIndicatorInfo>
 
-      <TextBoxes
-        addToReportWrapperId="CurrentFootprint"
-        texts={texts.hfCurrent}
-        download={{
-          data: hfCurrent,
-          filename: `hf_current_${areaTypeId}_${areaIdId}.csv`,
-        }}
-        isInfoOpen={showInfoGraph}
-        toggleInfo={toggleInfoGraph}
-      />
+      {message === null && (
+        <TextBoxes
+          addToReportWrapperId="CurrentFootprint"
+          texts={texts.hfCurrent}
+          download={{
+            data: hfCurrent,
+            filename: `hf_current_${areaTypeId}_${areaIdId}.csv`,
+          }}
+          isInfoOpen={showInfoGraph}
+          toggleInfo={toggleInfoGraph}
+        />
+      )}
     </div>
   );
 }
