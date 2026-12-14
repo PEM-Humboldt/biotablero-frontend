@@ -235,7 +235,7 @@ export function TopicHeader({
         required={true}
         texts={uiText.topicCard.input}
         state={topicName}
-        stateSetter={setTopicName}
+        stateSetter={(name: string | number) => setTopicName(String(name))}
         validationErrors={errors?.input ?? []}
         autoComplete="off"
       />

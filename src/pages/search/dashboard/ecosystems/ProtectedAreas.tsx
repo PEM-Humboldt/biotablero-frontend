@@ -1,12 +1,12 @@
 import InfoIcon from "@mui/icons-material/Info";
 import { IconTooltip } from "@ui/Tooltips";
 import { ShortInfo } from "@composites/ShortInfo";
-import SmallStackedBar from "@composites/charts/SmallStackedBar";
+import { SmallStackedBar } from "@composites/charts/SmallStackedBar";
 import { TextBoxes } from "@ui/TextBoxes";
 import { matchColor } from "pages/search/utils/matchColor";
-import { MessageWrapperType } from "@composites/charts/withMessageWrapper";
+import type { MessageWrapperType } from "@composites/charts/withMessageWrapper";
 import { formatNumber } from "@utils/format";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 import { GetSearchIndicatorInfo } from "@hooks/useReport/GetSearchIndicatorInfo";
 
 /**
@@ -100,16 +100,18 @@ export function ProtectedAreas({
         </div>
       </GetSearchIndicatorInfo>
 
-      <TextBoxes
-        addToReportWrapperId="ProtectedAreas"
-        texts={texts}
-        download={{
-          data: PAAreas,
-          filename: `eco_protected_areas_${areaIdStr}.csv`,
-        }}
-        toggleInfo={toggleInfo}
-        isInfoOpen={infoOpen}
-      />
+      {messages === null && (
+        <TextBoxes
+          addToReportWrapperId="ProtectedAreas"
+          texts={texts}
+          download={{
+            data: PAAreas,
+            filename: `eco_protected_areas_${areaIdStr}.csv`,
+          }}
+          toggleInfo={toggleInfo}
+          isInfoOpen={infoOpen}
+        />
+      )}
     </>
   );
 }

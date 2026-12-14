@@ -15,10 +15,7 @@ export function HeaderTS({
   currentPanel: PanelState;
   goToPanel: (newPanel: PanelState) => void;
 }) {
-  const { initiativeInfo } = useInitiativeCTX();
-
-  const bannerUrl =
-    (initiativeInfo?.bannerUrl as string) || uiText.header.imgFallback;
+  const bannerUrl = uiText.header.imgFallback;
 
   return (
     <header

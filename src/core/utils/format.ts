@@ -1,6 +1,6 @@
 import { LOCALE } from "@config/global";
-import { LocationObj } from "pages/monitoring/types/initiative";
-import { LocationCompleteInfo } from "pages/monitoring/types/odataResponse";
+import type { LocationObj } from "pages/monitoring/types/initiative";
+import type { LocationCompleteInfo } from "pages/monitoring/types/odataResponse";
 
 /**
  * Give format to a number and set max number of decimals

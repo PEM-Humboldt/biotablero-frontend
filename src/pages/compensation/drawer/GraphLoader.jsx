@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 
 import { DotsScatterPlot } from "./graphLoader/DotsScatterPlot";
 
-const GraphLoader = (props) => {
+function GraphLoader(props) {
   const {
     graphType,
     data,
@@ -70,7 +70,7 @@ const GraphLoader = (props) => {
     default:
       return <></>;
   }
-};
+}
 
 GraphLoader.propTypes = {
   graphType: PropTypes.string.isRequired,

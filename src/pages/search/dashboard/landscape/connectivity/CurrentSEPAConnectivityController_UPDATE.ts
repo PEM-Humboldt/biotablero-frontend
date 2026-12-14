@@ -1,12 +1,16 @@
-import BackendAPI from "pages/search/api/backendAPI";
-import { ShapeLayer } from "pages/search/types/layers";
+import { BackendAPI } from "pages/search/api/backendAPI";
+import type {
+  ShapeLayer,
+  ConnectivityFeaturePropierties,
+} from "pages/search/types/layers";
 import { matchColor } from "pages/search/utils/matchColor";
-import { ShapeAPIObject } from "pages/search/types/api";
-import { CancelTokenSource } from "axios";
+import type { ShapeAPIObject } from "pages/search/types/api";
+import { formatNumber } from "@utils/format";
+import type { CancelTokenSource } from "axios";
 
-export class ForestIntegrityController {
-  areaType: string = "";
-  areaId: string = "";
+export class CurrentSEPAConnectivityController {
+  areaType: string | null = null;
+  areaId: string | null = null;
   activeRequests: Map<string, CancelTokenSource> = new Map();
 
   constructor() {}
@@ -17,16 +21,16 @@ export class ForestIntegrityController {
   }
 
   /**
-   * Get shape layers in GeoJSON format for forest integrity component
+   * Get shape layers in GeoJSON format for a connectivity component
    *
    * @returns { Promise<ShapeLayer> } object with the parameters of the layer
    */
   getLayer = async (): Promise<ShapeLayer> => {
-    const layerId = "forestIntegrity";
+    const layerId = "currentSEPAConn";
 
-    const reqPromise: ShapeAPIObject = BackendAPI.requestSCIHFGLayer(
-      this.areaType,
-      this.areaId,
+    const reqPromise: ShapeAPIObject = BackendAPI.requestDPCLayer(
+      this.areaType ?? "",
+      this.areaId ?? "",
     );
 
     const onEachFeature = (feature: GeoJSON.Feature, layer: L.Layer) => {
@@ -43,7 +47,7 @@ export class ForestIntegrityController {
 
     const layerData = {
       id: layerId,
-      paneLevel: 2,
+      paneLevel: 1,
       json: res,
       onEachFeature: onEachFeature,
       layerStyle: this.setLayerStyle(),
@@ -52,52 +56,39 @@ export class ForestIntegrityController {
     return layerData;
   };
 
-  /**
-   * Get shape layers in GeoJSON format for protected areas
-   *
-   * @param {string} selectedKey category for SCI and HF
-   *
-   * @returns { Promise<ShapeLayer> } object with the parameters of the layer
-   */
-  getPALayer = async (selectedKey: string): Promise<ShapeLayer> => {
+  getSELayer = async (
+    layerId: string,
+    layerName: string,
+  ): Promise<ShapeLayer> => {
     try {
-      const sciCat = selectedKey.substring(0, selectedKey.indexOf("-"));
-      const hfPers = selectedKey.substring(
-        selectedKey.indexOf("-") + 1,
-        selectedKey.length,
-      );
-
-      const reqPromise: ShapeAPIObject = BackendAPI.requestSCIHFPALayer(
-        this.areaType,
-        this.areaId,
-        sciCat,
-        hfPers,
+      const reqPromise: ShapeAPIObject = BackendAPI.requestPAConnSELayer(
+        this.areaType ?? "",
+        this.areaId ?? "",
+        layerName,
       );
 
       const { request, source } = reqPromise;
-      this.activeRequests.set(selectedKey, source);
+      this.activeRequests.set(layerId, source);
 
       const res = await request;
-      this.activeRequests.delete(selectedKey);
+      this.activeRequests.delete(layerId);
 
       const layerStyle = () => ({
-        stroke: true,
-        color: matchColor("border")(),
-        fillOpacity: 0,
-        weight: 1,
-        opacity: 1,
+        stroke: false,
+        fillColor: matchColor(layerId)(),
+        fillOpacity: 0.6,
       });
 
       const layerData: ShapeLayer = {
-        id: selectedKey,
-        paneLevel: 3,
+        id: layerId,
+        paneLevel: 2,
         json: res,
         layerStyle: layerStyle,
       };
 
       return layerData;
     } catch (error) {
-      this.activeRequests.delete(selectedKey);
+      this.activeRequests.delete(layerId);
       throw new Error(
         error instanceof Error ? error.message : "Error al obtener la capa",
       );
@@ -111,23 +102,17 @@ export class ForestIntegrityController {
    *
    */
   highlightShapeFeature = (event: L.LeafletMouseEvent) => {
-    const SCILabels: Record<string, string> = {
-      alta: "Alto",
-      baja_moderada: "Bajo Moderado",
-    };
-
-    const HFLabels: Record<string, string> = {
-      natural: "Natural",
-      dinamica: "Dinámica",
-      alta: "Alta",
-    };
-
     const feature = event.target;
-    const { sci_cat, hf_pers } = feature.feature.properties;
+    const optionsTooltip = { sticky: true };
 
-    const tooltipContent = `SCI ${SCILabels[sci_cat]} - HH ${HFLabels[hf_pers]}`;
-
-    feature.bindTooltip(tooltipContent, { sticky: true }).openTooltip();
+    feature
+      .bindTooltip(
+        `<b>${feature.feature.properties.name}:</b>
+          <br>dPC ${formatNumber(feature.feature.properties.value, 2)}
+          <br>${formatNumber(feature.feature.properties.area, 0)} ha`,
+        optionsTooltip,
+      )
+      .openTooltip();
 
     feature.setStyle({
       fillOpacity: 1,
@@ -147,7 +132,7 @@ export class ForestIntegrityController {
   };
 
   /**
-   * Set the features style, applying an specific Highlight if necessary
+   * Set the features style, applying an specific Highlight if neccesary
    *
    * @param {string} selectedKey Id of the feature to highlight.
    *
@@ -155,15 +140,11 @@ export class ForestIntegrityController {
    */
   setLayerStyle =
     (selectedKey = "") =>
-    (feature?: { properties: { [x: string]: string } }) => {
-      const keys = ["sci_cat", "hf_pers"];
-      const key = keys.map((val) => feature?.properties[val]).join("-");
-      return {
-        stroke: false,
-        fillColor: matchColor("SciHf")(key),
-        fillOpacity: key === selectedKey ? 1 : 0.6,
-      };
-    };
+    (feature?: { properties: ConnectivityFeaturePropierties }) => ({
+      stroke: false,
+      fillColor: matchColor("dpc")(feature?.properties.dpc_cat),
+      fillOpacity: feature?.properties.id === selectedKey ? 1 : 0.6,
+    });
 
   /**
    * Send the cancel signal to all active requests and remove them from the map

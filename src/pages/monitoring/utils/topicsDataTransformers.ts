@@ -1,12 +1,12 @@
-import {
+import type {
   BarsData,
   BarDataValues,
   TopicData,
   LineData,
-  TopicMetric,
   TopicMetadata,
   CleanDataType,
 } from "pages/monitoring/types/topics";
+import { TopicMetric } from "pages/monitoring/types/topics";
 import { topicsDateFormatter } from "pages/monitoring/utils/formatters";
 
 /**
