@@ -1,7 +1,6 @@
 import React from "react";
 
 import { SearchAccordion } from "@ui/SearchAccordion";
-import CompensationFactor from "pages/search/dashboard/landscape/CompensationFactor";
 import { Forest } from "pages/search/dashboard/landscape/Forest";
 import { HumanFootprint } from "pages/search/dashboard/landscape/HumanFootprint";
 import { PAConnectivity } from "pages/search/dashboard/landscape/PAConnectivity";
@@ -23,7 +22,8 @@ interface State {
   };
 }
 
-class Landscape extends React.Component<Props, State> {
+// TODO: Actualizar a componente de función
+export class Landscape extends React.Component<Props, State> {
   static contextType = SearchLegacyCTX;
   constructor(props: Props) {
     super(props);
@@ -40,8 +40,8 @@ class Landscape extends React.Component<Props, State> {
 
   /**
    * Handles requests to load a layer when there are changes in accordions
-   * @param {String} level accordion level that's calling the function
-   * @param {String} tabLayerId layer to be loaded (also tab expanded). null if collapsed
+   * @param level accordion level that's calling the function
+   * @param tabLayerId layer to be loaded (also tab expanded). null if collapsed
    */
   handleAccordionChange = (level: string, tabLayerId: string) => {
     const { visible } = this.state;
@@ -68,8 +68,8 @@ class Landscape extends React.Component<Props, State> {
 
   componentDidMount() {
     const { areaType } = this.context as LegacyContextValues;
-    let visible = areaType?.id === "ea" ? "fc" : "hf";
-    this.setState((prev) => ({
+    const visible = areaType?.id === "ea" ? "fc" : "hf";
+    this.setState((_prev) => ({
       visible: visible,
     }));
   }
@@ -77,7 +77,7 @@ class Landscape extends React.Component<Props, State> {
   //TODO: Habilitar las pestañas comentadas cuando se conecte el nuevo backend de consultas
   render() {
     const { areaType } = this.context as LegacyContextValues;
-    const { childMap, visible } = this.state;
+    const { childMap, visible: _visible } = this.state;
     const initialArray: Array<AccordionComponent> = [
       /*{
         label: {
@@ -152,5 +152,3 @@ class Landscape extends React.Component<Props, State> {
     );
   }
 }
-
-export default Landscape;

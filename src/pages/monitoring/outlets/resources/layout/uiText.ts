@@ -18,6 +18,8 @@ export const uiText = {
 
   tagsTitle: {
     all: "Etiquetas del recurso: ",
+    ecosystem: "Ecosistemas estratégicos",
+    biologicalGroup: "Grupo biológico",
   },
 
   attachmentsTitle: {

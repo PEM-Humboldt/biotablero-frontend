@@ -1,6 +1,6 @@
 import { ResponsiveBar } from "@nivo/bar";
 
-import BarItem from "@composites/charts/BarItem";
+import { BarItem } from "@composites/charts/BarItem";
 import { formatNumber } from "@utils/format";
 import { withMessageWrapper } from "@composites/charts/withMessageWrapper";
 
@@ -43,7 +43,7 @@ export interface SmallStackedBarData {
  * - Internal data transformation formats values for Nivo's `ResponsiveBar` rendering while retaining unscaled absolute and percentage values for tooltips.
  * - Displays interactive tooltips with formatted absolute numbers and percentage values for non-"NA" segments.
  */
-function SmallStackedBar(props: Props) {
+function SmallStackedBarBase(props: Props) {
   const {
     data,
     height = 30,
@@ -142,4 +142,4 @@ function SmallStackedBar(props: Props) {
   );
 }
 
-export default withMessageWrapper<Props>(SmallStackedBar);
+export const SmallStackedBar = withMessageWrapper<Props>(SmallStackedBarBase);

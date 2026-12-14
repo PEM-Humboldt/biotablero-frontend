@@ -94,7 +94,6 @@ class NewProjectForm extends Component {
             />
           )}
           renderOption={(props, option) => (
-            // eslint-disable-next-line react/jsx-props-no-spreading
             <li {...props} key={option.value}>
               {option.label}
             </li>

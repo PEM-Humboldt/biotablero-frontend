@@ -59,7 +59,7 @@ export function InitiativeStatusDialog({
               {uiText.initiative.module.status.confirmation.question}
             </strong>
           </AlertDialogTitle>
-          <AlertDialogDescription className="text-center mt-2 pt-2 border-t border-foreground/20">
+          <AlertDialogDescription className="mt-2 pt-2 border-t border-foreground/20">
             {active
               ? uiText.initiative.module.status.disclaimer.disable
               : uiText.initiative.module.status.disclaimer.enable}

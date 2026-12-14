@@ -1,5 +1,5 @@
-import { SearchBarComponent } from "@appTypes/odata";
-import { MonitoringEvent } from "pages/monitoring/types/monitoringEvents";
+import type { SearchBarComponent } from "@appTypes/odata";
+import type { MonitoringEvent } from "pages/monitoring/types/monitoringEvents";
 
 export const monitoringEventsSearchBarComponents: SearchBarComponent<MonitoringEvent>[] =
   [

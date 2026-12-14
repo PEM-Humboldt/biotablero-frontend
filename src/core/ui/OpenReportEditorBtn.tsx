@@ -1,6 +1,7 @@
 import { ClipboardPen } from "lucide-react";
 
-import { Button, ButtonProps } from "@ui/shadCN/component/button";
+import type { ButtonProps } from "@ui/shadCN/component/button";
+import { Button } from "@ui/shadCN/component/button";
 import { cn } from "@ui/shadCN/lib/utils";
 import { uiText } from "@ui/openReportEditorBtn/layout/uiText";
 import { useReport } from "@hooks/useReport";

@@ -12,7 +12,7 @@ export enum ScreenBreakpoint {
   XL2 = 1536,
 } // Breakpoints de pantalla
 
-export const BREAKPOINT_PROFILE_BTN_ON_MENU = ScreenBreakpoint.SM;
+export const BREAKPOINT_PROFILE_BTN_ON_MENU: number = ScreenBreakpoint.SM;
 
 export const COUNTRY_BOUNDS: LatLngBoundsLiteral = [
   [-4.2317, -79.0297],

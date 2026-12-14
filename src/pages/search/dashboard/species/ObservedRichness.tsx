@@ -8,7 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ui/shadCN/component/select";
-import SmallStackedBar, {
+import {
+  SmallStackedBar,
   type SmallStackedBarData,
 } from "@composites/charts/SmallStackedBar";
 import { TextBoxes } from "@ui/TextBoxes";

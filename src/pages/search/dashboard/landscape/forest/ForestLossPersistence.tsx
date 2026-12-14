@@ -17,7 +17,7 @@ import type { TextsObject } from "pages/search/types/texts";
 import { type MessageWrapperType } from "@composites/charts/withMessageWrapper";
 import { ForestLossPersistenceController } from "pages/search/dashboard/landscape/forest/ForestLossPersistenceController";
 import type { RasterLayer } from "pages/search/types/layers";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 import { getMetricTexts } from "pages/search/utils/texts";
 import { SearchUpdated } from "pages/search/hooks/SearchReducer";
 import { GetSearchIndicatorInfo } from "@hooks/useReport/GetSearchIndicatorInfo";

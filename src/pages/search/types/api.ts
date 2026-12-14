@@ -1,5 +1,5 @@
-import * as geojson from "geojson";
-import { CancelTokenSource } from "axios";
+import type * as geojson from "geojson";
+import type { CancelTokenSource } from "axios";
 
 export interface ShapeAPIObject {
   request: Promise<geojson.GeoJsonObject>;
@@ -12,7 +12,7 @@ export interface RasterAPIObject {
 }
 
 export interface BlobAPIObject {
-  request: Promise<Blob>;
+  request: Promise<Blob | string>;
   source: CancelTokenSource;
 }
 

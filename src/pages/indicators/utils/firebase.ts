@@ -5,6 +5,8 @@ import {
   doc,
   getDocs,
   getDoc,
+  type Firestore,
+  type DocumentData,
 } from "firebase/firestore/lite";
 
 const config = {
@@ -18,16 +20,19 @@ const config = {
   appId: window._env_?.VITE_APP_ID || import.meta.env.VITE_APP_ID,
 };
 
-let firestore = null;
+type TagsMap = Map<string, string[]>;
+let firestore: Firestore | null = null;
 
-const getDB = () => {
-  if (firestore !== null) return firestore;
+const getDB = (): Firestore => {
+  if (firestore !== null) {
+    return firestore;
+  }
   const app = initializeApp(config);
   firestore = getFirestore(app);
   return firestore;
 };
 
-const getIndicators = async () => {
+const getIndicators = async (): Promise<(DocumentData & { id: string })[]> => {
   const db = getDB();
   const list = await getDocs(collection(db, "indicators"));
   return list.docs.map((indicatorDoc) => ({
@@ -36,19 +41,18 @@ const getIndicators = async () => {
   }));
 };
 
-const getTags = async () => {
-  const tags = new Map();
+const getTags = async (): Promise<TagsMap> => {
+  const tags = new Map<string, string[]>();
   const db = getDB();
   const list = await getDocs(collection(db, "tags"));
 
   list.docs.forEach((tagDoc) => {
     const tagInfo = tagDoc.data();
-    const group = tags.has(tagInfo.category_id)
-      ? tags.get(tagInfo.category_id)
-      : [];
+    const categoryId = String(tagInfo.category_id);
+    const group = tags.get(categoryId) ?? [];
 
-    group.push(tagInfo.tag);
-    tags.set(tagInfo.category_id, group);
+    group.push(String(tagInfo.tag));
+    tags.set(categoryId, group);
   });
 
   const tagsArray = Array.from(tags);
@@ -57,7 +61,10 @@ const getTags = async () => {
   );
 
   return new Map(
-    catNames.map((cat, idx) => [cat.data().category, tagsArray[idx][1]]),
+    catNames.map((cat, idx): [string, string[]] => [
+      String(cat.data()?.category ?? ""),
+      tagsArray[idx][1],
+    ]),
   );
 };
 
