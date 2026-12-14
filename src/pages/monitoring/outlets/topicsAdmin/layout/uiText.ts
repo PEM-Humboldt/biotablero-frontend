@@ -39,6 +39,7 @@ export const uiText = {
     noInitiative:
       "Selecciona una iniciativa para poder administrar sus temáticas",
     loading: "Cargando información de las temáticas...",
+    noTopics: "Esta iniciativa no tiene temáticas asociadas",
 
     listDescription: { sr: "Temáticas relacionadas" },
     versionsListDescription: {

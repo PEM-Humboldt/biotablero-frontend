@@ -114,111 +114,119 @@ export function TopicsList({
         <LoadingDiv text={uiText.topicsList.loading} className="absolute" />
       )}
 
-      <ul
-        aria-label={uiText.topicsList.listDescription.sr}
-        className="space-y-4"
-      >
-        {topicsMetadata.map((topic) => {
-          const isEditModeOn = topic.id === editTopic;
+      {topicsMetadata.length === 0 ? (
+        <div className="text-primary text-2xl">
+          {uiText.topicsList.noTopics}
+        </div>
+      ) : (
+        <ul
+          aria-label={uiText.topicsList.listDescription.sr}
+          className="space-y-4"
+        >
+          {topicsMetadata.map((topic) => {
+            const isEditModeOn = topic.id === editTopic;
 
-          return (
-            <motion.li
-              key={`topicCard_${topic.id}`}
-              layout
-              transition={{
-                layout: { type: "spring", stiffness: 350, damping: 25 },
-              }}
-              className={cn(
-                "relative border border-muted rounded-lg p-4 overflow-hidden",
-                isEditModeOn ? "shadow-xl border-primary" : "",
-              )}
-            >
-              <motion.div layout="position" className="flex flex-col gap-2">
-                <Button
-                  onClick={() =>
-                    handleSetTopicToEdit(isEditModeOn ? null : topic.id)
-                  }
-                  className="ml-auto"
-                >
-                  {isEditModeOn
-                    ? "cerrar el modo de edición"
-                    : "Iniciar el modo de edición"}
-                </Button>
+            return (
+              <motion.li
+                key={`topicCard_${topic.id}`}
+                layout
+                transition={{
+                  layout: { type: "spring", stiffness: 350, damping: 25 },
+                }}
+                className={cn(
+                  "relative border border-muted rounded-lg p-4 overflow-hidden",
+                  isEditModeOn ? "shadow-xl border-primary" : "",
+                )}
+              >
+                <motion.div layout="position" className="flex flex-col gap-2">
+                  <Button
+                    onClick={() =>
+                      handleSetTopicToEdit(isEditModeOn ? null : topic.id)
+                    }
+                    className="ml-auto"
+                  >
+                    {isEditModeOn
+                      ? "cerrar el modo de edición"
+                      : "Iniciar el modo de edición"}
+                  </Button>
 
-                <TopicHeader
-                  topic={topic}
-                  editMode={isEditModeOn}
-                  onUpdateSuccess={() => updateTopicMetadata(topic.id)}
-                />
+                  <TopicHeader
+                    topic={topic}
+                    editMode={isEditModeOn}
+                    onUpdateSuccess={() => updateTopicMetadata(topic.id)}
+                  />
 
-                <div aria-label={uiText.topicsList.versionsListDescription.sr}>
-                  {isEditModeOn
-                    ? uiText.topicsList.versionsListDescriptionEdit.label
-                    : uiText.topicsList.versionsListDescription.label}
+                  <div
+                    aria-label={uiText.topicsList.versionsListDescription.sr}
+                  >
+                    {isEditModeOn
+                      ? uiText.topicsList.versionsListDescriptionEdit.label
+                      : uiText.topicsList.versionsListDescription.label}
 
-                  <ul className="border-t border-t-muted py-2 flex flex-wrap gap-2">
-                    {topic.versions.map((version) => {
-                      const isThisVersionSelected =
-                        version.id === selectedTopicVersion?.id;
+                    <ul className="border-t border-t-muted py-2 flex flex-wrap gap-2">
+                      {topic.versions.map((version) => {
+                        const isThisVersionSelected =
+                          version.id === selectedTopicVersion?.id;
 
-                      return (
-                        <li key={`topic-${topic.id}_version-${version.id}`}>
+                        return (
+                          <li key={`topic-${topic.id}_version-${version.id}`}>
+                            <Button
+                              onClick={() =>
+                                isThisVersionSelected
+                                  ? setSelectedTopicVersion(null)
+                                  : void handleGetVersion(version.id)
+                              }
+                              variant={
+                                isThisVersionSelected ? "default" : "outline"
+                              }
+                              title={uiText.topicsList.openVersionBtn.sr(
+                                version.version,
+                                new Date(version.creationDate),
+                              )}
+                              aria-label={uiText.topicsList.openVersionBtn.sr(
+                                version.version,
+                                new Date(version.creationDate),
+                              )}
+                            >
+                              <ScanSearch className="size-6" />
+                              {uiText.topicsList.openVersionBtn.label(
+                                version.version,
+                                new Date(version.creationDate),
+                              )}
+                            </Button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+
+                  {selectedTopicVersion &&
+                    selectedTopicVersion.topicId === topic.id && (
+                      <>
+                        <TopicVersionCard
+                          topicData={selectedTopicVersion}
+                          editingThis={isEditModeOn}
+                          onUpdateSuccess={() =>
+                            handleGetVersion(selectedTopicVersion.id)
+                          }
+                        />
+
+                        {isEditModeOn && (
                           <Button
-                            onClick={() =>
-                              isThisVersionSelected
-                                ? setSelectedTopicVersion(null)
-                                : void handleGetVersion(version.id)
-                            }
-                            variant={
-                              isThisVersionSelected ? "default" : "outline"
-                            }
-                            title={uiText.topicsList.openVersionBtn.sr(
-                              version.version,
-                              new Date(version.creationDate),
-                            )}
-                            aria-label={uiText.topicsList.openVersionBtn.sr(
-                              version.version,
-                              new Date(version.creationDate),
-                            )}
+                            onClick={() => handleSetTopicToEdit(null)}
+                            className="ml-auto"
                           >
-                            <ScanSearch className="size-6" />
-                            {uiText.topicsList.openVersionBtn.label(
-                              version.version,
-                              new Date(version.creationDate),
-                            )}
+                            {"cerrar el modo de edición"}
                           </Button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                {selectedTopicVersion &&
-                  selectedTopicVersion.topicId === topic.id && (
-                    <>
-                      <TopicVersionCard
-                        topicData={selectedTopicVersion}
-                        editingThis={isEditModeOn}
-                        onUpdateSuccess={() =>
-                          handleGetVersion(selectedTopicVersion.id)
-                        }
-                      />
-
-                      {isEditModeOn && (
-                        <Button
-                          onClick={() => handleSetTopicToEdit(null)}
-                          className="ml-auto"
-                        >
-                          {"cerrar el modo de edición"}
-                        </Button>
-                      )}
-                    </>
-                  )}
-              </motion.div>
-            </motion.li>
-          );
-        })}
-      </ul>
+                        )}
+                      </>
+                    )}
+                </motion.div>
+              </motion.li>
+            );
+          })}
+        </ul>
+      )}
     </>
   );
 }
