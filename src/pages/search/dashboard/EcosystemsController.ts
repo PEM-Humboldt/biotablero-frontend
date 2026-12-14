@@ -75,7 +75,7 @@ export class EcosystemsController {
 
     return request
       .then((response) => {
-        const { _id, ...rawValues } = response;
+        const { id: _id, ...rawValues } = response;
         const items = Object.entries(rawValues)
           .filter(([, value]) => Number(value) > 0)
           .map(([key, area]) => ({
