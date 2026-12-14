@@ -95,7 +95,6 @@ export function Coverage({
       <TextBoxes
         addToReportWrapperId="Coverage"
         texts={texts}
-        okToRender={messages === null}
         download={{
           data: coverage,
           filename: `eco_coverages_${areaIdStr}.csv`,
