@@ -240,17 +240,18 @@ export function StrategicEcosystems({
         </GetSearchIndicatorInfo>
       )}
 
-      <TextBoxes
-        addToReportWrapperId="StrategicEcosistem"
-        texts={texts}
-        isLoading={loading}
-        download={{
-          data: SEAreas,
-          filename: `eco_strategic_ecosystems_${areaIdId}.csv`,
-        }}
-        toggleInfo={toggleInfo}
-        isInfoOpen={showInfoGraph}
-      />
+      {!loading && (
+        <TextBoxes
+          addToReportWrapperId="StrategicEcosistem"
+          texts={texts}
+          download={{
+            data: SEAreas,
+            filename: `eco_strategic_ecosystems_${areaIdId}.csv`,
+          }}
+          toggleInfo={toggleInfo}
+          isInfoOpen={showInfoGraph}
+        />
+      )}
     </div>
   );
 }

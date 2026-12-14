@@ -509,17 +509,18 @@ export function Gap() {
             </>
           </GetSearchIndicatorInfo>
 
-          <TextBoxes
-            addToReportWrapperId="Gaps"
-            texts={gap.texts}
-            isLoading={gap.isLoading}
-            download={{
-              data: controllerRef.current.getDownloadData(renderData),
-              filename: `índiceVacíos_${areaType?.label}_${areaId?.name}.csv`,
-            }}
-            isInfoOpen={gap.showInfo}
-            toggleInfo={() => updateGap({ type: GapsUpdated.SHOW_INFO })}
-          />
+          {!gap.isLoading && gap.errors.length === 0 && (
+            <TextBoxes
+              addToReportWrapperId="Gaps"
+              texts={gap.texts}
+              download={{
+                data: controllerRef.current.getDownloadData(renderData),
+                filename: `índiceVacíos_${areaType?.label}_${areaId?.name}.csv`,
+              }}
+              isInfoOpen={gap.showInfo}
+              toggleInfo={() => updateGap({ type: GapsUpdated.SHOW_INFO })}
+            />
+          )}
         </>
       )}
     </div>
