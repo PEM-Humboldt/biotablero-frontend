@@ -17,13 +17,14 @@ import { InitiativeError } from "pages/monitoring/outlets/initiatives/Initiative
 import { uiText } from "pages/monitoring/outlets/initiatives/topics/layout/uiText";
 import { useLocation, useParams } from "react-router";
 import { useTopicsCTX } from "pages/monitoring/hooks/useTopicsCTX";
+import { useEffect } from "react";
 
 interface RouterState {
   from?: string;
 }
 
 export function Card() {
-  const { topics, currentTopic, isLoading, errors } = useTopicsCTX();
+  const { topics, currentTopic, isLoading, errors, pickTopic } = useTopicsCTX();
   const { detailItem } = useParams();
   const location = useLocation();
 
@@ -38,6 +39,10 @@ export function Card() {
 
     return all;
   }, []);
+
+  useEffect(() => {
+    pickTopic();
+  }, [pickTopic]);
 
   if (!isLoading && detailItem && !currentTopic && errors.length) {
     const state = location.state as RouterState | null;

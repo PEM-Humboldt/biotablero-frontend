@@ -8,7 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@ui/shadCN/component/select";
-import SmallStackedBar, {
+import {
+  SmallStackedBar,
   type SmallStackedBarData,
 } from "@composites/charts/SmallStackedBar";
 import { TextBoxes } from "@ui/TextBoxes";
@@ -577,23 +578,25 @@ export function ObservedRichness() {
         </div>
       )}
 
-      <TextBoxes
-        addToReportWrapperId="ObservedRichness"
-        texts={richness.texts}
-        download={{
-          data: controllerRef.current.getDownloadData({
-            current: richness.areaTableData,
-            national: richness.nationalTableData,
-          }),
-          filename: `cifrasRiquezaObservada_${areaType?.label}_${areaId?.name}_vs_contextoPaís.csv`,
-        }}
-        isInfoOpen={richness.isInfoOpen}
-        toggleInfo={() =>
-          updateRichness({
-            type: ObservedRichnessUpdated.SHOW_INFO,
-          })
-        }
-      />
+      {!richness.isLoading && richness.errors.length === 0 && (
+        <TextBoxes
+          addToReportWrapperId="ObservedRichness"
+          texts={richness.texts}
+          download={{
+            data: controllerRef.current.getDownloadData({
+              current: richness.areaTableData,
+              national: richness.nationalTableData,
+            }),
+            filename: `cifrasRiquezaObservada_${areaType?.label}_${areaId?.name}_vs_contextoPaís.csv`,
+          }}
+          isInfoOpen={richness.isInfoOpen}
+          toggleInfo={() =>
+            updateRichness({
+              type: ObservedRichnessUpdated.SHOW_INFO,
+            })
+          }
+        />
+      )}
     </div>
   );
 }

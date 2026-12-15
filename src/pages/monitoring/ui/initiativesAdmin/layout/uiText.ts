@@ -84,13 +84,13 @@ export const uiText = {
         enable: "Activar iniciativa",
         confirmation: {
           question: "¿realmente quieres hacerlo?",
-          enable: "Vas a desactivar la iniciativa",
-          disable: "Vas a reactivar la iniciativa",
+          enable: "Vas a reactivar la iniciativa",
+          disable: "Vas a desactivar la iniciativa",
         },
         disclaimer: {
-          enable:
-            "Al desactivarla, la información de esta iniciativa dejará de ser pública. Se perderá el permiso de acceso y edición para quienes tengan perfiles de usuario, participante o administrador.",
           disable:
+            "Al desactivarla, la información de esta iniciativa dejará de ser pública. Se perderá el permiso de acceso y edición para quienes tengan perfiles de usuario, participante o administrador.",
+          enable:
             "Al reactivarla, la información de esta iniciativa volverá a ser pública. Las personas que tengan perfil de usuario, participante o administrador de esta iniciativa, volverán a tener permiso de acceso y edición.",
         },
       },

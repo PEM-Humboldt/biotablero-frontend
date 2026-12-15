@@ -9,9 +9,9 @@ import L, {
 import type { DrawEvents } from "leaflet";
 import type * as geojson from "geojson";
 
-import EditPolygonIcon from "pages/search/selector/EditIcon";
-import PolygonIcon from "pages/search/selector/PolygonIcon";
-import RemoveIcon from "pages/search/selector/RemoveIcon";
+import { EditPolygonIcon } from "pages/search/selector/EditPolygonIcon";
+import { PolygonIcon } from "pages/search/selector/PolygonIcon";
+import { RemoveIcon } from "pages/search/selector/RemoveIcon";
 import {
   useSearchDispatchCTX,
   useSearchDrawControlsCTX,
@@ -91,7 +91,9 @@ export function DrawPolygon() {
   }, []);
 
   useEffect(() => {
-    if (!areDrawControlsMounted || !drawControlsRef?.current) return;
+    if (!areDrawControlsMounted || !drawControlsRef?.current) {
+      return;
+    }
 
     const drawControl = drawControlsRef.current as DrawControlExtend;
 
@@ -123,56 +125,56 @@ export function DrawPolygon() {
   const drawClick = () => {
     setDrawMode(DrawMode.DRAW);
     (
-      drawControlsRef!.current as DrawControlExtend
+      drawControlsRef.current as DrawControlExtend
     )._toolbars.draw._modes.polygon.handler.enable();
   };
 
   const editClick = () => {
     setDrawMode(DrawMode.EDIT);
     (
-      drawControlsRef!.current as DrawControlExtend
+      drawControlsRef.current as DrawControlExtend
     )._toolbars.edit._modes.edit.handler.enable();
   };
 
   const finishEdit = () => {
     setDrawMode(DrawMode.DONE);
     (
-      drawControlsRef!.current as DrawControlExtend
+      drawControlsRef.current as DrawControlExtend
     )._toolbars.edit._actionButtons[0].button.click();
   };
 
   const removeClick = () => {
     setDrawMode(DrawMode.DELETE);
     (
-      drawControlsRef!.current as DrawControlExtend
+      drawControlsRef.current as DrawControlExtend
     )._toolbars.edit._modes.remove.handler.enable();
   };
 
   const finishRemove = () => {
     if (
       drawnPolygon &&
-      (drawControlsRef!.current as DrawControlExtend)._map.hasLayer(
-        drawnPolygon,
-      )
+      (drawControlsRef.current as DrawControlExtend)._map.hasLayer(drawnPolygon)
     ) {
       drawnPolygon.remove();
     }
 
     setDrawMode(DrawMode.IDLE);
     (
-      drawControlsRef!.current as DrawControlExtend
+      drawControlsRef.current as DrawControlExtend
     )._toolbars.edit._actionButtons[0].button.click();
   };
 
   const cancelChange = () => {
     setDrawMode(DrawMode.DONE);
     (
-      drawControlsRef!.current as DrawControlExtend
+      drawControlsRef.current as DrawControlExtend
     )._toolbars.edit._actionButtons[1].button.click();
   };
 
   const sendClick = () => {
-    if (!drawnPolygon) return;
+    if (!drawnPolygon) {
+      return;
+    }
 
     const bounds = L.polygon(drawnPolygon.getLatLngs()).getBounds();
     const bbox: geojson.BBox = [

@@ -118,17 +118,14 @@ export function MapViewer({
         open={layerError && errorModal}
         onClose={handleModalClose}
         container={() => document.getElementById("map")}
-        style={{ position: "absolute" }}
+        className="loading-backdrop"
         BackdropProps={{ style: { position: "absolute" } }}
       >
-        <div className="generalAlarm">
-          <h2>
-            <b>Capa no disponible actualmente</b>
-          </h2>
+        <div className="loading-wrapper">
+          <h2>Capa no disponible actualmente</h2>
           <button
             type="button"
-            className="closebtn"
-            style={{ position: "absolute" }}
+            className="close-btn"
             onClick={handleModalClose}
             title="Cerrar"
           >
@@ -140,8 +137,9 @@ export function MapViewer({
       {drawControlRender && <DrawControl />}
 
       <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors'
+        crossOrigin="anonymous"
       />
 
       {paneLevels.map((panelLevel, index) => (

@@ -17,7 +17,7 @@ Tu archivo debe estar en formato PDF. Si tienes el documento en Google Docs o en
 
 * **Formato:** tu archivo debe terminar en .pdf.
 * **Peso:** máximo 10 MB. Si pesa más, reduce la calidad de las imágenes dentro del documento antes de convertirlo.
-* **Nombre del archivo:** usa un nombre claro y sin caracteres especiales. Ejemplo: *Guia\_Monitoreo\_Agua\_2025.pdf*
+* **Nombre del archivo:** usa un nombre claro y sin caracteres especiales. Ejemplo: *Guia_Monitoreo_Agua_2025.pdf*
 * **Contenido:** revisa que esté completo y actualizado antes de subirlo.
 `,
     viewMore: [
@@ -34,18 +34,18 @@ Tu archivo debe estar en formato PDF. Si tienes el documento en Google Docs o en
 **Desde celular (app de Google Docs):**
 * Abre el documento en la app.
 * Toca los tres puntos (⋮) en la esquina superior derecha..
-* Selecciona **Compartir y exportar** \> **Guardar como...** y elige PDF.`,
+* Selecciona **Compartir y exportar** > **Guardar como...** y elige PDF.`,
       },
       {
         title: "Cómo reducir el peso de un PDF",
         mdText: `
 Si tu PDF pesa más de 10 MB, casi siempre es porque tiene imágenes muy pesadas adentro. Tienes dos opciones:
 
-**Opción 1 \- Antes de generar el PDF:**
+**Opción 1 - Antes de generar el PDF:**
 
 En el documento original (Google Docs u otro), reduce el tamaño de cada imagen antes de exportarlo. Si insertaste fotos directas del celular, redúcelas a un tamaño más razonable.
 
-**Opción 2 \- Usando una herramienta gratuita en línea:**
+**Opción 2 - Usando una herramienta gratuita en línea:**
 
 Puedes usar herramientas gratuitas como ilovepdf.com o smallpdf.com para comprimir un PDF existente. Sube tu archivo, elige “Comprimir PDF” y descarga el resultado.`,
       },
@@ -61,7 +61,7 @@ Las presentaciones se suben como archivo PPTX para que otras iniciativas puedan 
 
 * **Formato:** tu archivo debe terminar en .pptx.
 * **Peso:** máximo 10 MB. Si tu presentación tiene muchas imágenes y pesa más, reduce el tamaño de las imágenes antes de guardar.
-* **Nombre del archivo:** usa un nombre claro y sin caracteres especiales. Ejemplo: *Taller3\_Analisis\_Datos\_2025.pptx*
+* **Nombre del archivo:** usa un nombre claro y sin caracteres especiales. Ejemplo: *Taller3_Analisis_Datos_2025.pptx*
 * **Revisión:** antes de subir, abre el archivo y revisa que las imágenes y textos se vean como esperas.
 `,
     viewMore: [
@@ -77,7 +77,7 @@ Las presentaciones se suben como archivo PPTX para que otras iniciativas puedan 
 * El archivo se descarga a tu dispositivo.
 
 **Desde celular:**
-Toca los tres puntos (⋮) en la esquina superior derecha, selecciona Compartir y exportar \> Guardar como PowerPoint (.pptx).
+Toca los tres puntos (⋮) en la esquina superior derecha, selecciona Compartir y exportar > Guardar como PowerPoint (.pptx).
 `,
       },
       {
@@ -96,7 +96,7 @@ Si las imágenes ya están insertadas y no quieres reemplazarlas una por una, pu
     title: "Hoja de cálculo (XLSX o CSV)",
     btnLabel: "Hoja de cálculo",
     mdText:
-      "Las hojas de cálculo sirven para compartir tablas de datos o plantillas de registro. Si trabajas en Google Sheets, descarga tu hoja como XLSX o CSV antes de subirla.\n\n* **Formato:** tu archivo debe terminar en .xlsx o .csv.\n* **Peso:** máximo 10 MB.\n* **Nombre del archivo:** usa un nombre claro y sin caracteres especiales. Ejemplo: *Calidad\_Agua\_2025.xlsx*\n* **Primera fila:** debe tener los nombres de las columnas (encabezados). Por ejemplo: *Especie, Fecha, Estación, Cantidad*.\n* **Limpieza:** no dejes filas vacías al inicio, no mezcles datos con comentarios en las mismas celdas y evita fórmulas que dependan de otras hojas externas.\n* **Si es una plantilla para recolección:** añade una segunda hoja o una nota explicando qué debe ir en cada columna, para que otras iniciativas puedan usarla.\n\n**Enlaces “Ver más”:**\n* Cómo descargar una hoja de Google Sheets como XLSX o CSV (ver sección 5.5)\n* Cómo preparar una tabla limpia en Google Sheets (ver sección 5.6)",
+      "Las hojas de cálculo sirven para compartir tablas de datos o plantillas de registro. Si trabajas en Google Sheets, descarga tu hoja como XLSX o CSV antes de subirla.\n\n* **Formato:** tu archivo debe terminar en .xlsx o .csv.\n* **Peso:** máximo 10 MB.\n* **Nombre del archivo:** usa un nombre claro y sin caracteres especiales. Ejemplo: *Calidad_Agua_2025.xlsx*\n* **Primera fila:** debe tener los nombres de las columnas (encabezados). Por ejemplo: *Especie, Fecha, Estación, Cantidad*.\n* **Limpieza:** no dejes filas vacías al inicio, no mezcles datos con comentarios en las mismas celdas y evita fórmulas que dependan de otras hojas externas.\n* **Si es una plantilla para recolección:** añade una segunda hoja o una nota explicando qué debe ir en cada columna, para que otras iniciativas puedan usarla.\n\n**Enlaces “Ver más”:**\n* Cómo descargar una hoja de Google Sheets como XLSX o CSV (ver sección 5.5)\n* Cómo preparar una tabla limpia en Google Sheets (ver sección 5.6)",
     viewMore: [
       {
         title: "Cómo descargar una hoja de Google Sheets como XLSX o CSV",
@@ -186,13 +186,13 @@ Para compartir un audio o podcast, publícalo primero en una plataforma como Spo
 
 * Abre el episodio en Spotify web o en la aplicación.
 * Haz clic en los tres puntos (•••) al lado del nombre del episodio.
-* Selecciona **Compartir** \> **Copiar enlace del episodio**.
+* Selecciona **Compartir** > **Copiar enlace del episodio**.
 
 **Desde celular:**
 
 * Abre el episodio en la app de Spotify.
 * Toca los tres puntos (•••) en la pantalla del episodio.
-* Selecciona **Compartir** \> **Copiar enlace**.
+* Selecciona **Compartir** > **Copiar enlace**.
 `,
       },
       {

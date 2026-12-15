@@ -4,10 +4,10 @@ import L from "leaflet";
 import type * as geojson from "geojson";
 
 import { LegacyCTX, SearchCTX } from "pages/search/hooks/SearchContext";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { AreaIdBasic } from "pages/search/types/dashboard";
 import { MapViewer } from "pages/search/MapViewer";
-import GeoServerAPI from "@api/geoServer";
+import { GeoServerAPI } from "@api/geoServer";
 import { Dashboard } from "pages/search/Dashboard";
 import { Selector } from "pages/search/Selector";
 import type { UiManager } from "core/layout/MainLayout";
@@ -50,7 +50,7 @@ export function Search() {
         icon: <FileExclamationPoint className="size-8 text-accent" />,
         className:
           "relative p-6 gap-6! border-2! border-accent! -translate-y-17",
-        duration: Infinity,
+        duration: 4000,
         action: (
           <Button
             size="icon"

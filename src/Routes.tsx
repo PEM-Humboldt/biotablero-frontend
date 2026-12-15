@@ -76,7 +76,8 @@ export const routes = createBrowserRouter([
                 path: "Admin",
                 loader: () =>
                   checkNLoad({
-                    requirements: { roles: ["User"] },
+                    requirements: { roles: [] },
+                    exclude: { roles: ["Admin"] },
                     redirectPath: "/Monitoreo/Recursos",
                   }),
               },
@@ -92,7 +93,7 @@ export const routes = createBrowserRouter([
             Component: MyProfile,
             loader: () =>
               checkNLoad({
-                requirements: { roles: ["User"] },
+                requirements: { roles: [] },
                 redirectPath: "/Monitoreo",
               }),
           },

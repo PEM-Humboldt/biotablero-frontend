@@ -50,7 +50,7 @@ export async function makeSearchResourcesComponents(): Promise<
     searchComponents.push({
       type: "select",
       values: tagGroups[4],
-      label: uiText.tagsTitle.BiologicalGroup,
+      label: uiText.tagsTitle.biologicalGroup,
       oDataEntity: "ResourceTags",
       source: ["tag/id"],
     });

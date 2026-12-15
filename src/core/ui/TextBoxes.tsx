@@ -6,7 +6,7 @@ import {
 import { useEffect, useState } from "react";
 
 import { ShortInfo } from "@composites/ShortInfo";
-import DownloadCSV from "@ui/DownloadCSV";
+import { DownloadCSV } from "@ui/DownloadCSV";
 
 import type { TextsObject } from "pages/search/types/texts";
 import { AddSearchIndicatorToReportBtn } from "pages/search/ui/AddSearchIndicatorToReport";

@@ -1,12 +1,12 @@
-import BackendAPI from "pages/search/api/backendAPI";
-import {
+import { BackendAPI } from "pages/search/api/backendAPI";
+import type {
   ShapeLayer,
   ConnectivityFeaturePropierties,
 } from "pages/search/types/layers";
 import { matchColor } from "pages/search/utils/matchColor";
-import { ShapeAPIObject } from "pages/search/types/api";
+import type { ShapeAPIObject } from "pages/search/types/api";
 import { formatNumber } from "@utils/format";
-import { CancelTokenSource } from "axios";
+import type { CancelTokenSource } from "axios";
 
 export class TimelinePAConnectivityController {
   areaType: string | null = null;

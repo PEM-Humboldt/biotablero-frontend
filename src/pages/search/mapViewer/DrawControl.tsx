@@ -5,7 +5,7 @@ import type L from "leaflet";
 import { FeatureGroup } from "react-leaflet";
 import { EditControl } from "react-leaflet-draw";
 import { matchColor } from "pages/search/utils/matchColor";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 
 export function DrawControl() {
   const { drawControlsRef, setAreDrawControlMounted } =

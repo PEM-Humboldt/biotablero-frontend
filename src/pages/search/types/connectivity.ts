@@ -1,4 +1,4 @@
-import { MetricTypesMap } from "pages/search/types/metrics";
+import type { MetricTypesMap } from "pages/search/types/metrics";
 
 export const currentPAConnKeys = [
   "prot_conn",
