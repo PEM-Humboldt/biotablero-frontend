@@ -127,6 +127,7 @@ export class Landscape extends React.Component<Props, State> {
     switch (areaType?.id) {
       case "states":
       case "basinSubzones":
+      case "paramos":
         selected = ["hf", "forest", "connectivity"];
         break;
       case "ea":
