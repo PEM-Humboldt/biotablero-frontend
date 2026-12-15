@@ -1,3 +1,4 @@
+import { SERIE_SINGLE_VALUE_INTERVAL_RENDER_WIDTH } from "@config/monitoring";
 import type { InferX, InferY, LineCustomSvgLayerProps } from "@nivo/line";
 import { area, curveLinear } from "d3-shape";
 import type { LineData, LineDataValues } from "pages/monitoring/types/topics";
@@ -15,7 +16,8 @@ interface ComputedPoint {
  * @param props.xScale - The D3 scale function to map data X-values to coordinate pixels.
  * @param props.yScale - The D3 scale function to map data Y-values to coordinate pixels.
  *
- * @returns An array of SVG `path` elements representing the confidence intervals for
+ * @returns if the seria has a single value, an SVG rect, otherwise an array of
+ * SVG `path` elements representing the confidence intervals for
  * active series, or `null` for series where no limits are defined.
  */
 export const ConfidenceIntervalLayer = <T extends LineData>({
@@ -27,6 +29,45 @@ export const ConfidenceIntervalLayer = <T extends LineData>({
     const hasLimits = s.data.some((d) => d.data.hasLimits);
     if (!hasLimits) {
       return null;
+    }
+
+    if (s.data.length === 1) {
+      const point = s.data[0];
+
+      const centerX = xScale(point.data.x as InferX<T>);
+      const yLower = yScale(
+        (point.data.lowerLimit !== undefined
+          ? point.data.lowerLimit
+          : point.data.y) as InferY<T>,
+      );
+      const yUpper = yScale(
+        (point.data.upperLimit !== undefined
+          ? point.data.upperLimit
+          : point.data.y) as InferY<T>,
+      );
+
+      if (
+        typeof centerX !== "number" ||
+        typeof yLower !== "number" ||
+        typeof yUpper !== "number"
+      ) {
+        return null;
+      }
+
+      const stripWidth = SERIE_SINGLE_VALUE_INTERVAL_RENDER_WIDTH;
+
+      return (
+        <rect
+          key={`${s.id}-ci`}
+          x={centerX - stripWidth / 2}
+          y={Math.min(yUpper, yLower)}
+          width={stripWidth}
+          height={Math.abs(yLower - yUpper)}
+          fill={s.color}
+          fillOpacity={0.2}
+          rx={2}
+        />
+      );
     }
 
     const areaGenerator = area<ComputedPoint>()
