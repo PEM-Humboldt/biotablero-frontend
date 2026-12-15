@@ -1,4 +1,4 @@
-import { monitoringAPI } from "../core";
+import { monitoringAPI } from "pages/monitoring/api/core";
 
 export async function sendReportDownloadReason(
   description: string,

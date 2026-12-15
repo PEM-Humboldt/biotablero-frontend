@@ -1,4 +1,5 @@
 import eslintJS from "@eslint/js";
+import { globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -11,6 +12,15 @@ import globals from "globals";
 export default [
   eslintJS.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
+  globalIgnores([
+    "static",
+    "build",
+    "dist",
+    "node_modules",
+    "**/*_UPDATE.*",
+    "**/compensation/**",
+    "**/Compensation.jsx",
+  ]),
   prettierConfig,
 
   {

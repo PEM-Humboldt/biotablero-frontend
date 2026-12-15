@@ -1,5 +1,5 @@
 // Available color palettes in Biotablero with a name assigned
-export default {
+export const colorPalettes = {
   rainbowFc: [
     "#c3374d",
     "#ea495f",

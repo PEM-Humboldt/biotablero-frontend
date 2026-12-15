@@ -8,7 +8,7 @@ import {
   ErrorMessage,
   LoadingMessage,
 } from "pages/search/selector/selectorMessages";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import type { AreaType } from "pages/search/types/dashboard";
 import {
   type SrchType,
@@ -16,8 +16,9 @@ import {
   useSearchStateCTX,
 } from "pages/search/hooks/SearchContext";
 import { DrawPolygon } from "pages/search/selector/DrawPolygon";
-import SearchAreas from "pages/search/selector/SearchAreas";
+import { SearchAreas } from "pages/search/selector/SearchAreas";
 import { SearchUpdated } from "pages/search/hooks/SearchReducer";
+import type { AccordionComponent } from "pages/search/types/ui";
 
 interface SelectorProps {
   showDrawControls: (show: boolean) => void;
@@ -80,7 +81,7 @@ export function Selector({ showDrawControls }: SelectorProps) {
     void testBackend();
   }, [showDrawControls]);
 
-  let ComponentToRender: React.FC<any>;
+  let ComponentToRender;
 
   if (isLoadingAreaTypes) {
     ComponentToRender = () => <LoadingMessage />;
@@ -92,7 +93,7 @@ export function Selector({ showDrawControls }: SelectorProps) {
     ComponentToRender = SearchAreas;
   }
 
-  const sections = [
+  const sections: AccordionComponent[] = [
     {
       label: {
         id: "panel1-Geocerca",
@@ -124,7 +125,7 @@ export function Selector({ showDrawControls }: SelectorProps) {
     },
   ];
 
-  const onChange = (lvl: string, expTab: string) => {
+  const onChange = (_lvl: string, expTab: string) => {
     let searchFor: SrchType | null = null;
     if (expTab === "panel1-Geocerca") {
       searchFor = "definedArea";

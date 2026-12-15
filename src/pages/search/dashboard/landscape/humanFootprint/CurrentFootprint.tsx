@@ -22,7 +22,7 @@ import { CurrentFootprintController } from "pages/search/dashboard/landscape/hum
 import type { RasterLayer } from "pages/search/types/layers";
 import type { TextsObject } from "pages/search/types/texts";
 import { getMetricTexts } from "pages/search/utils/texts";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 import { formatNumber } from "@utils/format";
 import { SearchUpdated } from "pages/search/hooks/SearchReducer";
 import { GetSearchIndicatorInfo } from "@hooks/useReport/GetSearchIndicatorInfo";
@@ -334,16 +334,18 @@ export function CurrentFootprint() {
         </>
       </GetSearchIndicatorInfo>
 
-      <TextBoxes
-        addToReportWrapperId="CurrentFootprint"
-        texts={texts.hfCurrent}
-        download={{
-          data: hfCurrent,
-          filename: `hf_current_${areaTypeId}_${areaIdId}.csv`,
-        }}
-        isInfoOpen={showInfoGraph}
-        toggleInfo={toggleInfoGraph}
-      />
+      {message === null && (
+        <TextBoxes
+          addToReportWrapperId="CurrentFootprint"
+          texts={texts.hfCurrent}
+          download={{
+            data: hfCurrent,
+            filename: `hf_current_${areaTypeId}_${areaIdId}.csv`,
+          }}
+          isInfoOpen={showInfoGraph}
+          toggleInfo={toggleInfoGraph}
+        />
+      )}
     </div>
   );
 }

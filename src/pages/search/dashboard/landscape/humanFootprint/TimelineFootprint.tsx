@@ -364,16 +364,18 @@ export function TimelineFootprint() {
           </>
         </GetSearchIndicatorInfo>
 
-        <TextBoxes
-          addToReportWrapperId="TimelineFootprint"
-          texts={texts.hfTimeline}
-          download={{
-            data: processLineSeriesDataToCsv(timelineData),
-            filename: `timeline_hf_${areaType.id}_${areaId.id}.csv`,
-          }}
-          isInfoOpen={showInfoGraph}
-          toggleInfo={toggleInfoGraph}
-        />
+        {message === null && (
+          <TextBoxes
+            addToReportWrapperId="TimelineFootprint"
+            texts={texts.hfTimeline}
+            download={{
+              data: processLineSeriesDataToCsv(timelineData),
+              filename: `timeline_hf_${areaType.id}_${areaId.id}.csv`,
+            }}
+            isInfoOpen={showInfoGraph}
+            toggleInfo={toggleInfoGraph}
+          />
+        )}
       </div>
     </div>
   );

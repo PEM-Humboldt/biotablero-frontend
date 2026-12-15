@@ -139,7 +139,7 @@ export async function changeInitiativeStatus(
   const endpoint = isEnabled ? "Disable" : "Enable";
   const method = isEnabled ? "delete" : "post";
 
-  const res = await monitoringAPI({
+  const res = await monitoringAPI<null>({
     type: method,
     endpoint: `Initiative/${endpoint}/${initiativeId}`,
   });

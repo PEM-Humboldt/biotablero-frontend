@@ -27,7 +27,7 @@ const darkColors: { [key: string]: string } = {
   "#902130": "#902130",
 };
 
-export const LargeStackedBarElement = (props: Props) => {
+export function LargeStackedBarElement(props: Props) {
   const {
     data,
     labelX = "",
@@ -145,7 +145,7 @@ export const LargeStackedBarElement = (props: Props) => {
       />
     </div>
   );
-};
+}
 
 export const LargeStackedBar = withMessageWrapper<Props>(
   LargeStackedBarElement,

@@ -39,7 +39,7 @@ import { uiText as componentText } from "pages/monitoring/ui/initiativesAdmin/la
 import { uiText } from "pages/monitoring/outlets/initiativesAdmin/layout/uiText";
 import { addTagToInitiative } from "pages/monitoring/api/services/tags";
 import { PageTitleUpdater } from "@ui/PageTitleUpdater";
-import { ImageUploadInfo } from "pages/monitoring/api/types/definitions";
+import type { ImageUploadInfo } from "pages/monitoring/api/types/definitions";
 
 export function InitiativeDataForm({ onSuccess }: { onSuccess: () => void }) {
   const [formID, setformID] = useState(0);

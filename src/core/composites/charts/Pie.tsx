@@ -24,7 +24,7 @@ interface State {
   selectedId: string | null;
 }
 
-class Pie extends React.Component<Props, State> {
+class PieBase extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props);
     this.state = {
@@ -84,4 +84,6 @@ class Pie extends React.Component<Props, State> {
   }
 }
 
-export default withMessageWrapper<Props>(Pie);
+const Pie = withMessageWrapper<Props>(PieBase);
+
+export { Pie };

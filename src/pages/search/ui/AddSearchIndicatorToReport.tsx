@@ -76,9 +76,12 @@ export function AddSearchIndicatorToReportBtn({
             className="cursor-pointer"
           >
             {isLoading ? (
-              <FileClock className="mr-2 mb-1 text-accent!" strokeWidth={2} />
+              <FileClock
+                className="mr-2 mb-1 text-accent! size-5"
+                strokeWidth={2.5}
+              />
             ) : (
-              <FilePlus2 className="mr-2 mb-1" strokeWidth={2} />
+              <FilePlus2 className="mr-2 mb-1 size-5" strokeWidth={2.5} />
             )}
           </button>
         ) : (

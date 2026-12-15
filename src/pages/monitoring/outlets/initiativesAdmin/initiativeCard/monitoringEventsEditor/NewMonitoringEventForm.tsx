@@ -1,5 +1,6 @@
 import { Button } from "@ui/shadCN/component/button";
-import { FormEvent, useMemo, useState } from "react";
+import type { FormEvent } from "react";
+import { useMemo, useState } from "react";
 import { LabeledInput } from "@ui/LabeledInput";
 import {
   Select,
@@ -87,7 +88,7 @@ export function NewMonitoringEventForm({
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={(e) => void handleSubmit(e)}
       onReset={handleResetForm}
       className="p-4 border border-primary/10 hover:border-primary animate-color duration-300 bg-muted rounded-lg [&_label]:text-primary [&_label]:font-normal space-y-2"
     >

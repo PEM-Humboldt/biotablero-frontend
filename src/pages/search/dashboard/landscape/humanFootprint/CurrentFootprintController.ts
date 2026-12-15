@@ -1,11 +1,11 @@
-import { RasterLayer } from "pages/search/types/layers";
-import { CancelTokenSource } from "axios";
+import type { RasterLayer } from "pages/search/types/layers";
+import type { CancelTokenSource } from "axios";
 
-import { LargeStackedBarData } from "@composites/charts/LargeStackedBar";
-import { MetricTypesMap } from "pages/search/types/metrics";
-import SearchAPI from "pages/search/api/searchAPI";
+import type { LargeStackedBarData } from "@composites/charts/LargeStackedBar";
+import type { MetricTypesMap } from "pages/search/types/metrics";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import { MetricsUtils } from "pages/search/utils/metrics";
-import LayerAPI from "pages/search/api/layerAPI";
+import { LayerAPI } from "pages/search/api/layerAPI";
 
 type HFCategory = keyof Omit<MetricTypesMap["currentHF"], "id">;
 
@@ -38,10 +38,8 @@ export class CurrentFootprintController {
 
   /**
    * Get the average of the current human footprint for the current area
-   *
-   * @returns { Promise<{ id: string; average: number, category: string }> }
    */
-  getCurrentHFAverage() {
+  async getCurrentHFAverage() {
     const requestKey = "current-hf-average-values";
     const { request, source } =
       SearchAPI.requestMetricsValues<"currentHF_average">(
@@ -66,7 +64,9 @@ export class CurrentFootprintController {
   }
 
   private getHFCategory(value: number): HFCategory {
-    if (Number.isNaN(value)) return "Natural";
+    if (Number.isNaN(value)) {
+      return "Natural";
+    }
 
     for (const range of HFCategoriesRanges) {
       if (value <= range.max) {
@@ -79,10 +79,8 @@ export class CurrentFootprintController {
 
   /**
    * Get the current human footprint values for the current area
-   *
-   * @returns { Promise<SmallStackedBarData[]>}
    */
-  getCurrentHFValues() {
+  async getCurrentHFValues() {
     const requestKey = "current-hf-values";
     const { request, source } = SearchAPI.requestMetricsValues<"currentHF">(
       "currentHF",
@@ -138,7 +136,7 @@ export class CurrentFootprintController {
       const layersRequests: Array<Promise<Blob>> = [];
       res.forEach((layerObj) => {
         const { request, source } = LayerAPI.getLayerData(layerObj);
-        layersRequests.push(request);
+        layersRequests.push(request as Promise<Blob>);
         this.activeRequests.set(layerObj.layer, source);
       });
 
@@ -183,9 +181,11 @@ export class CurrentFootprintController {
   transformData = (
     resData: MetricTypesMap["currentHF"],
   ): LargeStackedBarData[] => {
-    if (!resData) return [];
+    if (!resData) {
+      return [];
+    }
 
-    const { id, ...categories } = resData;
+    const { id: _id, ...categories } = resData;
 
     const totalArea: number = Object.values(categories).reduce(
       (total: number, value) => total + Number(value),
