@@ -25,7 +25,7 @@ interface LabeledInputProps
   texts: { label?: string; sr?: string; placeholder?: string };
   state: string | number;
   stateSetter: (value: string | number) => void;
-  validator?: () => Promise<unknown> | unknown;
+  validator?: () => unknown;
   validationErrors: string[];
 }
 
@@ -92,7 +92,7 @@ export function LabeledInput({
             align="inline-end"
             className={inputWarnColor(state, inputMaxLength)}
           >
-            {inputLengthCount(state, inputMaxLength)}
+            {inputLengthCount(String(state), inputMaxLength)}
           </InputGroupAddon>
         )}
       </InputGroup>

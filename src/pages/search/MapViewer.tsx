@@ -118,17 +118,14 @@ export function MapViewer({
         open={layerError && errorModal}
         onClose={handleModalClose}
         container={() => document.getElementById("map")}
-        style={{ position: "absolute" }}
+        className="loading-backdrop"
         BackdropProps={{ style: { position: "absolute" } }}
       >
-        <div className="generalAlarm">
-          <h2>
-            <b>Capa no disponible actualmente</b>
-          </h2>
+        <div className="loading-wrapper">
+          <h2>Capa no disponible actualmente</h2>
           <button
             type="button"
-            className="closebtn"
-            style={{ position: "absolute" }}
+            className="close-btn"
             onClick={handleModalClose}
             title="Cerrar"
           >

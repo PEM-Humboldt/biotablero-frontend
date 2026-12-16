@@ -6,14 +6,14 @@ import {
   useSearchStateCTX,
 } from "pages/search/hooks/SearchContext";
 import type { AreaIdBasic, AreaType } from "pages/search/types/dashboard";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 import { SearchUpdated } from "pages/search/hooks/SearchReducer";
 
 interface SearchAreasProps {
   areasList: Array<AreaType>;
 }
 
-function SearchAreas({ areasList }: SearchAreasProps) {
+export function SearchAreas({ areasList }: SearchAreasProps) {
   const { areaNamesList, areaType } = useSearchStateCTX();
   const dispatchSearchMap = useSearchDispatchCTX();
 
@@ -107,7 +107,6 @@ function AreaAutocomplete({ optionsList }: AreaAutocompleteProps) {
         />
       )}
       renderOption={(props, option) => (
-        // eslint-disable-next-line react/jsx-props-no-spreading
         <li {...props} key={option.id}>
           {option.name}
         </li>
@@ -122,5 +121,3 @@ function AreaAutocomplete({ optionsList }: AreaAutocompleteProps) {
     />
   );
 }
-
-export default SearchAreas;

@@ -22,9 +22,9 @@ export function Footer({ logos, className }: FooterProps) {
 
   return (
     <footer
-      className={cn("bg-grey-dark p-4 pt-1 md:px-8 text-background", className)}
+      className={cn("bg-grey-dark p-4 md:px-8 text-background", className)}
     >
-      <ButtonGroup className="gap-2 ml-auto mb-2 lg:mb-0">
+      <ButtonGroup className="gap-2 mx-auto md:mr-0 mb-6 lg:mb-0">
         <Button
           title={uiText.citationTooltip}
           variant="link"
@@ -57,7 +57,7 @@ export function Footer({ logos, className }: FooterProps) {
       </ButtonGroup>
 
       <div className="flex flex-col md:flex-row md:items-center gap-4 flex-1">
-        <div className="flex gap-2 xl:flex-col items-center xl:items-start">
+        <div className="flex gap-2 flex-col md:flex-row xl:flex-col items-center xl:items-start">
           {collaborators.length > 0 && (
             <a href={uiText.IAVH.url}>
               <img
@@ -67,7 +67,7 @@ export function Footer({ logos, className }: FooterProps) {
               />
             </a>
           )}
-          <div className="text-sm text-balance">
+          <div className="text-sm text-balance text-center md:text-left">
             {uiText.IAVH.tag}
             <br />
             <b>{uiText.IAVH.name}</b>
@@ -76,11 +76,11 @@ export function Footer({ logos, className }: FooterProps) {
 
         {collaborators.length > 0 && (
           <div className="flex-1">
-            <div className="text-sm font-normal m-1 md:text-right">
+            <div className="text-sm text-center md:text-right text-grey m-1 mb-2 md:text-right">
               {uiText.uiTxt.collaboratorsTitle}
             </div>
 
-            <div className="flex flex-wrap w-full gap-4 justify-evenly md:justify-end">
+            <div className="flex flex-wrap w-full gap-4 lg:gap-8 justify-center md:justify-end">
               {collaborators.map((collaborator) => (
                 <a
                   href={collaboratorsIcons[collaborator].url}
@@ -91,7 +91,7 @@ export function Footer({ logos, className }: FooterProps) {
                   <img
                     src={collaboratorsIcons[collaborator].img}
                     alt={collaborator}
-                    className="object-contain object-center w-18 h-12"
+                    className="object-contain object-center h-[60px]"
                   />
                 </a>
               ))}

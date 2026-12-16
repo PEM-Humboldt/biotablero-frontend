@@ -446,8 +446,9 @@ class Drawer extends React.Component {
           },
           allStrategies: strategies,
         });
-        if (geometry !== null && geometry.features !== null)
+        if (geometry !== null && geometry.features !== null) {
           showStrategies(geometry);
+        }
       })
       .catch(() => {
         const { reportConnError } = this.props;
@@ -496,7 +497,9 @@ class Drawer extends React.Component {
   saveStrategies = () => {
     const { companyId, projectId, updateCurrentBiome } = this.props;
     let { user } = this.context;
-    if (!user) user = { id: null };
+    if (!user) {
+      user = { id: null };
+    }
     const {
       selectedStrategyFields: { biome, subBasin, ea },
       selectedStrategies,
@@ -631,7 +634,9 @@ class Drawer extends React.Component {
           const found = savedStrategies[key].strategies.find(
             (item) => item.id === Number(strategy.id),
           );
-          if (found) addRow = found.value;
+          if (found) {
+            addRow = found.value;
+          }
         }
         return {
           key: `${strategy.id}-${key}`,

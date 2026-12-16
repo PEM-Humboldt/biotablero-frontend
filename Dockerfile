@@ -1,8 +1,8 @@
-ARG NODE_IMG_TAG=22-alpine
+ARG NODE_IMG_TAG=22-alpine3.24
 ARG BUILD_CMD=build
 
 # Build stage
-FROM node:$NODE_IMG_TAG AS build
+FROM public.ecr.aws/docker/library/node:$NODE_IMG_TAG AS build
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
@@ -22,7 +22,7 @@ ARG BUILD_CMD
 RUN pnpm $BUILD_CMD
 
 # Release stage
-FROM node:$NODE_IMG_TAG AS release
+FROM public.ecr.aws/docker/library/node:$NODE_IMG_TAG AS release
 
 WORKDIR /app
 

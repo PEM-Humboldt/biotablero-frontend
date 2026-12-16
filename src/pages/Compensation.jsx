@@ -4,7 +4,7 @@ import Modal from "@mui/material/Modal";
 import { Component } from "react";
 
 import constructDataForCompensation from "pages/compensation/constructDataForSelector";
-import GeoServerAPI from "@api/geoServer";
+import { GeoServerAPI } from "@api/geoServer";
 import RestAPI from "pages/compensation/utils/restAPI";
 import MapViewer from "pages/compensation/MapViewer";
 import Drawer from "pages/compensation/Drawer";
@@ -108,7 +108,9 @@ export class Compensation extends Component {
             impactedBiomesDecisionTree: decisionTree,
           };
           if (biomes) {
-            if (biomes.biomes) newState.biomesImpacted = biomes.biomes;
+            if (biomes.biomes) {
+              newState.biomesImpacted = biomes.biomes;
+            }
             if (biomes.geometry) {
               newState.layers = {
                 ...newState.layers,
@@ -380,8 +382,9 @@ export class Compensation extends Component {
           ...prevState,
           currentBiome: name,
         };
-        if (newState.layers.strategies)
+        if (newState.layers.strategies) {
           newState.layers.strategies.active = false;
+        }
         newState.layers.projectBiomes.active = true;
         return newState;
       },
@@ -394,11 +397,16 @@ export class Compensation extends Component {
         let newArea = null;
         let oldArea = null;
         layers.eachLayer((layer) => {
-          if (layer.feature.properties.name === name) newArea = layer;
-          if (layer.feature.properties.name === prevBiome) oldArea = layer;
+          if (layer.feature.properties.name === name) {
+            newArea = layer;
+          }
+          if (layer.feature.properties.name === prevBiome) {
+            oldArea = layer;
+          }
         });
-        if (newArea) this.highlightFeature(newArea, "projectBiomes");
-        else {
+        if (newArea) {
+          this.highlightFeature(newArea, "projectBiomes");
+        } else {
           this.resetHighlight(oldArea, "projectBiomes");
           oldArea.closePopup();
         }

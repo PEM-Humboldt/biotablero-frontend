@@ -1,16 +1,12 @@
-import BackendAPI from "pages/search/api/backendAPI";
-import {
-  ShapeLayer,
-  ConnectivityFeaturePropierties,
-} from "pages/search/types/layers";
+import { BackendAPI } from "pages/search/api/backendAPI";
+import type { ShapeLayer } from "pages/search/types/layers";
 import { matchColor } from "pages/search/utils/matchColor";
-import { ShapeAPIObject } from "pages/search/types/api";
-import { formatNumber } from "@utils/format";
-import { CancelTokenSource } from "axios";
+import type { ShapeAPIObject } from "pages/search/types/api";
+import type { CancelTokenSource } from "axios";
 
-export class CurrentSEPAConnectivityController {
-  areaType: string | null = null;
-  areaId: string | null = null;
+export class ForestIntegrityController {
+  areaType: string = "";
+  areaId: string = "";
   activeRequests: Map<string, CancelTokenSource> = new Map();
 
   constructor() {}
@@ -21,16 +17,16 @@ export class CurrentSEPAConnectivityController {
   }
 
   /**
-   * Get shape layers in GeoJSON format for a connectivity component
+   * Get shape layers in GeoJSON format for forest integrity component
    *
    * @returns { Promise<ShapeLayer> } object with the parameters of the layer
    */
   getLayer = async (): Promise<ShapeLayer> => {
-    const layerId = "currentSEPAConn";
+    const layerId = "forestIntegrity";
 
-    const reqPromise: ShapeAPIObject = BackendAPI.requestDPCLayer(
-      this.areaType ?? "",
-      this.areaId ?? "",
+    const reqPromise: ShapeAPIObject = BackendAPI.requestSCIHFGLayer(
+      this.areaType,
+      this.areaId,
     );
 
     const onEachFeature = (feature: GeoJSON.Feature, layer: L.Layer) => {
@@ -47,7 +43,7 @@ export class CurrentSEPAConnectivityController {
 
     const layerData = {
       id: layerId,
-      paneLevel: 1,
+      paneLevel: 2,
       json: res,
       onEachFeature: onEachFeature,
       layerStyle: this.setLayerStyle(),
@@ -56,39 +52,52 @@ export class CurrentSEPAConnectivityController {
     return layerData;
   };
 
-  getSELayer = async (
-    layerId: string,
-    layerName: string,
-  ): Promise<ShapeLayer> => {
+  /**
+   * Get shape layers in GeoJSON format for protected areas
+   *
+   * @param {string} selectedKey category for SCI and HF
+   *
+   * @returns { Promise<ShapeLayer> } object with the parameters of the layer
+   */
+  getPALayer = async (selectedKey: string): Promise<ShapeLayer> => {
     try {
-      const reqPromise: ShapeAPIObject = BackendAPI.requestPAConnSELayer(
-        this.areaType ?? "",
-        this.areaId ?? "",
-        layerName,
+      const sciCat = selectedKey.substring(0, selectedKey.indexOf("-"));
+      const hfPers = selectedKey.substring(
+        selectedKey.indexOf("-") + 1,
+        selectedKey.length,
+      );
+
+      const reqPromise: ShapeAPIObject = BackendAPI.requestSCIHFPALayer(
+        this.areaType,
+        this.areaId,
+        sciCat,
+        hfPers,
       );
 
       const { request, source } = reqPromise;
-      this.activeRequests.set(layerId, source);
+      this.activeRequests.set(selectedKey, source);
 
       const res = await request;
-      this.activeRequests.delete(layerId);
+      this.activeRequests.delete(selectedKey);
 
       const layerStyle = () => ({
-        stroke: false,
-        fillColor: matchColor(layerId)(),
-        fillOpacity: 0.6,
+        stroke: true,
+        color: matchColor("border")(),
+        fillOpacity: 0,
+        weight: 1,
+        opacity: 1,
       });
 
       const layerData: ShapeLayer = {
-        id: layerId,
-        paneLevel: 2,
+        id: selectedKey,
+        paneLevel: 3,
         json: res,
         layerStyle: layerStyle,
       };
 
       return layerData;
     } catch (error) {
-      this.activeRequests.delete(layerId);
+      this.activeRequests.delete(selectedKey);
       throw new Error(
         error instanceof Error ? error.message : "Error al obtener la capa",
       );
@@ -102,17 +111,23 @@ export class CurrentSEPAConnectivityController {
    *
    */
   highlightShapeFeature = (event: L.LeafletMouseEvent) => {
-    const feature = event.target;
-    const optionsTooltip = { sticky: true };
+    const SCILabels: Record<string, string> = {
+      alta: "Alto",
+      baja_moderada: "Bajo Moderado",
+    };
 
-    feature
-      .bindTooltip(
-        `<b>${feature.feature.properties.name}:</b>
-          <br>dPC ${formatNumber(feature.feature.properties.value, 2)}
-          <br>${formatNumber(feature.feature.properties.area, 0)} ha`,
-        optionsTooltip,
-      )
-      .openTooltip();
+    const HFLabels: Record<string, string> = {
+      natural: "Natural",
+      dinamica: "Dinámica",
+      alta: "Alta",
+    };
+
+    const feature = event.target;
+    const { sci_cat, hf_pers } = feature.feature.properties;
+
+    const tooltipContent = `SCI ${SCILabels[sci_cat]} - HH ${HFLabels[hf_pers]}`;
+
+    feature.bindTooltip(tooltipContent, { sticky: true }).openTooltip();
 
     feature.setStyle({
       fillOpacity: 1,
@@ -132,7 +147,7 @@ export class CurrentSEPAConnectivityController {
   };
 
   /**
-   * Set the features style, applying an specific Highlight if neccesary
+   * Set the features style, applying an specific Highlight if necessary
    *
    * @param {string} selectedKey Id of the feature to highlight.
    *
@@ -140,11 +155,15 @@ export class CurrentSEPAConnectivityController {
    */
   setLayerStyle =
     (selectedKey = "") =>
-    (feature?: { properties: ConnectivityFeaturePropierties }) => ({
-      stroke: false,
-      fillColor: matchColor("dpc")(feature?.properties.dpc_cat),
-      fillOpacity: feature?.properties.id === selectedKey ? 1 : 0.6,
-    });
+    (feature?: { properties: { [x: string]: string } }) => {
+      const keys = ["sci_cat", "hf_pers"];
+      const key = keys.map((val) => feature?.properties[val]).join("-");
+      return {
+        stroke: false,
+        fillColor: matchColor("SciHf")(key),
+        fillOpacity: key === selectedKey ? 1 : 0.6,
+      };
+    };
 
   /**
    * Send the cancel signal to all active requests and remove them from the map

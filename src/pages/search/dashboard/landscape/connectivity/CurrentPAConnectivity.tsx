@@ -29,7 +29,7 @@ import {
   type CurrentPAConnGraphData,
 } from "pages/search/dashboard/landscape/connectivity/CurrentPAConnectivityController";
 import { formatNumber } from "@utils/format";
-import colorPalettes from "pages/search/utils/colorPalettes";
+import { colorPalettes } from "pages/search/utils/colorPalettes";
 import { type RasterLayer } from "pages/search/types/layers";
 import { GetSearchIndicatorInfo } from "@hooks/useReport/GetSearchIndicatorInfo";
 
@@ -375,16 +375,18 @@ export function CurrentPAConnectivity() {
           </div>
         </GetSearchIndicatorInfo>
 
-        <TextBoxes
-          addToReportWrapperId="PAConnectivity"
-          texts={texts.protConn}
-          download={{
-            data: currentPAConnData,
-            filename: `conn_pa_current_${areaTypeId}_${areaIdId}.csv`,
-          }}
-          isInfoOpen={infoShown.has("protConn")}
-          toggleInfo={() => toggleInfo("protConn")}
-        />
+        {messages.currentPAConn === null && (
+          <TextBoxes
+            addToReportWrapperId="PAConnectivity"
+            texts={texts.protConn}
+            download={{
+              data: currentPAConnData,
+              filename: `conn_pa_current_${areaTypeId}_${areaIdId}.csv`,
+            }}
+            isInfoOpen={infoShown.has("protConn")}
+            toggleInfo={() => toggleInfo("protConn")}
+          />
+        )}
 
         {currentPAConnData.length > 0 && (
           <div className="mb2 ml-6">
@@ -476,7 +478,10 @@ export function CurrentPAConnectivity() {
 
             <div className="dpcLegend">
               {DPCCats.map((cat) => (
-                <PointFilledLegend color={matchColor("dpc")(cat)} key={cat}>
+                <PointFilledLegend
+                  color={matchColor("dpc")(cat) ?? ""}
+                  key={cat}
+                >
                   {legendDPCCategories[cat]}
                 </PointFilledLegend>
               ))}
@@ -484,16 +489,18 @@ export function CurrentPAConnectivity() {
           </>
         </GetSearchIndicatorInfo>
 
-        <TextBoxes
-          addToReportWrapperId="dpcPAConnectivity"
-          texts={texts.paConnDPC}
-          download={{
-            data: dpcData,
-            filename: `conn_dpc_${areaTypeId}_${areaIdId}.csv`,
-          }}
-          isInfoOpen={infoShown.has("dpc")}
-          toggleInfo={() => toggleInfo("dpc")}
-        />
+        {messages.dpc === null && (
+          <TextBoxes
+            addToReportWrapperId="dpcPAConnectivity"
+            texts={texts.paConnDPC}
+            download={{
+              data: dpcData,
+              filename: `conn_dpc_${areaTypeId}_${areaIdId}.csv`,
+            }}
+            isInfoOpen={infoShown.has("dpc")}
+            toggleInfo={() => toggleInfo("dpc")}
+          />
+        )}
       </div>
     </div>
   );

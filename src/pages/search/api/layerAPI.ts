@@ -1,33 +1,40 @@
 import axios from "axios";
-import { BlobAPIObject } from "pages/search/types/api";
+import type { BlobAPIObject } from "pages/search/types/api";
 
-class LayerAPI {
+export class LayerAPI {
   /**
    * Get layer image data
-   * @param url Layer image url
+   * @param response Object containing the layer image url
    * @returns Blob image data
    */
   static getLayerData(response: { layer: string }): BlobAPIObject {
     const source = axios.CancelToken.source();
     return {
       request: axios
-        .get(response.layer, {
+        .get<Blob>(response.layer, {
           responseType: "blob",
           cancelToken: source.token,
         })
         .then((res) => res.data)
-        .catch((error) => {
+        .catch((error: unknown) => {
           if (axios.isCancel(error)) {
-            return Promise.resolve("request canceled");
+            return "request canceled";
           }
-          let message = "Bad GET response. Try later";
-          if (error.response) message = error.response.status;
-          if (error.request && error.request.statusText === "")
-            message = "no-data-available";
-          return Promise.reject(message);
+          let message: string | number = "Bad GET response. Try later";
+          if (axios.isAxiosError(error)) {
+            if (error.response) {
+              message = error.response.status;
+            }
+            if (
+              error.request instanceof XMLHttpRequest &&
+              error.request.statusText === ""
+            ) {
+              message = "no-data-available";
+            }
+          }
+          return Promise.reject(new Error(String(message)));
         }),
-      source: source,
+      source,
     };
   }
 }
-export default LayerAPI;

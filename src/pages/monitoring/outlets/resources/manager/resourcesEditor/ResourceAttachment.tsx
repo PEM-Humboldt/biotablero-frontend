@@ -318,7 +318,9 @@ export function AttachmentInput({
               inputMaxLength={descriptionMaxLength}
               texts={text.description}
               state={description}
-              stateSetter={setDescription}
+              stateSetter={(description: string | number) =>
+                setDescription(String(description))
+              }
               validator={handleDescriptionValidation}
               validationErrors={unifiedErrors}
               autoComplete="off"
@@ -332,7 +334,9 @@ export function AttachmentInput({
                   inputMaxLength={linkMaxLength ?? 250}
                   texts={text.resource}
                   state={content as string}
-                  stateSetter={setContent}
+                  stateSetter={(url: string | number) =>
+                    setContent(String(url))
+                  }
                   validator={handleLinkValidation}
                   validationErrors={contentErrors}
                   disabled={!helpers.includes(currentHelper ?? "")}

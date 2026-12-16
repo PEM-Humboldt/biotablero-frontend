@@ -1,8 +1,10 @@
 import { SearchAccordion } from "@ui/SearchAccordion";
 import { CurrentPAConnectivity } from "pages/search/dashboard/landscape/connectivity/CurrentPAConnectivity";
-import TimelinePAConnectivity from "pages/search/dashboard/landscape/connectivity/TimelinePAConnectivity";
-import CurrentSEPAConnectivity from "pages/search/dashboard/landscape/connectivity/CurrentSEPAConnectivity";
 import type { AccordionComponent, ComponentProps } from "pages/search/types/ui";
+
+// TODO: habilitar cuando  los componentes estén actualizados
+// import TimelinePAConnectivity from "pages/search/dashboard/landscape/connectivity/TimelinePAConnectivity";
+// import CurrentSEPAConnectivity from "pages/search/dashboard/landscape/connectivity/CurrentSEPAConnectivity";
 
 export function PAConnectivity(props: ComponentProps) {
   const { handleAccordionChange, openTab } = props;

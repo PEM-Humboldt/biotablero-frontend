@@ -67,6 +67,10 @@ function InputGroupAddon({
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
+    // NOTE: se desactiva la regla para no pelear con el focus-tab
+    // si lo convierto en botón y poder mantener el elemento de UX
+    // que selecciona el input si le doy clic
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <div
       role="group"
       data-slot="input-group-addon"

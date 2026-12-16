@@ -1,5 +1,5 @@
-import { LatLngExpression, LatLngBounds } from "leaflet";
-import { Geometry } from "geojson";
+import type { LatLngExpression, LatLngBounds } from "leaflet";
+import type { Geometry } from "geojson";
 
 export interface geofenceDetails {
   total_area: string;
@@ -29,7 +29,7 @@ export interface polygonFeature {
     coordinates: number[][][];
     bbox?: number[];
   };
-  properties: { [key: string]: any };
+  properties: Record<string, unknown> | null;
 }
 
 export interface Polygon {

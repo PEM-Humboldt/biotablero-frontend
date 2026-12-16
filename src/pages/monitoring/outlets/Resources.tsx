@@ -178,7 +178,7 @@ export function Resources() {
                 "isolate relative flex-[1_1_200px] flex flex-col p-4 lg:p-6 border-2 border-transparent rounded-xl shadow-xl transition-all duration-200",
                 resType.id === currentTab
                   ? "bg-primary text-primary-foreground"
-                  : "hover:bg-primary/10 hover:shadow hover:scale-107 hover:border-primary",
+                  : "hover:bg-primary/10 hover:shadow hover:border-primary",
               )}
             >
               <h3 className="text-2xl md:text-3xl xl:text-4xl font-bold text-balance">

@@ -5,7 +5,7 @@ import { Button } from "@ui/shadCN/component/button";
 import { useInitiativeCTX } from "pages/monitoring/hooks/useInitiativeCTX";
 import { TagsRender } from "pages/monitoring/ui/TagsRender";
 import { uiText } from "pages/monitoring/outlets/initiatives/layout/uiText";
-import { TagInInitiative } from "pages/monitoring/types/odataResponse";
+import type { TagInInitiative } from "pages/monitoring/types/odataResponse";
 
 export function TagsAndContact() {
   const { initiativeInfo } = useInitiativeCTX();

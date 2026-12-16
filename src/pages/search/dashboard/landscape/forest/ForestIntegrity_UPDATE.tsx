@@ -2,24 +2,25 @@ import React from "react";
 import InfoIcon from "@mui/icons-material/Info";
 
 import { PointFilledLegend, SquareBorderLegend } from "@ui/CssLegends";
-import DownloadCSV from "@ui/DownloadCSV";
+import { DownloadCSV } from "@ui/DownloadCSV";
 import { ShortInfo } from "@composites/ShortInfo";
 import { TextBoxes } from "@ui/TextBoxes";
 import { IconTooltip } from "@ui/Tooltips";
 
 import { matchColor } from "pages/search/utils/matchColor";
-import BackendAPI from "pages/search/api/backendAPI";
+import { BackendAPI } from "pages/search/api/backendAPI";
 
 import {
   SearchLegacyCTX,
   type LegacyContextValues,
 } from "pages/search/hooks/SearchContext";
-import { SCICats, HFCats, SCIHF } from "pages/search/types/forest";
+import type { SCIHF } from "pages/search/types/forest";
+import { SCICats, HFCats } from "pages/search/types/forest";
 import type { TextsObject } from "pages/search/types/texts";
-import Pie from "@composites/charts/Pie";
-import SmallStackedBar from "@composites/charts/SmallStackedBar";
+import { Pie } from "@composites/charts/Pie";
+import { SmallStackedBar } from "@composites/charts/SmallStackedBar";
 import { type MessageWrapperType } from "@composites/charts/withMessageWrapper";
-import { ShapeLayer } from "pages/search/types/layers";
+import type { ShapeLayer } from "pages/search/types/layers";
 import { ForestIntegrityController } from "pages/search/dashboard/landscape/forest/ForestIntegrityController";
 
 type SCIHFCats = `${(typeof SCICats)[number]}-${(typeof HFCats)[number]}`;

@@ -84,9 +84,11 @@ class MapViewer extends React.Component {
 
     if (update) {
       Object.keys(layers).forEach((layerName) => {
-        if (activeLayers.includes(layerName))
+        if (activeLayers.includes(layerName)) {
           this.showLayer(layers[layerName], true);
-        else this.showLayer(layers[layerName], false);
+        } else {
+          this.showLayer(layers[layerName], false);
+        }
       });
     }
     const countActiveLayers =
@@ -125,7 +127,9 @@ class MapViewer extends React.Component {
    */
   showLayer = (layer, state) => {
     let fitBounds = true;
-    if (layer.options.fitBounds === false) fitBounds = false;
+    if (layer.options.fitBounds === false) {
+      fitBounds = false;
+    }
 
     if (state === false) {
       this.mapRef.current.removeLayer(layer);
@@ -222,9 +226,9 @@ MapViewer.propTypes = {
   userLogged: PropTypes.object,
   loadingLayer: PropTypes.bool,
   // They're used in getDerivedStateFromProps but eslint won't realize
-  // eslint-disable-next-line react/no-unused-prop-types
+
   layers: PropTypes.object.isRequired,
-  // eslint-disable-next-line react/no-unused-prop-types
+
   layerError: PropTypes.bool,
   rasterLayers: PropTypes.arrayOf(
     PropTypes.shape({

@@ -80,7 +80,7 @@ import type { InitiativeCompleteInfo } from "pages/monitoring/types/initiative";
 import type { SearchState } from "pages/search/hooks/SearchReducer";
 
 import { sendReportDownloadReason as sendCMReportDownloadReason } from "pages/monitoring/api/services/report";
-import SearchAPI from "pages/search/api/searchAPI";
+import { SearchAPI } from "pages/search/api/searchAPI";
 
 const mcTopicPathComponents = ["Monitoreo", "Iniciativas", "Indicadores"];
 const searchComponents = ["Consultas"];
@@ -770,7 +770,7 @@ export function ReportCTX({ children }: { children: ReactNode }) {
 
       {children}
 
-      <AlertDialog open={blocker.state === "blocked"}>
+      <AlertDialog open={blocker.state === "blocked" && !reportDownloaded}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{uiText.leaveAlert.title}</AlertDialogTitle>

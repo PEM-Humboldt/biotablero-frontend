@@ -1,5 +1,5 @@
 import { monitoringAPI } from "pages/monitoring/api/core";
-import { isMonitoringAPIError } from "../types/guards";
+import { isMonitoringAPIError } from "pages/monitoring/api/types/guards";
 
 export async function checkMonitoringBackend(
   signal?: AbortSignal,
