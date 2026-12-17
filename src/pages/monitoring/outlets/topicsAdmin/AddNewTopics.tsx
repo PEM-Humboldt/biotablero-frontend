@@ -1,4 +1,5 @@
-import { useState, type FormEvent, type ChangeEvent } from "react";
+import { useRef, useState, type FormEvent, type ChangeEvent } from "react";
+import { ChartBar } from "lucide-react";
 
 import { Button } from "@ui/shadCN/component/button";
 import { type ApiRequestError } from "@appTypes/api";
@@ -9,6 +10,7 @@ import {
   TOPICS_UPLOAD_FILE_ALLOWED_FORMATS,
 } from "@config/monitoring";
 import { UNIT_MEGABYTE } from "@config/global";
+import { toast } from "sonner";
 
 import type { InitiativeByLocation } from "pages/monitoring/types/initiative";
 import { uploadTopics } from "pages/monitoring/api/services/topics";
@@ -63,10 +65,9 @@ export function AddNewTopics({
     new: string[];
     update: string[];
   } | null>(null);
+  const inputFileRef = useRef<HTMLInputElement>(null);
 
-  const validateXlsxFile = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
+  const validateXlsxFile = async () => {
     if (!xlsx) {
       return;
     }
@@ -96,9 +97,9 @@ export function AddNewTopics({
     });
   };
 
-  const uploadXlsxFile = async (): Promise<boolean> => {
+  const uploadXlsxFile = async () => {
     if (!xlsx || !uploadSummary || errors.length > 0) {
-      return false;
+      return;
     }
 
     setIsLoading(true);
@@ -108,19 +109,55 @@ export function AddNewTopics({
     if (isMonitoringAPIError(res)) {
       setErrors(getTopicsFileValidationErrors(res));
       setXlsx(null);
-      return false;
+      return;
     }
 
-    return true;
+    toast("Indicadores cargados correctamente", {
+      position: "bottom-right",
+      description: "1234",
+      icon: <ChartBar className="size-8 text-primary" />,
+      className: "px-6! gap-6! border-2! border-primary!",
+      duration: 4 * 1000,
+    });
+
+    reset();
   };
 
   const handleOnFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null;
+    setErrors([]);
     setXlsx(file);
   };
 
+  const handleFormSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (isValidation) {
+      void validateXlsxFile();
+    } else {
+      void uploadXlsxFile();
+    }
+  };
+
+  const reset = () => {
+    setXlsx(null);
+    if (inputFileRef.current) {
+      inputFileRef.current.value = "";
+    }
+    setErrors([]);
+    setUploadSummary(null);
+  };
+
+  const handleFormReset = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    reset();
+  };
+
+  const isValidation = uploadSummary === null || errors.length > 0;
+
   return (
-    <form onSubmit={(e) => void validateXlsxFile(e)}>
+    <form onSubmit={handleFormSubmit} onReset={handleFormReset}>
       Agregar nuevos indicadores
       <div>
         Recuerda que si ya existe un indicador del tipo del que vas a agregar,
@@ -130,6 +167,7 @@ export function AddNewTopics({
       <input
         id="topicsFile"
         type="file"
+        ref={inputFileRef}
         onChange={(e) => handleOnFileChange(e)}
         accept={TOPICS_UPLOAD_FILE_ALLOWED_FORMATS.join(", ")}
       />
@@ -142,22 +180,22 @@ export function AddNewTopics({
           Crea los indicadores:
           <ul>
             {uploadSummary.new.map((topicName) => (
-              <li key={`newTopic_${topicName}`}>n</li>
+              <li key={`newTopic_${topicName}`}>{topicName}</li>
             ))}
           </ul>
           Crea nuevas versiones de los indicadores:
           <ul>
-            {uploadSummary.new.map((topicName) => (
-              <li key={`newVersion_${topicName}`}>n</li>
+            {uploadSummary.update.map((topicName) => (
+              <li key={`newVersion_${topicName}`}>{topicName}</li>
             ))}
           </ul>
         </div>
       )}
       <div>
-        <Button>Cancelar</Button>
-        <Button>Validar</Button>
-
-        <Button>Crear</Button>
+        <Button type="reset">Cancelar</Button>
+        <Button>
+          {isValidation ? "Validar archivo" : "Subir indicadores"}
+        </Button>
       </div>
     </form>
   );
