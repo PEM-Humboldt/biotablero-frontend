@@ -133,6 +133,7 @@ export async function monitoringAPI<T>({
           responseUI.push({
             msg: `Error en ${category}${fieldStr}: ${message}.`,
             field: error.field,
+            responseRaw: error,
           });
         });
       } else {
@@ -142,6 +143,7 @@ export async function monitoringAPI<T>({
             commonErrorMessage[err.response.status] ??
             "Error no especificado",
           field: undefined,
+          responseRaw: responseData?.data ?? responseData,
         });
       }
 
