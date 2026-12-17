@@ -1,31 +1,28 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ChangeEvent } from "react";
 import type { InitiativeByLocation } from "pages/monitoring/types/initiative";
 import { Button } from "@ui/shadCN/component/button";
 import { uploadTopics } from "pages/monitoring/api/services/topics";
 import {
   isMonitoringAPIError,
-  isUploadTopicResume,
+  isUploadTopicError,
 } from "pages/monitoring/api/types/guards";
-import type {
-  UploadTopicResume,
-  UploadTopicError,
-} from "pages/monitoring/api/types/definitions";
+import type { UploadTopicResume } from "pages/monitoring/api/types/definitions";
 import { type ApiRequestError } from "@appTypes/api";
+import { ErrorsList } from "@ui/LabelingWithErrors";
 
-const catchUploadTopicsErrors = (
-  res: ApiRequestError | UploadTopicResume | UploadTopicError,
-): string[] => {
-  if (isMonitoringAPIError(res)) {
-    return res.data.map((err) => err.msg);
-  }
+const getUploadTopicsErrors = (res: ApiRequestError): string[] => {
+  const errorsList: string[] = [];
 
-  if (!isUploadTopicResume(res)) {
-    return "error" in res
-      ? [`${res.error}: ${res.data.map((err) => err.description).join(", ")}`]
-      : res.data.errors;
-  }
+  res.data.forEach((errObj) => {
+    const responseRaw = errObj.responseRaw;
+    if (isUploadTopicError(responseRaw)) {
+      errorsList.push(...responseRaw.errors);
+    } else {
+      errorsList.push(errObj.msg);
+    }
+  });
 
-  return res.errors;
+  return errorsList;
 };
 
 export function AddNewTopics({
@@ -41,7 +38,7 @@ export function AddNewTopics({
     update: string[];
   } | null>(null);
 
-  const handleTopicsSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleXslxTopicsSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!xlsx) {
@@ -54,10 +51,9 @@ export function AddNewTopics({
 
     const validation = await uploadTopics(toInitiative.id, xlsx, true);
     setIsLoading(false);
-    const validationErrors = catchUploadTopicsErrors(validation);
 
-    if (validationErrors.length > 0) {
-      setErrors(validationErrors);
+    if (isMonitoringAPIError(validation)) {
+      setErrors(getUploadTopicsErrors(validation));
       setXlsx(null);
       return;
     }
@@ -70,7 +66,7 @@ export function AddNewTopics({
     });
   };
 
-  const uploadTopicsConfirmation = async (): Promise<boolean> => {
+  const handleUploadTopicsConfirmation = async (): Promise<boolean> => {
     if (!xlsx || !uploadSummary || errors.length > 0) {
       return false;
     }
@@ -80,7 +76,7 @@ export function AddNewTopics({
 
     setIsLoading(false);
     if (isMonitoringAPIError(validation)) {
-      setErrors(validation.data.map((err) => err.msg));
+      setErrors(getUploadTopicsErrors(validation));
       setXlsx(null);
       return false;
     }
@@ -88,16 +84,41 @@ export function AddNewTopics({
     return true;
   };
 
+  const handleOnFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    setXlsx(file);
+  };
+
   return (
-    <form onSubmit={(e) => void handleTopicsSubmit(e)}>
+    <form onSubmit={(e) => void handleXslxTopicsSubmit(e)}>
       Agregar nuevos indicadores
       <div>
         Recuerda que si ya existe un indicador del tipo del que vas a agregar,
         se crea una nueva versión del indicador
       </div>
-      <div>"carajo"</div>
       <label htmlFor="topicsFile">Cargar xlsx</label>
-      <input id="topicsFile" type="file" />
+      <input
+        id="topicsFile"
+        type="file"
+        onChange={(e) => handleOnFileChange(e)}
+        accept="application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      />
+      <ErrorsList
+        errorItems={errors}
+        className="bg-accent/10 p-4 rounded-lg border border-accent flex-col"
+      />
+      {uploadSummary && (
+        <>
+          <div>
+            Crea indicadores:
+            {uploadSummary.new.map((n) => n)}
+          </div>
+          <div>
+            Agrega versiones a:
+            {uploadSummary.update.map((n) => n)}
+          </div>
+        </>
+      )}
       <Button>cargar</Button>
     </form>
   );

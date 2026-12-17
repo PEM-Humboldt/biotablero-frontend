@@ -73,18 +73,11 @@ export type LogTypeValue = {
   name: string;
 };
 
-export type UploadTopicError =
-  | {
-      error: string;
-      data: { code: string; description: string }[];
-    }
-  | {
-      data: {
-        doNotModifyDatabase: boolean;
-        successfulProcess: boolean;
-        errors: string[];
-      };
-    };
+export type UploadTopicError = {
+  doNotModifyDatabase: boolean;
+  successfulProcess: boolean;
+  errors: string[];
+};
 
 export type UploadTopicResume = {
   doNotModifyDatabase: boolean;
