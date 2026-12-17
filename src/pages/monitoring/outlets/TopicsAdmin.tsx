@@ -28,7 +28,7 @@ export function TopicsAdmin() {
           setCurrentInitiative={setCurrentInitiative}
         />
 
-        <div className="p-4 bg-accent rounded-lg space-y-4">
+        <div className="p-4 bg-background rounded-lg space-y-4">
           {!currentInitiative ? (
             uiText.topicsList.noInitiative
           ) : (
