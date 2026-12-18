@@ -65,7 +65,7 @@ export function UsersInput<T extends UserItem>({
           value={user}
           setValue={setUser}
           endpoint="User/ByRoles"
-          endpointQueryParams={{ include: false, role: ["Admin", "Ally"] }}
+          endpointQueryParams={{ include: false, roles: ["Admin", "Ally"] }}
           sources={["username", "fullName"]}
           sourceProcess={(items) =>
             items.map((i) => ({
