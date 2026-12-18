@@ -3,14 +3,10 @@ import { ChartBar } from "lucide-react";
 
 import { Button } from "@ui/shadCN/component/button";
 import { type ApiRequestError } from "@appTypes/api";
-import { type TableMimeType } from "@appTypes/formats";
 import { ErrorsList } from "@ui/LabelingWithErrors";
-import {
-  TOPICS_UPLOAD_FILE_MAX_SIZE_MEGABYTES,
-  TOPICS_UPLOAD_FILE_ALLOWED_FORMATS,
-} from "@config/monitoring";
-import { UNIT_MEGABYTE } from "@config/global";
+import { TOPICS_UPLOAD_FILE_ALLOWED_FORMATS } from "@config/monitoring";
 import { toast } from "sonner";
+import { validateSpreadsheetFile } from "pages/monitoring/outlets/topicsAdmin/utils/topicValidations";
 
 import type { InitiativeByLocation } from "pages/monitoring/types/initiative";
 import { uploadTopics } from "pages/monitoring/api/services/topics";
@@ -33,24 +29,6 @@ function getTopicsFileValidationErrors(res: ApiRequestError): string[] {
   });
 
   return errorsList;
-}
-
-function validateFile(file: File): string[] {
-  const fileValidation: string[] = [];
-
-  if (file.size > TOPICS_UPLOAD_FILE_MAX_SIZE_MEGABYTES * UNIT_MEGABYTE) {
-    fileValidation.push(
-      `El archivo excede el tamaño máximo permitido de ${TOPICS_UPLOAD_FILE_MAX_SIZE_MEGABYTES} megabytes`,
-    );
-  }
-
-  if (
-    !TOPICS_UPLOAD_FILE_ALLOWED_FORMATS.includes(file.type as TableMimeType)
-  ) {
-    fileValidation.push(`El archivo no es un excel valido`);
-  }
-
-  return fileValidation;
 }
 
 export function AddNewTopics({
@@ -76,20 +54,20 @@ export function AddNewTopics({
     setUploadSummary(null);
     setIsLoading(true);
 
-    const isFileOk = validateFile(xlsx);
+    const isFileOk = validateSpreadsheetFile(xlsx);
     if (isFileOk.length > 0) {
       setErrors(isFileOk);
       return;
     }
 
-    const isInfoOk = await uploadTopics(toInitiative.id, xlsx, true);
+    const isInfoInFileOk = await uploadTopics(toInitiative.id, xlsx, true);
     setIsLoading(false);
-    if (isMonitoringAPIError(isInfoOk)) {
-      setErrors(getTopicsFileValidationErrors(isInfoOk));
+    if (isMonitoringAPIError(isInfoInFileOk)) {
+      setErrors(getTopicsFileValidationErrors(isInfoInFileOk));
       return;
     }
 
-    const uploadResume = (isInfoOk as UploadTopicResume).description;
+    const uploadResume = (isInfoInFileOk as UploadTopicResume).description;
 
     setUploadSummary({
       new: uploadResume.newTopics,
@@ -112,9 +90,19 @@ export function AddNewTopics({
       return;
     }
 
+    const creationStr =
+      uploadSummary.new.length > 0
+        ? `Se crearon ${uploadSummary.new.length} temáticas correctamente.`
+        : null;
+    const updateStr =
+      uploadSummary.update.length > 0
+        ? `Se agregaron ${uploadSummary.update.length} versiones de temáticas.`
+        : null;
+    const description = [creationStr, updateStr].filter(Boolean).join("\n");
+
     toast("Indicadores cargados correctamente", {
       position: "bottom-right",
-      description: "1234",
+      description: description,
       icon: <ChartBar className="size-8 text-primary" />,
       className: "px-6! gap-6! border-2! border-primary!",
       duration: 4 * 1000,
