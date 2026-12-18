@@ -28,18 +28,21 @@ export function TopicsAdmin() {
           setCurrentInitiative={setCurrentInitiative}
         />
 
-        <div className="p-4 bg-background rounded-lg space-y-4">
+        <div className="p-4 bg-background rounded-lg flex flex-col gap-4">
           {!currentInitiative ? (
             uiText.topicsList.noInitiative
           ) : (
             <>
               <Button
-                title={uiText.mainHeader.uploadTopicBtn.title}
-                aria-label={uiText.mainHeader.uploadTopicBtn.title}
+                className="self-end mb-2"
+                variant="outline"
+                title={uiText.mainHeader.uploadTopicBtn.title(addNewTopics)}
+                aria-label={uiText.mainHeader.uploadTopicBtn.title(
+                  addNewTopics,
+                )}
                 onClick={() => setAddNewTopics((prv) => !prv)}
-                className="w-full"
               >
-                {uiText.mainHeader.uploadTopicBtn.label}
+                {uiText.mainHeader.uploadTopicBtn.label(addNewTopics)}
               </Button>
 
               {addNewTopics ? (

@@ -6,9 +6,18 @@ export const uiText = {
     pageTitle: { title: "Administrar Temáticas", subtitle: "" },
     title: "Administrar temáticas",
     uploadTopicBtn: {
-      label: "Cargar temáticas",
-      sr: "Cargar información de temáticas asociadas a una iniciativa",
-      title: "Cargar temáticas asociadas a una iniciativa",
+      label: (addNewTopics: boolean) =>
+        addNewTopics
+          ? "Editar temáticas de la iniciativa"
+          : "Subir temáticas a la iniciativa",
+      sr: (addNewTopics: boolean) =>
+        addNewTopics
+          ? "Editar temáticas de la iniciativa"
+          : "Subir temáticas a la iniciativa",
+      title: (addNewTopics: boolean) =>
+        addNewTopics
+          ? "Editar temáticas de la iniciativa"
+          : "Subir temáticas a la iniciativa",
     },
   },
 
