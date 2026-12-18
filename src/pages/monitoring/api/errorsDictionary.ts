@@ -5,6 +5,10 @@ export const commonErrorMessage: Record<number, string> = {
   500: "Error en el servidor monitoreo, vuelve a intentarlo más tarde",
 };
 
+export const validationErrorsTranslation: Record<string, string> = {
+  "Invalid value": "Valor no válido",
+};
+
 export const apiErrorCategory: Record<string, string> = {
   SYS: "Sistema (errores generales)",
   FIL: "Manejo de archivos",
