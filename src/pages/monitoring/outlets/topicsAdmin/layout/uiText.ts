@@ -1,4 +1,5 @@
 import { LOCALE } from "@config/global";
+import { validationErrorsTranslation } from "pages/monitoring/api/errorsDictionary";
 
 export const uiText = {
   mainHeader: {
@@ -32,6 +33,44 @@ export const uiText = {
       label: "",
       sr: "Deseleccionar la iniciativa",
       title: "Deseleccionar la iniciativa",
+    },
+  },
+
+  addTopics: {
+    formTitle: "Agregar nuevos indicadores",
+    formDisclaimer:
+      "Recuerda que si ya existe un indicador del tipo del que vas a agregar, se crea una nueva versión del indicador",
+    translateTopicError: (row: string, col: string, err: string) =>
+      `En la fila ${row} y columna '${col}': ${validationErrorsTranslation[err]}.`,
+    createListTitle: "Se crearán los siguientes indicadores:",
+    updateLiteTitle:
+      "Se anexarán nuevas versiones a los siguientes indicadores:",
+    submitBtn: {
+      sr: (isValidation: boolean) =>
+        isValidation
+          ? "Validar si la información de los indicadores es correcta"
+          : "Crear los indicadores",
+      title: (isValidation: boolean) =>
+        isValidation ? "Validar indicadores del archivo" : "Subir indicadores",
+      label: (isValidation: boolean) =>
+        isValidation ? "Validar archivo" : "Subir",
+    },
+    resetBtn: { sr: "Reiniciar", title: "Reiniciar", label: "Reiniciar" },
+    successToast: {
+      title: "Indicadores cargados correctamente",
+      description: (newAmount: number, updatedAmount: number) => {
+        const creationStr =
+          newAmount > 0
+            ? `Se crearon ${newAmount} temáticas correctamente.`
+            : null;
+
+        const updateStr =
+          updatedAmount > 0
+            ? `Se agregaron ${updatedAmount} versiones de temáticas.`
+            : null;
+
+        return [creationStr, updateStr].filter(Boolean).join("\n");
+      },
     },
   },
 

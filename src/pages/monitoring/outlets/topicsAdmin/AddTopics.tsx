@@ -16,7 +16,7 @@ import {
   isUploadTopicError,
 } from "pages/monitoring/api/types/guards";
 import type { UploadTopicResume } from "pages/monitoring/api/types/definitions";
-import { validationErrorsTranslation } from "pages/monitoring/api/errorsDictionary";
+import { uiText } from "pages/monitoring/outlets/topicsAdmin/layout/uiText";
 
 function getTopicsFileValidationErrors(res: ApiRequestError): string[] {
   const errorsList: string[] = [];
@@ -40,7 +40,7 @@ function translateUploadTopicError(error: string) {
 
   if (matched) {
     const [, row, col, err] = matched;
-    return `En la fila ${row} y columna '${col}': ${validationErrorsTranslation[err]}.`;
+    return uiText.addTopics.translateTopicError(row, col, err);
   } else {
     return error;
   }
@@ -105,19 +105,12 @@ export function AddTopics({
       return;
     }
 
-    const creationStr =
-      uploadSummary.new.length > 0
-        ? `Se crearon ${uploadSummary.new.length} temáticas correctamente.`
-        : null;
-    const updateStr =
-      uploadSummary.update.length > 0
-        ? `Se agregaron ${uploadSummary.update.length} versiones de temáticas.`
-        : null;
-    const description = [creationStr, updateStr].filter(Boolean).join("\n");
-
-    toast("Indicadores cargados correctamente", {
+    toast(uiText.addTopics.successToast.title, {
       position: "bottom-right",
-      description: description,
+      description: uiText.addTopics.successToast.description(
+        uploadSummary.new.length,
+        uploadSummary.update.length,
+      ),
       icon: <ChartBar className="size-8 text-primary" />,
       className: "px-6! gap-6! border-2! border-primary!",
       duration: 4 * 1000,
@@ -161,11 +154,8 @@ export function AddTopics({
 
   return (
     <div className="border border-muted p-4 rounded-lg">
-      <h4 className="text-primary mb-0">Agregar nuevos indicadores</h4>
-      <div className="">
-        Recuerda que si ya existe un indicador del tipo del que vas a agregar,
-        se crea una nueva versión del indicador
-      </div>
+      <h4 className="text-primary mb-0">{uiText.addTopics.formTitle}</h4>
+      <div>{uiText.addTopics.formDisclaimer}</div>
 
       <form onSubmit={handleFormSubmit} onReset={handleFormReset}>
         {isLoading ? (
@@ -199,12 +189,12 @@ export function AddTopics({
         {uploadSummary && (
           <>
             <UploadTopicResults
-              title="Se crearán los siguientes indicadores:"
+              title={uiText.addTopics.createListTitle}
               items={uploadSummary.new}
               keyPrefix="newTopic"
             />
             <UploadTopicResults
-              title="Se anexarán nuevas versiones a los siguientes indicadores:"
+              title={uiText.addTopics.updateLiteTitle}
               items={uploadSummary.update}
               keyPrefix="newVersion"
             />
@@ -212,12 +202,21 @@ export function AddTopics({
         )}
 
         <div className="flex flex-wrap flex-row-reverse py-2 gap-2 justify-between">
-          <Button disabled={isLoading || xlsx === null || errors.length > 0}>
+          <Button
+            disabled={isLoading || xlsx === null || errors.length > 0}
+            aria-label={uiText.addTopics.submitBtn.sr(isValidation)}
+            title={uiText.addTopics.submitBtn.title(isValidation)}
+          >
             {isValidation ? <ClipboardCheck /> : <FileUp />}
-            {isValidation ? "Validar archivo" : "Subir"}
+            {uiText.addTopics.submitBtn.label(isValidation)}
           </Button>
-          <Button type="reset" variant="outline_destructive">
-            Reiniciar
+          <Button
+            type="reset"
+            variant="outline_destructive"
+            aria-label={uiText.addTopics.resetBtn.sr}
+            title={uiText.addTopics.resetBtn.title}
+          >
+            {uiText.addTopics.resetBtn.label}
           </Button>
         </div>
       </form>
