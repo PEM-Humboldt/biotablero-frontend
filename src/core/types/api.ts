@@ -4,7 +4,11 @@ export type DataError = {
   field?: string;
 };
 
-export type ErrorUIMessage = { msg: string; field?: string };
+export type ErrorUIMessage = {
+  msg: string;
+  field?: string;
+  responseRaw?: unknown;
+};
 
 export type ApiRequestError = {
   status: number;

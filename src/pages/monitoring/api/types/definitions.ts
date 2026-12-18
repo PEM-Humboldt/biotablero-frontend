@@ -72,3 +72,19 @@ export type LogTypeValue = {
   id: number;
   name: string;
 };
+
+export type UploadTopicError = {
+  doNotModifyDatabase: boolean;
+  successfulProcess: boolean;
+  errors: string[];
+};
+
+export type UploadTopicResume = {
+  doNotModifyDatabase: boolean;
+  successfulProcess: boolean;
+  description: {
+    newTopics: string[];
+    editedTopics: string[];
+  };
+  errors: string[];
+};

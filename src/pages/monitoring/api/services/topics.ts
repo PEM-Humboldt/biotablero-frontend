@@ -2,6 +2,10 @@ import type { ODataTopics } from "pages/monitoring/types/odataResponse";
 import { createODataGetter } from "pages/monitoring/api/oDataGetter";
 import { monitoringAPI } from "pages/monitoring/api/core";
 import type { TopicData, TopicMetadata } from "pages/monitoring/types/topics";
+import type {
+  UploadTopicResume,
+  UploadTopicError,
+} from "pages/monitoring/api/types/definitions";
 
 /**
  * Fetches the topics metadata from the "Topic" endpoint using odataParams.
@@ -125,6 +129,38 @@ export async function updateTopicName(topicId: number, name: string) {
         "Content-Type": "application/json",
       },
     },
+  });
+
+  return res;
+}
+
+/*
+ * Uploads the xlsx with the new topics to an initiative
+ *
+ * @param toInitiativeId - The id of the initiative that created the topics
+ * @param topicsFile - The xlsx containing the topics data
+ * @param dryRun - if true: validates the xlsx but doesn save the topics
+ *			       if false: it validates and saves if the xlsx is ok
+ *
+ * @returns A `Promise` resolving to:
+ * - On success: A `UploadTopicResume` object if it was succesfull
+ *				 A `UploadTopicError` object if there was an xlsx validation error
+ * - On failure: A `ApiRequestError` object.
+ */
+export async function uploadTopics(
+  toInitiativeId: number,
+  topicsFile: File,
+  dryRun: boolean,
+) {
+  const formData = new FormData();
+  formData.append("InitiativeId", String(toInitiativeId));
+  formData.append("File", topicsFile);
+  formData.append("DoNotModifyDatabase", String(dryRun));
+
+  const res = await monitoringAPI<UploadTopicResume | UploadTopicError>({
+    type: "post",
+    endpoint: "Topic/Import",
+    options: { data: formData },
   });
 
   return res;
