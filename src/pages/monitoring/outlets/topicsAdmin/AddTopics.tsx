@@ -31,7 +31,7 @@ function getTopicsFileValidationErrors(res: ApiRequestError): string[] {
   return errorsList;
 }
 
-export function AddNewTopics({
+export function AddTopics({
   toInitiative,
 }: {
   toInitiative: InitiativeByLocation;

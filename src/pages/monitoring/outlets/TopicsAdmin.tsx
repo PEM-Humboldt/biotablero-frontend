@@ -6,7 +6,7 @@ import { PageTitleUpdater } from "@ui/PageTitleUpdater";
 import type { InitiativeByLocation } from "pages/monitoring/types/initiative";
 import { InitiativesSearch } from "pages/monitoring/outlets/topicsAdmin/InitiativesSearch";
 import { TopicsList } from "pages/monitoring/outlets/topicsAdmin/TopicsList";
-import { AddNewTopics } from "pages/monitoring/outlets/topicsAdmin/AddNewTopics";
+import { AddTopics } from "pages/monitoring/outlets/topicsAdmin/AddTopics";
 import { uiText } from "pages/monitoring/outlets/topicsAdmin/layout/uiText";
 
 export function TopicsAdmin() {
@@ -43,7 +43,7 @@ export function TopicsAdmin() {
               </Button>
 
               {addNewTopics ? (
-                <AddNewTopics toInitiative={currentInitiative} />
+                <AddTopics toInitiative={currentInitiative} />
               ) : (
                 <TopicsList fromInitiative={currentInitiative} />
               )}
