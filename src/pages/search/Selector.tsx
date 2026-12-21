@@ -105,7 +105,6 @@ export function Selector({ showDrawControls }: SelectorProps) {
         id: "draw-polygon",
         name: "Dibujar polígono",
         icon: EditIcon,
-        disabled: false,
         collapsed: !(searchType === "drawPolygon"),
       },
       // TODO: Considerar move DrawPolygon aquí mismo o mover SearchAreas a otro archivo
