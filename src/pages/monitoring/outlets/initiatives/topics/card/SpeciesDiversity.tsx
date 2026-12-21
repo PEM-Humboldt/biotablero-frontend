@@ -58,18 +58,18 @@ export function SpeciesDiversity() {
     }
 
     const result = (currentTopic.cleanData as LineData[]).reduce(
-      (acc, data) => {
-        if (data.scientificName !== selectedSpecie) {
+      (acc, pointData) => {
+        if (pointData.scientificName !== selectedSpecie) {
           return acc;
         }
 
-        acc.filteredData.push(data);
+        acc.filteredData.push(pointData);
         acc.maxYval.push(
-          Math.max(...data.data.map((d) => d.upperLimit ?? d.y)) + 1,
+          Math.max(...pointData.data.map((d) => d.upperLimit ?? d.y)) + 1,
         );
 
         acc.minYval.push(
-          Math.min(...data.data.map((d) => d.lowerLimit ?? d.y)) - 0,
+          Math.min(...pointData.data.map((d) => d.lowerLimit ?? d.y)),
         );
 
         return acc;
@@ -197,13 +197,17 @@ function SliceTooltip({ slice }: SliceTooltipProps<LineData>) {
               <div className="flex items-center gap-2 tabular-nums">
                 {lowerLimit !== undefined && (
                   <span className="text-muted-foreground">
-                    límite inferior {Number(lowerLimit).toFixed(2)}
+                    {uiText.topicCard.speciesDiversity.tooltip.lowerLimit(
+                      lowerLimit.toFixed(2),
+                    )}
                   </span>
                 )}
                 <span>{yFormatted}</span>
                 {upperLimit !== undefined && (
                   <span className="text-muted-foreground">
-                    límite superior {Number(upperLimit).toFixed(2)}
+                    {uiText.topicCard.speciesDiversity.tooltip.upperLimit(
+                      upperLimit.toFixed(2),
+                    )}
                   </span>
                 )}
               </div>

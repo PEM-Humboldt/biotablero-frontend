@@ -16,7 +16,7 @@ interface ComputedPoint {
  * @param props.xScale - The D3 scale function to map data X-values to coordinate pixels.
  * @param props.yScale - The D3 scale function to map data Y-values to coordinate pixels.
  *
- * @returns if the seria has a single value, an SVG rect, otherwise an array of
+ * @returns if the serie has a single value, an SVG rect, otherwise an array of
  * SVG `path` elements representing the confidence intervals for
  * active series, or `null` for series where no limits are defined.
  */

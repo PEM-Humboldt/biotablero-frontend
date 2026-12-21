@@ -108,6 +108,11 @@ export const uiText = {
         label: "Índices:",
       },
       leftAxisLegend: "especies estimadas",
+
+      tooltip: {
+        lowerLimit: (value: string) => `Límite inferior ${value}`,
+        upperLimit: (value: string) => `Límite superior ${value}`,
+      },
     },
 
     relativeSpeciesUseByGroup: {
