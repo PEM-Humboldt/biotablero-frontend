@@ -68,7 +68,7 @@ export async function makeMapImg(
             });
         }
 
-        screenshotOptions.onCloneNode?.(node);
+        void screenshotOptions.onCloneNode?.(node);
       },
     });
 
