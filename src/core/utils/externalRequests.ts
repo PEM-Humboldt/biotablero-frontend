@@ -1,23 +1,6 @@
-import { environment } from "@config/environment";
 import axios, { type AxiosError } from "axios";
 
-type FeatureObject = {
-  id: string;
-  enabled: boolean;
-};
-
 export class ExternalRequests {
-  // TODO: verificar si todavía son requeridos los featureFlags
-  /**
-   * Get values of feature flags from an external url
-   *
-   * @returns Array of objects with feature flags
-   */
-  static requestFeaturesFlags(): Promise<FeatureObject[]> {
-    const objectId = `https://biotableros-community-dev-humboldt.s3.us-east-1.amazonaws.com/flags/${environment}.json`;
-    return ExternalRequests.makeGetRequest<FeatureObject[]>(objectId);
-  }
-
   /** ************** */
   /** BASE FUNCTIONS */
   /** ************** */
