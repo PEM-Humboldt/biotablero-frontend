@@ -107,7 +107,12 @@ export const uiText = {
         title: "Selecciona un índice",
         label: "Índices:",
       },
-      leftAxisLegend: "Spp. estimados",
+      leftAxisLegend: "especies estimadas",
+
+      tooltip: {
+        lowerLimit: (value: string) => `Límite inferior ${value}`,
+        upperLimit: (value: string) => `Límite superior ${value}`,
+      },
     },
 
     relativeSpeciesUseByGroup: {
@@ -135,7 +140,7 @@ export const uiText = {
         label: "Ver datos por:",
       },
       amountKey: "total",
-      amountLabel: (amount: number) => `${amount} Personas`,
+      amountLabel: (amount: number) => `${amount} participaciones`,
     },
   },
 };

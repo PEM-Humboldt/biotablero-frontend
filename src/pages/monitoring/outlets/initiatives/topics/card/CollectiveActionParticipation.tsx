@@ -16,21 +16,49 @@ import { GraphInfoSelector } from "pages/monitoring/outlets/initiatives/topics/c
 import { uiText } from "pages/monitoring/outlets/initiatives/topics/layout/uiText";
 import { GetTopicInfo } from "@hooks/useReport/GetTopicInfo";
 
-const customColorMap: Record<string, string> = {
-  Mujeres: GRAPHS_EXTENDED_COLOR_PALETTE[10],
-  Hombres: GRAPHS_EXTENDED_COLOR_PALETTE[8],
-  "Otras identidades": GRAPHS_EXTENDED_COLOR_PALETTE[13],
-  "Jóvenes (14-28)": GRAPHS_EXTENDED_COLOR_PALETTE[0],
-  "Jóvenes adultos (29-40)": GRAPHS_EXTENDED_COLOR_PALETTE[15],
-  "Adultos (41-59)": GRAPHS_EXTENDED_COLOR_PALETTE[7],
-  "Adultos mayores (60+)": GRAPHS_EXTENDED_COLOR_PALETTE[20],
-};
+const graphSettings: { group: string; key: string; color: string }[] = [
+  {
+    group: "Género",
+    key: "Mujeres",
+    color: GRAPHS_EXTENDED_COLOR_PALETTE[10],
+  },
+  {
+    group: "Género",
+    key: "Hombres",
+    color: GRAPHS_EXTENDED_COLOR_PALETTE[8],
+  },
+  {
+    group: "Género",
+    key: "Otras identidades",
+    color: GRAPHS_EXTENDED_COLOR_PALETTE[13],
+  },
+  {
+    group: "Grupo etario",
+    key: "Jóvenes (14-28 años)",
+    color: GRAPHS_EXTENDED_COLOR_PALETTE[0],
+  },
+  {
+    group: "Grupo etario",
+    key: "Adultos jóvenes (29-40 años)",
+    color: GRAPHS_EXTENDED_COLOR_PALETTE[15],
+  },
+  {
+    group: "Grupo etario",
+    key: "Adultos (41-59 años)",
+    color: GRAPHS_EXTENDED_COLOR_PALETTE[7],
+  },
+  {
+    group: "Grupo etario",
+    key: "Adultos mayores (60 años o más)",
+    color: GRAPHS_EXTENDED_COLOR_PALETTE[20],
+  },
+];
 
 export function CollectiveActionParticipation() {
   const { currentTopic } = useTopicsCTX();
   const data = currentTopic?.cleanData as BarsData;
 
-  const { groups, keysByGroup, dataByDateByGroup } = useMemo(() => {
+  const { groups, dataByDateByGroup } = useMemo(() => {
     const keysByGroup = new Map<string, Set<string>>();
     const dataByDateByGroup = new Map<
       string,
@@ -89,22 +117,35 @@ export function CollectiveActionParticipation() {
       });
     });
 
-    return { groups: [...keysByGroup.keys()], keysByGroup, dataByDateByGroup };
+    return { groups: [...keysByGroup.keys()], dataByDateByGroup };
   }, [data]);
 
   const [currentGroup, setCurrentGroup] = useState(groups[0]);
 
-  const { displayData, displayKeys } = useMemo(() => {
+  const { displayData, displayKeys, displayColors } = useMemo(() => {
     return {
-      displayKeys: [...(keysByGroup.get(currentGroup) ?? new Set<string>())],
       displayData: [
         ...(
           dataByDateByGroup.get(currentGroup) ??
           new Map<string, Record<string, string | number>>()
         ).values(),
       ],
+      ...graphSettings.reduce<{
+        displayKeys: string[];
+        displayColors: Record<string, string>;
+      }>(
+        (all, cur) => {
+          if (cur.group === currentGroup) {
+            all.displayKeys.push(cur.key);
+            all.displayColors[cur.key] = cur.color;
+          }
+
+          return all;
+        },
+        { displayKeys: [], displayColors: {} },
+      ),
     };
-  }, [currentGroup, keysByGroup, dataByDateByGroup]);
+  }, [currentGroup, dataByDateByGroup]);
 
   return (
     <>
@@ -142,7 +183,7 @@ export function CollectiveActionParticipation() {
                 format: (v) => `${v}%`,
               }}
               colors={(bar) =>
-                customColorMap[bar.id] ??
+                displayColors[bar.id] ??
                 getSeriesColor(
                   hashStringToRange(
                     String(bar.id),
@@ -209,7 +250,7 @@ export function CollectiveActionParticipation() {
             />
           </div>
 
-          <GraphLegend keys={displayKeys} customColorMap={customColorMap} />
+          <GraphLegend keys={displayKeys} customColorMap={displayColors} />
         </>
       </GetTopicInfo>
     </>
