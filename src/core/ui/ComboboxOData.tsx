@@ -8,6 +8,7 @@ import { ErrorsList } from "@ui/LabelingWithErrors";
 import { Ellipsis, Search } from "lucide-react";
 import { typedMemo } from "@utils/typedMemo";
 import { useDeepStable } from "@hooks/useDeepStable";
+import { type QueryParams } from "@appTypes/htmlRequest";
 
 type ComboboxODataProps<T> = {
   id?: string;
@@ -16,6 +17,7 @@ type ComboboxODataProps<T> = {
   setValue: React.Dispatch<React.SetStateAction<string>>;
   sources: (keyof T)[];
   oDataEntity?: string;
+  endpointQueryParams?: QueryParams;
   loadOnEmpty?: boolean;
   sourceProcess: (oDataResponse: T[]) => { value: string; label: string }[];
   fixedSearchParams?: ODataParams;
@@ -35,32 +37,34 @@ type ComboboxODataProps<T> = {
 
 /**
  * A specialized Combobox wrapper that performs debounced server-side searching
- * against OData-compliant endpoints.
+ * against OData-compliant endpoints. It populates itself by sending a GET request
+ * to the provided endpoint and builds the OData query parameters according to the props.
  *
- * @template T - The expected entity type from the OData service.
+ * @template T - The expected entity type returned by the OData service.
  *
  * @param id - Unique identifier for the DOM element.
  * @param value - The currently selected key/ID.
  * @param setValue - State dispatcher to update the selection.
  * @param endpoint - The API path for the OData service.
- * @param sources - Entity fields used to build the `contains` filter logic.
+ * @param sources - Entity fields used to build the case-insensitive `contains` filter logic.
  * @param oDataEntity - Optional collection name for nested `any()` lambda queries.
- * @param loadOnEmpty - Optional, if true load the items returned by the endpoint with no filter, it defaults to true.
+ * @param endpointQueryParams - Optional query params object to pass into the request.
+ * @param loadOnEmpty - Optional. If `true`, fetches items when the search input is empty (applying `fixedFilter` if provided). Defaults to `true`.
  * @param sourceProcess - Callback to transform OData items into `{ value, label }` format.
- * @param fixedSearchParams - Static parameters (like $expand) merged into every request.
- * @param fixedFilter - Odata filter string injected with precedence to all querys
- * @param maxItems - The $top limit for API results.
- * @param shownItems - The minimum amount of items shown by the component.
- * @param disabled - Disables user interaction and visual state.
- * @param uiText - I18n object for not found messages, trigger labels, and placeholders.
+ * @param fixedSearchParams - Static OData parameters (like `$expand`) merged into every request.
+ * @param fixedFilter - OData filter string prepended with precedence to all queries.
+ * @param maxItems - The `$top` limit for API results (effective `$top` is `Math.max(maxItems, shownItems)`).
+ * @param shownItems - Maximum number of items displayed by the Combobox. Defaults to `4`.
+ * @param disabled - Disables user interaction (also disabled automatically while loading).
+ * @param uiText - I18n object for `itemNotFound`, `trigger`, `inputPlaceholder`, and optional `isLoading` / `onEmptySearch` messages.
  * @param className - Custom CSS classes for the container.
  *
- * * @remarks
- * - **Search Logic**: Automatically constructs complex OData `contains` filters
- * using the provided `sources`.
- * - **Debouncing**: Execution is delayed by 500ms to optimize API usage.
- * - **Conditional Fetching**: No requests are made if the search input is empty.
- * - **Error Handling**: Integrates with `monitoringAPI` to display service errors.
+ * @remarks
+ * - **Search Logic**: Automatically constructs case-insensitive OData `contains` filters using the provided `sources`.
+ * - **Debouncing**: Search execution is delayed by 500ms to optimize API usage.
+ * - **Conditional Fetching**: Skips requests when `loadOnEmpty` is `false` and no active filter is present.
+ * - **Selection Persistence**: Keeps the currently selected item in the list even if it is not present in the latest API results.
+ * - **Error Handling**: Integrates with `monitoringAPI` and renders service errors via `ErrorsList`.
  */
 export function ComboboxOData<T>({
   id,
@@ -69,6 +73,7 @@ export function ComboboxOData<T>({
   endpoint,
   sources,
   oDataEntity,
+  endpointQueryParams,
   loadOnEmpty = true,
   sourceProcess,
   fixedSearchParams,
@@ -158,7 +163,11 @@ export function ComboboxOData<T>({
       const res = await monitoringAPI<ODataResponse<T>>({
         type: "get",
         endpoint: endpoint,
-        options: { oData: searchParams, signal: controller.signal },
+        options: {
+          data: endpointQueryParams,
+          oData: searchParams,
+          signal: controller.signal,
+        },
       });
 
       setWriting(false);
@@ -178,7 +187,7 @@ export function ComboboxOData<T>({
     return () => {
       controller.abort();
     };
-  }, [endpoint, loadOnEmpty, searchParams, sourceProcess]);
+  }, [endpoint, loadOnEmpty, searchParams, sourceProcess, endpointQueryParams]);
 
   const displayItems = useMemo(() => {
     if (!selectedItem) {
@@ -254,6 +263,7 @@ export function StableComboboxOData<T>(props: ComboboxODataProps<T>) {
   const stableSourcProcess = useDeepStable(props.sourceProcess);
   const stableFixedSearchParams = useDeepStable(props.fixedSearchParams);
   const stableUiText = useDeepStable(props.uiText);
+  const stableEndpointQueryParams = useDeepStable(props.endpointQueryParams);
 
   return (
     <MemoizedComboboxOData<T>
@@ -263,6 +273,7 @@ export function StableComboboxOData<T>(props: ComboboxODataProps<T>) {
       sourceProcess={stableSourcProcess}
       fixedSearchParams={stableFixedSearchParams}
       uiText={stableUiText}
+      endpointQueryParams={stableEndpointQueryParams}
     />
   );
 }
