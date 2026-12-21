@@ -146,7 +146,7 @@ export const RESOURCES_DEFAULT_TAGS_COMBOBOX_SEARCH_PARAMS: ODataParams = {
 // glosary
 export const GLOSARY_FILTER_IS_AND = false;
 
-// Indicators
+// Topics
 export const TOPICS_PER_PAGE = 7;
 export const TOPIC_OCCUPATION_SPECIES_MAX_COUNT = 3;
 export const TOPIC_RELATIONAL_INTENSITY_MAX_COUNT = 3;
@@ -156,6 +156,7 @@ export const TOPICS_UPLOAD_FILE_MAX_SIZE_MEGABYTES = 10;
 export const TOPICS_UPLOAD_FILE_ALLOWED_FORMATS: TableMimeType[] = [
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 ];
+export const SERIE_SINGLE_VALUE_INTERVAL_RENDER_WIDTH = 16;
 
 // Help
 export const HELP_YOUTUBE_VIDEO_URL = "www.youtube.com/watch?v=z2Ida2a2hHQ";
