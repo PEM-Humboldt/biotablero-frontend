@@ -123,6 +123,7 @@ export function AddTopics({
     const file = e.target.files?.[0] ?? null;
     setErrors([]);
     setXlsx(file);
+    setUploadSummary(null);
   };
 
   const handleFormSubmit = (e: FormEvent<HTMLFormElement>) => {

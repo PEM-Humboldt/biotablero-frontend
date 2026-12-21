@@ -154,7 +154,6 @@ export const TOPIC_VERSION_DESCRIPTION_FIELD_MAX_LENGTH = 3000;
 export const TOPIC_RELATIONAL_INTENSITY_HIGHLIGHT_VALUE = "Agregado";
 export const TOPICS_UPLOAD_FILE_MAX_SIZE_MEGABYTES = 10;
 export const TOPICS_UPLOAD_FILE_ALLOWED_FORMATS: TableMimeType[] = [
-  "application/vnd.ms-excel",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 ];
 
