@@ -1,5 +1,6 @@
 import type { ApiRequestError } from "@appTypes/api";
 import { type YoutubeVideoMetadata } from "pages/monitoring/api/services/youtube";
+import { type UploadTopicError } from "pages/monitoring/api/types/definitions";
 
 /**
  * Type guard to determine whether a response object is a `RequestError`.
@@ -41,5 +42,28 @@ export function isYoutubeVideoMetadata(
     "author" in data &&
     "thumbnail" in data &&
     "url" in data
+  );
+}
+
+/**
+ * Type guard to determine if a response object is a upload topic error.
+ *
+ * @param response - The value to check.
+ * @returns `true` if the value is a `UploadTopicError`, otherwise `false`.
+ */
+export function isUploadTopicError(
+  response: unknown,
+): response is UploadTopicError {
+  return (
+    typeof response === "object" &&
+    response !== null &&
+    "doNotModifyDatabase" in response &&
+    typeof response.doNotModifyDatabase === "boolean" &&
+    "successfulProcess" in response &&
+    typeof response.successfulProcess === "boolean" &&
+    "errors" in response &&
+    Array.isArray(response.errors) &&
+    response.errors.length > 0 &&
+    typeof response.errors[0] === "string"
   );
 }

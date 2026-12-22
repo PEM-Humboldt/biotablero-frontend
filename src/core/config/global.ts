@@ -25,3 +25,5 @@ export const GRAPH_ANIMATION_CONFIG = {
   easing: (t: number) =>
     t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,
 };
+
+export const UNIT_MEGABYTE = 1_000_000;

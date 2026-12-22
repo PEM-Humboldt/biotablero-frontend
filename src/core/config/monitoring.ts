@@ -1,4 +1,4 @@
-import type { ImageMimeType } from "@appTypes/formats";
+import type { ImageMimeType, TableMimeType } from "@appTypes/formats";
 import type { ODataParams } from "@appTypes/odata";
 import { GRAPHS_EXTENDED_COLOR_PALETTE } from "@config/color";
 
@@ -152,6 +152,10 @@ export const TOPIC_OCCUPATION_SPECIES_MAX_COUNT = 3;
 export const TOPIC_RELATIONAL_INTENSITY_MAX_COUNT = 3;
 export const TOPIC_VERSION_DESCRIPTION_FIELD_MAX_LENGTH = 3000;
 export const TOPIC_RELATIONAL_INTENSITY_HIGHLIGHT_VALUE = "Agregado";
+export const TOPICS_UPLOAD_FILE_MAX_SIZE_MEGABYTES = 10;
+export const TOPICS_UPLOAD_FILE_ALLOWED_FORMATS: TableMimeType[] = [
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+];
 export const SERIE_SINGLE_VALUE_INTERVAL_RENDER_WIDTH = 16;
 
 // Help
