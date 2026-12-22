@@ -133,9 +133,6 @@ iframe#webpack-dev-server-client-overlay {
 .port {
   background-image: url("/src/core/assets/portafolios.png");
 }
-.ale {
-  background-image: url("/src/core/assets/alertas.png");
-}
 .mon {
   background-image: url("/src/core/assets/mcomunitario.png");
 }
