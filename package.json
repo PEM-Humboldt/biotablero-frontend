@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "type-check": "tsc -b",
     "preview": "vite preview --port 3000",
     "start": "vite preview --port 3000",
     "format": "prettier --write 'src/**/*.{js,jsx,ts,tsx}'",
