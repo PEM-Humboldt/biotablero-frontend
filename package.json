@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "type-check": "tsc -b",
     "preview": "vite preview --port 3000",
     "start": "vite preview --port 3000",
     "format": "prettier --write 'src/**/*.{js,jsx,ts,tsx}'",
     "check-format": "prettier --check 'src/**/*.{js,jsx,ts,tsx}'",
+    "check-type": "tsc -b",
     "lint": "eslint src/**/*.{js,jsx,ts,tsx}",
     "fix-lint": "eslint src/**/*.{js,jsx,ts,tsx} --fix"
   },

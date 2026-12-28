@@ -24,14 +24,14 @@ jobs:
     - name: Install dependencies
       run: pnpm install
 
-    - name: Run prettier
-      run: pnpm check-format
+    - name: Run TypeScript
+      run: pnpm check-type
 
     - name: Run ESLint
       run: pnpm lint
 
-    - name: Run TypeScript
-      run: pnpm type-check
+    - name: Run prettier
+      run: pnpm check-format
 
       env:
         CI: true
