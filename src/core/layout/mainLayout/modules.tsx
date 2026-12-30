@@ -7,7 +7,6 @@ interface Module {
   link: string | ((username: string) => string);
   authModule: boolean;
   imgSrc: string;
-  featureFlag?: string;
 }
 
 export interface DisplayModule extends Module {
@@ -30,7 +29,6 @@ const modules: Module[] = [
     link: "/Monitoreo",
     authModule: false,
     imgSrc: "src/core/assets/mcomunitario.png",
-    featureFlag: "CBMModule",
   },
   {
     id: 3,
@@ -55,15 +53,6 @@ const modules: Module[] = [
     link: (username: string) => `/${username.toUpperCase()}/Compensaciones`,
     authModule: true,
     imgSrc: "src/core/assets/compensaciones.png",
-  },
-  {
-    id: 6,
-    title: "Alertas Tempranas",
-    image: modulesIcons["alert"],
-    link: "/Alertas",
-    authModule: false,
-    imgSrc: "src/core/assets/alertas.png",
-    featureFlag: "alertsModule",
   },
 ];
 

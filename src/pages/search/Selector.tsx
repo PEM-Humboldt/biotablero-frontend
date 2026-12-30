@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import EditIcon from "@mui/icons-material/Edit";
 
 import { SearchAccordion } from "@ui/SearchAccordion";
-import { isFlagEnabled } from "@utils/isFlagEnabled";
 import {
   ErrorMessage,
   LoadingMessage,
@@ -35,7 +34,6 @@ const AREA_ERROR_MESSAGES: Record<AreasErrorType, string> = {
 };
 
 export function Selector({ showDrawControls }: SelectorProps) {
-  const [drawPolygonFlag, setDrawPolygonFlag] = useState(true);
   const [areaTypes, setAreaTypes] = useState<Array<AreaType>>([]);
   const [areasError, setAreasError] = useState<AreasErrorType>("none");
   const [polygonError, setPolygonError] = useState(false);
@@ -47,9 +45,6 @@ export function Selector({ showDrawControls }: SelectorProps) {
   useEffect(() => {
     const selectorSync = async () => {
       try {
-        const polygonFlag = await isFlagEnabled("drawPolygon");
-        setDrawPolygonFlag(polygonFlag);
-
         const areaTypesReq = await SearchAPI.requestAreaTypes();
         const selectableAreaTypes = areaTypesReq.filter(
           ({ id }) => id !== "national",
@@ -110,7 +105,6 @@ export function Selector({ showDrawControls }: SelectorProps) {
         id: "draw-polygon",
         name: "Dibujar polígono",
         icon: EditIcon,
-        disabled: !drawPolygonFlag,
         collapsed: !(searchType === "drawPolygon"),
       },
       // TODO: Considerar move DrawPolygon aquí mismo o mover SearchAreas a otro archivo
