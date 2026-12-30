@@ -14,7 +14,6 @@
     "fix-lint": "eslint src/**/*.{js,jsx,ts,tsx} --fix"
   },
   "dependencies": {
-    "@appigram/react-yandex-metrika": "2.8.9",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
     "@lexical/headless": "0.41.0",

@@ -15,9 +15,6 @@ overrides:
   '@radix-ui/react-focus-scope': 1.1.16
 
 dependencies:
-  '@appigram/react-yandex-metrika':
-    specifier: 2.8.9
-    version: 2.8.9(react@18.3.1)
   '@emotion/react':
     specifier: 11.14.0
     version: 11.14.0(@types/react@18.3.24)(react@18.3.1)
@@ -328,14 +325,6 @@ devDependencies:
     version: 5.1.4(typescript@5.9.2)(vite@7.1.5)
 
 packages:
-
-  /@appigram/react-yandex-metrika@2.8.9(react@18.3.1):
-    resolution: {integrity: sha512-Ltkmtr1lCDDeejuuE78F49pVBBndRtVc84andeQDz0x3zWqz4xiYRpy2JzzH/4/Y0dDHcSkc4hek+1AJmwEfGA==}
-    peerDependencies:
-      react: '*'
-    dependencies:
-      react: 18.3.1
-    dev: false
 
   /@babel/code-frame@7.29.7:
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
